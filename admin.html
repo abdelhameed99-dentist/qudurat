@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | أ. لطفي متولي</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=9">
+<style>
+body{background:#f4f2ec}
+.dash{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--navy-3);color:#c9d1e2;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.side .who{display:flex;gap:10px;align-items:center;padding:4px 6px 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.side .who img{width:44px;height:44px;border-radius:50%;background:#fff}
+.side .who b{color:#fff;font-family:'El Messiri';display:block;line-height:1.2}
+.side .who small{color:var(--gold-2);font-size:12px;font-weight:700}
+.side button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;font-weight:700;font-size:15px}
+.side button svg{width:19px;height:19px}
+.side button:hover{background:rgba(255,255,255,.06);color:#fff}
+.side button.on{background:rgba(217,184,102,.14);color:var(--gold-2)}
+.side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.main{padding:24px 26px;min-width:0}
+.main h1{font-size:27px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi span{color:var(--muted);font-size:13.5px;font-weight:700}
+.kpi b{display:block;font-family:'El Messiri';font-size:30px;color:var(--navy);line-height:1.2}
+.kpi small{color:var(--ok);font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.panel-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.panel-h h2{font-size:20px;flex:1}
+.tbl{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:12px}
+.tbl table.t td{font-size:14.5px}
+.tbl table.t{min-width:860px}
+.tbl table.t th{white-space:nowrap}
+.acts{display:flex;gap:6px;flex-wrap:nowrap}
+.acts .btn{padding:6px 10px;font-size:13px}
+.search{max-width:280px;padding:9px 12px}
+.modal-bg{position:fixed;inset:0;background:rgba(11,24,48,.45);display:grid;place-items:center;z-index:60;padding:16px}
+.modal{background:#fff;border-radius:20px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.pw{font-family:ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:embed}
+td.pw{text-align:right}
+.bars .r{display:grid;grid-template-columns:170px 1fr 50px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.empty{color:var(--muted);text-align:center;padding:26px}
+.mobile-tabs{display:none}
+@media (max-width:900px){
+  .dash{grid-template-columns:1fr}.side{display:none}
+  .mobile-tabs{display:flex;gap:6px;overflow:auto;padding:10px 14px;background:var(--navy-3);position:sticky;top:0;z-index:5}
+  .mobile-tabs button{all:unset;color:#c9d1e2;padding:7px 12px;border-radius:10px;font-weight:700;white-space:nowrap}
+  .mobile-tabs button.on{background:rgba(217,184,102,.18);color:var(--gold-2)}
+  .main{padding:16px}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}
+  .bars .r{grid-template-columns:110px 1fr 40px}
+}
+</style>
+</head>
+<body>
+<div id="demoflag" class="demo-flag hide">نسخة معاينة: البيانات هنا تجريبية وتُحفظ في هذا المتصفح فقط. كلمة مرور المعاينة: admin</div>
+
+<!-- login -->
+<div id="gate" class="wrap"><div class="form" style="margin-top:8vh"><div class="card" style="text-align:center">
+  <img src="assets/personal.png" alt="" style="width:220px;margin:0 auto">
+  <h1 style="font-size:24px;margin-top:8px">لوحة تحكم أ. لطفي</h1>
+  <p class="muted" style="margin:2px 0 0;font-size:15px">إدارة الطلاب والاختبارات والتواصل</p>
+  <label class="f" for="ap" style="text-align:right">كلمة مرور الإدارة</label>
+  <input class="inp" id="ap" type="password" dir="ltr" autocomplete="current-password">
+  <div class="err" id="aerr"></div>
+  <button class="btn primary block" id="ago">دخول</button>
+</div></div></div>
+
+<div id="dash" class="dash hide">
+  <aside class="side">
+    <div class="who"><img src="assets/icon.png" alt=""><div><b>أ. لطفي متولي</b><small>لوحة التحكم</small></div></div>
+    <button data-tab="overview" class="on"><i data-i="target"></i>نظرة عامة</button>
+    <button data-tab="students"><i data-i="users"></i>حسابات الطلاب</button>
+    <button data-tab="leads"><i data-i="gift"></i>المسجلون مجانًا</button>
+    <button data-tab="results"><i data-i="book"></i>النتائج</button>
+    <button data-tab="settings"><i data-i="lock"></i>الإعدادات</button>
+    <div class="bottom"><button id="refresh"><i data-i="clock"></i>تحديث البيانات</button><a class="btn soft sm" href="index.html" target="_blank">فتح الموقع</a><button id="alogout"><i data-i="out"></i>خروج</button></div>
+  </aside>
+  <div>
+    <div class="mobile-tabs"><button data-tab="overview" class="on">نظرة عامة</button><button data-tab="students">الطلاب</button><button data-tab="leads">المسجلون مجانًا</button><button data-tab="results">النتائج</button><button data-tab="settings">الإعدادات</button><button id="alogout2">خروج</button></div>
+    <main class="main" id="view"></main>
+  </div>
+</div>
+
+<script src="assets/api.js?v=9"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let A=null, D=null, TAB='overview';
+if(DEMO) $('#demoflag').classList.remove('hide');
+function icons(root=document){ root.querySelectorAll('i[data-i]').forEach(i=>i.outerHTML=ICONS[i.dataset.i]); }
+icons();
+const fmt=t=>{ if(!t) return '—'; const d=new Date(t); return isNaN(d)?t:d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'}); };
+const TPL_KEY='lotfi_admin_tpl';
+const tpl=()=>localStorage.getItem(TPL_KEY)||'السلام عليكم {name}، معك أ. لطفي متولي. شكرًا لحلك الاختبار المجاني 🌟 يسعدني أساعدك ترفع درجتك في القسم اللفظي، عندنا دورات أونلاين وحضوري. هل تحب أرسل لك التفاصيل؟';
+
+/* ---------- auth ---------- */
+async function doLogin(){
+  $('#aerr').textContent=''; $('#ago').disabled=true;
+  try{ const r=await api('adminLogin',{pass:$('#ap').value}); A=r.atoken; sessionStorage.setItem('lotfi_atok',A); await load(); }
+  catch(e){ $('#aerr').textContent=e.message; } finally{ $('#ago').disabled=false; }
+}
+$('#ago').onclick=doLogin; $('#ap').onkeydown=e=>{ if(e.key==='Enter') doLogin(); };
+const logout=()=>{ sessionStorage.removeItem('lotfi_atok'); location.reload(); };
+$('#alogout').onclick=logout; $('#alogout2').onclick=logout;
+$('#refresh').onclick=()=>load().then(()=>toast('تم تحديث البيانات'));
+$$('[data-tab]').forEach(b=>b.onclick=()=>{ TAB=b.dataset.tab; $$('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===TAB)); render(); });
+
+async function load(){
+  try{ D=await api('adminData',{atoken:A}); }catch(e){ sessionStorage.removeItem('lotfi_atok'); $('#gate').classList.remove('hide'); $('#dash').classList.add('hide'); $('#aerr').textContent=e.message; return; }
+  $('#gate').classList.add('hide'); $('#dash').classList.remove('hide'); render();
+}
+
+/* ---------- derived data ---------- */
+function leads(){
+  const m={};
+  D.activity.filter(a=>a.kind==='free'||(!a.kind&&!a.user)).forEach(a=>{
+    const k=normPhone(a.phone)||a.name; if(!k) return;
+    const L=m[k]||(m[k]={name:a.name,phone:a.phone,grade:a.grade,tests:new Set(),best:null,last:a.time,first:a.time,consent:a.consent});
+    L.name=a.name||L.name; if(a.grade) L.grade=a.grade; if(a.consent) L.consent=a.consent;
+    if(a.test) L.tests.add(a.test);
+    if(a.event==='finish'&&a.percent!=null&&a.percent!=='') L.best=Math.max(L.best??0,+a.percent);
+    if(a.time>L.last) L.last=a.time; if(a.time<L.first) L.first=a.time;
+  });
+  return Object.values(m).sort((a,b)=>b.last>a.last?1:-1);
+}
+const finishes=()=>D.activity.filter(a=>a.event==='finish').sort((a,b)=>b.time>a.time?1:-1);
+
+/* ---------- views ---------- */
+function render(){
+  const v=$('#view');
+  if(TAB==='overview') v.innerHTML=overview();
+  if(TAB==='students') v.innerHTML=students();
+  if(TAB==='leads') v.innerHTML=leadsView();
+  if(TAB==='results') v.innerHTML=results();
+  if(TAB==='settings') v.innerHTML=settings();
+  icons(v); bind();
+}
+function overview(){
+  const ls=leads(), f=finishes(), wk=Date.now()-7*864e5;
+  const active=D.accounts.filter(a=>a.status==='active').length;
+  const newWeek=ls.filter(l=>new Date(l.first)>wk).length;
+  const avg=f.length?Math.round(f.reduce((s,a)=>s+(+a.percent||0),0)/f.length):0;
+  const per={}; D.activity.filter(a=>a.event==='start').forEach(a=>{ const k=(a.kind==='member'?'طلاب: ':'مجاني: ')+(a.title||a.test); per[k]=(per[k]||0)+1; });
+  const top=Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,8), mx=Math.max(1,...top.map(x=>x[1]));
+  return `<span class="eyebrow">لوحة التحكم</span><h1>أهلًا أ. لطفي 👋</h1>
+  <div class="kpis">
+    <div class="kpi"><span>المسجلون في الاختبارات المجانية</span><b>${ls.length}</b><small>+${newWeek} هذا الأسبوع</small></div>
+    <div class="kpi"><span>حسابات الطلاب الفعالة</span><b>${active}</b><small style="color:var(--muted)">من ${D.accounts.length} حساب</small></div>
+    <div class="kpi"><span>اختبارات مكتملة</span><b>${f.length}</b></div>
+    <div class="kpi"><span>متوسط الدرجات</span><b>${avg}%</b></div>
+  </div>
+  <div class="panel"><div class="panel-h"><h2>أحدث المسجلين مجانًا</h2><button class="btn soft sm" data-go="leads">عرض الكل</button></div>${leadTable(ls.slice(0,6))}</div>
+  <div class="panel"><div class="panel-h"><h2>أكثر الاختبارات حلًا</h2></div><div class="bars">${top.map(([k,n])=>`<div class="r"><span>${esc(k)}</span><div class="bar-mini"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`).join('')||'<div class="empty">لا توجد بيانات بعد</div>'}</div></div>`;
+}
+function leadTable(ls){
+  if(!ls.length) return '<div class="empty">لا يوجد مسجلون بعد</div>';
+  return `<div class="tbl"><table class="t"><tr><th>الاسم</th><th>الجوال</th><th>الصف</th><th>الاختبارات</th><th>أفضل نتيجة</th><th>آخر نشاط</th><th></th></tr>${ls.map(l=>`<tr>
+    <td><b>${esc(l.name)}</b>${l.consent==='no'?' <span class="chip red" title="لم يوافق على التواصل">بدون موافقة</span>':''}</td><td class="pw">${esc(l.phone)}</td><td>${esc(l.grade||'—')}</td>
+    <td>${l.tests.size}</td><td>${l.best==null?'—':`<span class="chip ${l.best>=70?'green':l.best<50?'red':'gold'}">${l.best}%</span>`}</td><td>${fmt(l.last)}</td>
+    <td><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(tpl().replace(/\{name\}/g,l.name.split(' ')[0]),l.phone)}">${ICONS.wa}واتساب</a><a class="btn soft" href="tel:${esc(normPhone(l.phone))}">${ICONS.call}</a></div></td></tr>`).join('')}</table></div>`;
+}
+function leadsView(){
+  const ls=leads();
+  return `<span class="eyebrow">من الاختبارات المجانية</span><h1>المسجلون مجانًا</h1>
+  <div class="panel"><div class="panel-h"><h2>${ls.length} طالب</h2><input class="inp search" id="q" placeholder="بحث بالاسم أو الجوال"><button class="btn soft sm" id="copyNums">نسخ كل الأرقام</button><button class="btn soft sm" id="csv">تنزيل Excel (CSV)</button></div>
+  <p class="muted" style="margin:0 0 10px;font-size:14px">زر الواتساب يفتح محادثة مع الطالب ومعها رسالتك الجاهزة، وأنت من يضغط إرسال. يمكنك تعديل الرسالة من «الإعدادات».</p>
+  <div id="lt">${leadTable(ls)}</div></div>`;
+}
+function students(){
+  const rows=D.accounts.slice().sort((a,b)=>(b.created||'')>(a.created||'')?1:-1);
+  const best={}; finishes().filter(a=>a.user).forEach(a=>{ (best[a.user]=best[a.user]||[]).push(+a.percent); });
+  return `<span class="eyebrow">طلاب أ. لطفي</span><h1>حسابات الطلاب</h1>
+  <div class="panel"><div class="panel-h"><h2>${rows.length} حساب</h2><input class="inp search" id="q" placeholder="بحث"><button class="btn primary sm" id="add">+ إضافة طالب</button></div>
+  ${rows.length?`<div class="tbl"><table class="t"><tr><th>الطالب</th><th>اسم المستخدم</th><th>كلمة المرور</th><th>الجوال</th><th>الحالة</th><th>الاختبارات</th><th>آخر دخول</th><th></th></tr>${rows.map(a=>{ const b=best[a.user]||[]; return `<tr data-row="${esc(a.user)}">
+    <td><b>${esc(a.name)}</b>${a.notes?`<div class="muted" style="font-size:12.5px">${esc(a.notes)}</div>`:''}</td><td class="pw">${esc(a.user)}</td><td class="pw">${esc(a.pass)}</td><td class="pw">${esc(a.phone||'')}</td>
+    <td>${a.status==='active'?'<span class="chip green">فعال</span>':'<span class="chip red">موقوف</span>'}</td>
+    <td>${b.length?`${b.length} • متوسط ${Math.round(b.reduce((s,x)=>s+x,0)/b.length)}%`:'—'}</td><td>${fmt(a.lastLogin)}</td>
+    <td><div class="acts"><button class="btn soft" data-edit="${esc(a.user)}">تعديل</button><button class="btn ${a.status==='active'?'danger':'soft'}" data-toggle="${esc(a.user)}">${a.status==='active'?'إيقاف':'تفعيل'}</button>${a.phone?`<a class="btn wa" target="_blank" rel="noopener" href="${waLink(credMsg(a),a.phone)}" title="إرسال بيانات الدخول">${ICONS.wa}</a>`:''}<button class="btn danger" data-del="${esc(a.user)}">حذف</button></div></td></tr>`;}).join('')}</table></div>`:'<div class="empty">لا توجد حسابات بعد. اضغط «إضافة طالب».</div>'}</div>`;
+}
+function credMsg(a){ return `السلام عليكم ${a.name.split(' ')[0]}، أهلًا بك في منصة أ. لطفي متولي للقدرات 🌟\nرابط الدخول: ${location.href.replace(/admin\.html.*$/,'')}#/login\nاسم المستخدم: ${a.user}\nكلمة المرور: ${a.pass}\nبالتوفيق!`; }
+function results(){
+  const f=finishes();
+  return `<span class="eyebrow">كل الاختبارات المكتملة</span><h1>النتائج</h1>
+  <div class="panel"><div class="panel-h"><h2>${f.length} نتيجة</h2><input class="inp search" id="q" placeholder="بحث"><button class="btn soft sm" id="csvr">تنزيل CSV</button></div>
+  ${f.length?`<div class="tbl"><table class="t"><tr><th>الوقت</th><th>الطالب</th><th>النوع</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th><th>المدة</th><th></th></tr>${f.map(a=>`<tr>
+    <td>${fmt(a.time)}</td><td><b>${esc(a.name)}</b><div class="muted pw" style="font-size:12.5px">${esc(a.user||a.phone||'')}</div></td><td>${a.kind==='member'?'<span class="chip">طالب</span>':'<span class="chip gold">مجاني</span>'}</td>
+    <td>${esc(a.title||a.test)}</td><td>${esc(a.score||'')}</td><td><span class="chip ${+a.percent>=70?'green':+a.percent<50?'red':'gold'}">${esc(a.percent)}%</span></td><td>${a.minutes?esc(a.minutes)+' د':'—'}</td>
+    <td>${a.phone?`<a class="btn wa sm" target="_blank" rel="noopener" href="${waLink('السلام عليكم '+(a.name||'').split(' ')[0]+'، معك أ. لطفي. اطلعت على نتيجتك في '+(a.title||'الاختبار')+' ('+a.percent+'%).',a.phone)}">${ICONS.wa}</a>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد نتائج بعد</div>'}</div>`;
+}
+function settings(){
+  return `<span class="eyebrow">الإعدادات</span><h1>الإعدادات</h1>
+  <div class="panel"><h2 style="font-size:19px">رسالة الواتساب الجاهزة للمسجلين مجانًا</h2><p class="muted" style="font-size:14px;margin:4px 0 8px">اكتب {name} ليظهر اسم الطالب تلقائيًا.</p>
+    <textarea class="inp" id="tpl" rows="4">${esc(tpl())}</textarea><div class="row" style="justify-content:flex-start"><button class="btn primary sm" id="saveTpl">حفظ الرسالة</button></div></div>
+  <div class="panel"><h2 style="font-size:19px">تغيير كلمة مرور لوحة التحكم</h2>
+    <div class="grid2"><div><label class="f">كلمة المرور الجديدة</label><input class="inp" id="np1" type="password" dir="ltr"></div><div><label class="f">تأكيدها</label><input class="inp" id="np2" type="password" dir="ltr"></div></div>
+    <div class="err" id="perr"></div><button class="btn primary sm" id="savePass">حفظ</button></div>
+  <div class="panel"><h2 style="font-size:19px">روابط مهمة</h2><p style="margin:6px 0">رابط الموقع للطلاب: <a class="pw" style="color:var(--navy);font-weight:700" href="index.html" target="_blank">${esc(location.href.replace(/admin\.html.*$/,''))}</a></p><p class="muted" style="font-size:14px;margin:0">كل البيانات محفوظة في جدول Google «Lotfi Students» في حساب abdo.met87@gmail.com.</p></div>
+  ${DEMO?'<div class="panel"><button class="btn danger sm" id="resetDemo">مسح بيانات المعاينة</button></div>':''}`;
+}
+
+/* ---------- modal ---------- */
+function rnd(n,chars='abcdefghjkmnpqrstuvwxyz23456789'){ let s=''; const a=new Uint32Array(n); crypto.getRandomValues(a); a.forEach(x=>s+=chars[x%chars.length]); return s; }
+function studentModal(a){
+  const isNew=!a; a=a||{name:'',phone:'',user:'',pass:rnd(4,'0123456789')+rnd(2),notes:'',status:'active'};
+  const bg=document.createElement('div'); bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal"><h2 style="font-size:22px">${isNew?'إضافة طالب جديد':'تعديل بيانات الطالب'}</h2>
+    <div class="grid2"><div><label class="f">اسم الطالب</label><input class="inp" id="m_name" value="${esc(a.name)}"></div><div><label class="f">الجوال</label><input class="inp" id="m_phone" dir="ltr" value="${esc(a.phone||'')}"></div>
+    <div><label class="f">اسم المستخدم</label><input class="inp" id="m_user" dir="ltr" value="${esc(a.user)}"></div><div><label class="f">كلمة المرور</label><div style="display:flex;gap:6px"><input class="inp" id="m_pass" dir="ltr" value="${esc(a.pass)}"><button class="btn soft sm" id="m_gen" type="button">جديدة</button></div></div></div>
+    <label class="f">ملاحظات (اختياري)</label><input class="inp" id="m_notes" value="${esc(a.notes||'')}" placeholder="مثال: مجموعة الأحد، دفع شهر">
+    <div class="err" id="m_err"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn primary" id="m_save">حفظ</button><button class="btn soft" id="m_cancel">إلغاء</button></div></div>`;
+  document.body.appendChild(bg);
+  const close=()=>bg.remove();
+  bg.onclick=e=>{ if(e.target===bg) close(); }; bg.querySelector('#m_cancel').onclick=close;
+  bg.querySelector('#m_gen').onclick=()=>bg.querySelector('#m_pass').value=rnd(4,'0123456789')+rnd(2);
+  bg.querySelector('#m_name').oninput=e=>{ if(isNew && !bg.querySelector('#m_user').dataset.touched){ bg.querySelector('#m_user').value=suggestUser(e.target.value); } };
+  bg.querySelector('#m_user').oninput=e=>e.target.dataset.touched=1;
+  bg.querySelector('#m_save').onclick=async()=>{
+    const s={name:bg.querySelector('#m_name').value.trim(),phone:normPhone(bg.querySelector('#m_phone').value),user:bg.querySelector('#m_user').value.trim(),pass:bg.querySelector('#m_pass').value.trim(),notes:bg.querySelector('#m_notes').value.trim(),status:a.status||'active'};
+    if(!s.name) return bg.querySelector('#m_err').textContent='اكتب اسم الطالب';
+    if(!/^[A-Za-z0-9._-]{3,30}$/.test(s.user)) return bg.querySelector('#m_err').textContent='اسم المستخدم بالإنجليزي أو أرقام فقط (3 أحرف على الأقل)';
+    if(s.pass.length<4) return bg.querySelector('#m_err').textContent='كلمة المرور 4 أحرف على الأقل';
+    try{ await api('saveStudent',{atoken:A,student:s,isNew,orig:isNew?'':a.user}); close(); await load(); toast('تم الحفظ'); if(isNew && s.phone && confirm('تم إنشاء الحساب. هل تريد فتح واتساب لإرسال بيانات الدخول للطالب؟')) window.open(waLink(credMsg(s),s.phone),'_blank'); }
+    catch(e){ bg.querySelector('#m_err').textContent=e.message; }
+  };
+}
+const TR={'ا':'a','أ':'a','إ':'e','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'th','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','و':'w','ي':'y','ى':'a','ئ':'e','ؤ':'o','ء':''};
+function suggestUser(n){ const p=n.trim().split(/\s+/); const t=w=>[...(w||'')].map(c=>TR[c]??(/[a-z0-9]/i.test(c)?c.toLowerCase():'')).join(''); const u=(t(p[0])+(p[1]?'.'+t(p[1]).slice(0,3):'')).slice(0,18); return u?u+rnd(2,'0123456789'):''; }
+
+/* ---------- csv ---------- */
+function download(name, rows){
+  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=name; a.click();
+}
+
+/* ---------- bind ---------- */
+function bind(){
+  $$('[data-go]').forEach(b=>b.onclick=()=>$(`.side [data-tab="${b.dataset.go}"]`).click());
+  const q=$('#q'); if(q) q.oninput=()=>{ const s=q.value.trim().toLowerCase(); $$('.tbl tr').forEach((tr,i)=>{ if(i) tr.style.display=tr.textContent.toLowerCase().includes(s)?'':'none'; }); };
+  if($('#add')) $('#add').onclick=()=>studentModal(null);
+  $$('[data-edit]').forEach(b=>b.onclick=()=>studentModal(Object.assign({},D.accounts.find(a=>a.user===b.dataset.edit))));
+  $$('[data-toggle]').forEach(b=>b.onclick=async()=>{ const a=Object.assign({},D.accounts.find(x=>x.user===b.dataset.toggle)); a.status=a.status==='active'?'blocked':'active'; await api('saveStudent',{atoken:A,student:a,isNew:false,orig:a.user}); await load(); toast(a.status==='active'?'تم تفعيل الحساب':'تم إيقاف الحساب'); });
+  $$('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('حذف حساب '+b.dataset.del+' نهائيًا؟ (يمكنك بدلًا من ذلك «إيقاف» الحساب)')) return; await api('deleteStudent',{atoken:A,user:b.dataset.del}); await load(); toast('تم الحذف'); });
+  if($('#copyNums')) $('#copyNums').onclick=()=>{ navigator.clipboard.writeText(leads().filter(l=>l.consent!=='no').map(l=>l.phone).join('\n')); toast('تم نسخ الأرقام'); };
+  if($('#csv')) $('#csv').onclick=()=>download('free-signups.csv',[['الاسم','الجوال','الصف','عدد الاختبارات','أفضل نتيجة','أول تسجيل','آخر نشاط','موافقة']].concat(leads().map(l=>[l.name,l.phone,l.grade,l.tests.size,l.best,l.first,l.last,l.consent])));
+  if($('#csvr')) $('#csvr').onclick=()=>download('results.csv',[['الوقت','الاسم','المستخدم','الجوال','النوع','الاختبار','الدرجة','النسبة','الدقائق']].concat(finishes().map(a=>[a.time,a.name,a.user,a.phone,a.kind,a.title,a.score,a.percent,a.minutes])));
+  if($('#saveTpl')) $('#saveTpl').onclick=()=>{ localStorage.setItem(TPL_KEY,$('#tpl').value); toast('تم حفظ الرسالة'); };
+  if($('#savePass')) $('#savePass').onclick=async()=>{ const a=$('#np1').value,b=$('#np2').value; if(a!==b) return $('#perr').textContent='كلمتا المرور غير متطابقتين'; try{ await api('setAdminPass',{atoken:A,newPass:a}); toast('تم تغيير كلمة المرور'); $('#perr').textContent=''; }catch(e){ $('#perr').textContent=e.message; } };
+  if($('#resetDemo')) $('#resetDemo').onclick=async()=>{ await api('reset'); location.reload(); };
+}
+
+A=sessionStorage.getItem('lotfi_atok'); if(A) load();
+</script>
+</body>
+</html>
