@@ -74,7 +74,7 @@ section.block{padding:34px 0}
 .hero h1 span{color:var(--gold)}
 .hero p.lead{font-size:18.5px;color:#3c465a;margin:0 0 20px;max-width:34em}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.hero-logo{background:radial-gradient(circle at 50% 45%,#fff 0,#fffdf8 45%,#f3ead3 100%);border:1px solid var(--line);border-radius:28px;padding:22px;display:grid;place-items:center;box-shadow:var(--shadow)}
+.hero-logo{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;display:grid;place-items:center;box-shadow:var(--shadow)}
 .hero-logo img{max-height:420px;width:auto}
 .stats{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap}
 .stats div b{display:block;font-family:'El Messiri';font-size:26px;color:var(--navy);line-height:1.1}
@@ -228,5 +228,4 @@ footer .num{color:var(--gold-2);font-weight:800;letter-spacing:.5px}
 .contact-card .nums .num{font-size:23px}
 .endbtn{position:fixed;bottom:16px;right:16px;z-index:30}
 
-.about .pic{background:none;border:0;padding:0}
 .brand img{object-fit:contain}
