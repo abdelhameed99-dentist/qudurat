@@ -53,6 +53,36 @@ async function api(action, data = {}) {
   if (j && j.error) { const e = new Error(j.error === 'busy' ? 'الخدمة مشغولة، حاول بعد لحظات' : j.error); e.fatal = !!j.fatal; throw e; }
   return j;
 }
+function deviceId() { let d = localStorage.getItem('lotfi_device'); if (!d) { d = newId(); localStorage.setItem('lotfi_device', d); } return d; }
+/* "add your feedback": goes to the teacher's dashboard for approval */
+function feedbackPopup(who) {
+  const bg = document.createElement('div'); bg.className = 'modal-bg'; let rating = 5;
+  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><h2>${who.bonus ? 'أرسل رأيك واحصل على اختبار إضافي' : 'أضف رأيك'}</h2>
+    <div class="stars" role="radiogroup" aria-label="التقييم">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-s="${i}" aria-label="${i} من 5">★</button>`).join('')}</div>
+    ${who.token || who.name ? '' : '<input class="inp" id="fb_name" placeholder="اسمك" autocomplete="name">'}
+    <textarea class="inp" id="fb_text" rows="4" maxlength="600" placeholder="كيف كانت تجربتك؟"></textarea>
+    <p class="muted" style="font-size:12.5px;margin:8px 0 0">قد يُعرض رأيك باسمك الأول بعد موافقة الأستاذ.</p>
+    <div class="err" id="fb_err"></div>
+    <div class="row"><button class="btn primary" id="fb_send">إرسال</button><button class="btn soft" data-x>إلغاء</button></div></div>`;
+  document.body.appendChild(bg);
+  const q = s => bg.querySelector(s), close = () => bg.remove();
+  const paint = () => bg.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', +b.dataset.s <= rating));
+  bg.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { rating = +b.dataset.s; paint(); }); paint();
+  bg.onclick = e => { if (e.target === bg) close(); }; q('[data-x]').onclick = close;
+  window.addEventListener('hashchange', close, { once: true });
+  q('#fb_send').onclick = async () => {
+    const text = q('#fb_text').value.trim();
+    if (text.length < 3) { q('#fb_err').textContent = 'اكتب رأيك أولًا'; return; }
+    q('#fb_send').disabled = true; q('#fb_err').textContent = '';
+    try {
+      const r = await api('feedback', { bonus: !!who.bonus, text, rating, kind: who.kind, name: who.name || (q('#fb_name') ? q('#fb_name').value.trim() : ''), phone: who.phone || '', token: who.token || '' });
+      const codeBox = r.code ? `<div class="codebox"><small>كود خصم 10% على الاشتراك</small><b class="ltr">${esc(r.code)}</b><div class="row"><button class="btn soft sm" data-copy>نسخ الكود</button><a class="btn wa sm" target="_blank" rel="noopener" href="${waLink('السلام عليكم أ. لطفي، هذا كود الخصم الخاص بي: ' + r.code)}">${ICONS.wa}أرسله للأستاذ</a></div><small>يُفعَّل بعد موافقة الأستاذ، ويُستخدم مرة واحدة.</small></div>` : '';
+      q('.modal').innerHTML = `<h2>شكرًا لك 🌟</h2><p>وصل رأيك إلى أ. لطفي.${r.bonus ? '<br><b>حصلت على اختبار إضافي اليوم 🎁</b>' : ''}</p>${codeBox}<div class="row"><button class="btn primary" data-ok>${r.bonus ? 'ابدأ الاختبار الآن' : 'حسنًا'}</button></div>`;
+      if (q('[data-copy]')) q('[data-copy]').onclick = () => { navigator.clipboard.writeText(r.code); toast('تم نسخ الكود'); };
+      q('[data-ok]').onclick = () => { close(); if (r.bonus && who.onBonus) who.onBonus(); };
+    } catch (e) { q('#fb_err').textContent = e.message; q('#fb_send').disabled = false; }
+  };
+}
 function newId() { const a = new Uint32Array(3); crypto.getRandomValues(a); return Date.now().toString(36) + '-' + [...a].map(x => x.toString(36)).join(''); }
 
 /* ---------------- outbox: nothing is dropped until the server confirms it ---------------- */
@@ -91,14 +121,26 @@ const Mock = {
     return d;
   },
   save(d) { localStorage.setItem(this.key, JSON.stringify(d)); },
+  async answersFor(d) { // give the sample results realistic answers so the student file can be previewed
+    const free = await fetch((location.pathname.includes('/school/') ? '../' : '') + 'data/free.json').then(r => r.json()).catch(() => []);
+    d.activity.filter(a => a.event === 'finish' && !a.answers).forEach(a => {
+      const t = free.find(x => x.no == a.test); if (!t || a.kind === 'member') return;
+      const sec = {}, ans = []; let right = 0, n = 0;
+      t.sections.forEach(s => s.items.forEach(it => (it.qs || [it]).forEach(q => {
+        const ok = ((n * 37 + a.test * 11) % 100) < (+a.percent || 50); n++;
+        ans.push(q.id + ':' + (ok ? q.a : (q.a + 1) % 4)); sec[s.key] = sec[s.key] || [0, 0]; sec[s.key][1]++; if (ok) { sec[s.key][0]++; right++; } })));
+      a.answers = ans.join(','); a.sections = Object.entries(sec).map(([k, v]) => k + ':' + v[0] + '/' + v[1]).join(','); a.percent = Math.round(right / n * 100); a.score = right + '/' + n; a.title = a.title || t.title;
+    });
+  },
   seed() {
     const now = Date.now(), day = 864e5, iso = t => new Date(t).toISOString();
     const acc = [
-      { user: 'demo', pass: '1234', name: 'طالب تجريبي', phone: '0500000001', status: 'active', created: iso(now - 9 * day), lastLogin: '', notes: 'حساب للتجربة', expires: '' },
-      { user: 'sara.k', pass: '4821', name: 'سارة خالد', phone: '0500000002', status: 'active', created: iso(now - 5 * day), lastLogin: iso(now - day), notes: 'مجموعة الأحد', expires: '' },
+      { user: 'demo', pass: '1234', devices: [], name: 'طالب تجريبي', phone: '0500000001', status: 'active', created: iso(now - 9 * day), lastLogin: '', notes: 'حساب للتجربة', expires: '' },
+      { user: 'sara.k', pass: '4821', devices: ['x1', 'x2'], seen: ['x1', 'x2', 'x3', 'x4', 'x5'], name: 'سارة خالد', phone: '0500000002', status: 'active', created: iso(now - 5 * day), lastLogin: iso(now - day), notes: 'مجموعة الأحد', expires: '' },
       { user: 'omar22', pass: '7710', name: 'عمر فهد', phone: '0500000003', status: 'blocked', created: iso(now - 20 * day), lastLogin: iso(now - 12 * day), notes: 'انتهى الاشتراك', expires: '' }
     ];
     const names = [['ريم عبدالله', '0500000011'], ['فيصل ناصر', '0500000012'], ['جود سعد', '0500000013'], ['تركي محمد', '0500000014'], ['لمى علي', '0500000015']];
+    const school = [['طالب مدرسة ١', '0500000021', 72], ['طالب مدرسة ٢', '0500000022', 56], ['طالب مدرسة ٣', '0500000023', 88]];
     const act = [];
     names.forEach(([n, p], i) => {
       const t = now - (i + 1) * day / 2, test = (i % 5) + 1, pc = [44, 68, 52, 80, 36][i];
@@ -106,7 +148,11 @@ const Mock = {
       act.push({ time: iso(t + 20 * 6e4), kind: 'free', event: 'finish', test, title: 'الاختبار المجاني ' + test, name: n, phone: p, user: '', grade: 'الثالث الثانوي', score: Math.round(pc / 4) + '/25', percent: pc, minutes: 18, mode: 'instant' });
     });
     act.push({ time: iso(now - day), kind: 'member', event: 'finish', test: 1, title: 'الاختبار المحاكي الأول', name: 'سارة خالد', phone: '0500000002', user: 'sara.k', score: '33/45', percent: 73, minutes: 31, mode: 'end' });
-    return { accounts: acc, activity: act, adminPass: 'admin' };
+    school.forEach(([n, p, pc], i) => { const t = now - (i + 1) * 36e5;
+      ['start', 'finish'].forEach(ev => act.push({ time: iso(t), kind: 'school', event: ev, test: i + 1, title: 'الاختبار المجاني ' + (i + 1), name: n, phone: p, user: '', grade: 'الأول الثانوي', percent: ev === 'finish' ? pc : '', score: '', mode: 'instant' })); });
+    const feedback = [{ id: 'f1', time: iso(now - day / 3), kind: 'member', name: 'سارة خالد', phone: '0500000002', user: 'sara.k', rating: 5, text: 'الاختبارات ساعدتني أعرف أخطائي بسرعة، شكرًا أستاذ.', status: 'pending' },
+      { id: 'f2', code: 'LM10-7QK4M', codeStatus: 'new', usedAt: '', time: iso(now - day), kind: 'free', name: 'ريم عبدالله', phone: '0500000011', user: '', rating: 4, text: 'الأسئلة ممتازة وقريبة من الاختبار.', status: 'approved' }];
+    return { accounts: acc, activity: act, feedback, adminPass: 'admin' };
   },
   async tests() {
     if (!this._t) this._t = await fetch('private/members.json').then(r => r.json()).catch(() => []);
@@ -116,23 +162,26 @@ const Mock = {
     await new Promise(r => setTimeout(r, 250));
     const db = this.db();
     const list = async () => (await this.tests()).map(t => ({ no: t.no, title: t.title, kind: t.kind, count: t.count }));
-    const who = tok => { const u = db.accounts.find(a => 'tok:' + a.user === tok); if (!u || u.status !== 'active') throw new Error('انتهت الجلسة، سجّل الدخول مرة أخرى'); return u; };
+    const who = tok => { const [t, dev] = String(tok || '').split('|'); const u = db.accounts.find(a => 'tok:' + a.user === t); if (!u || u.status !== 'active' || !(u.devices || []).includes(dev)) { const e = new Error('تم تسجيل الدخول إلى حسابك من جهازين آخرين. سجّل الدخول مرة أخرى.'); e.fatal = true; throw e; } return u; };
     const admin = tok => { if (tok !== 'admintok') throw new Error('غير مصرح'); };
     switch (action) {
       case 'log': if (!(d.event === 'finish' && d.aid && db.activity.some(a => a.aid === d.aid && a.event === 'finish'))) { db.activity.push(Object.assign({ time: new Date().toISOString() }, d)); this.save(db); } return { ok: 1 };
       case 'start': {
-        const paid = d.token && db.accounts.some(a => 'tok:' + a.user === d.token && a.status === 'active');
+        const paid = d.token && db.accounts.some(a => 'tok:' + a.user === String(d.token).split('|')[0] && a.status === 'active');
         const today = new Date().toDateString(), key = normPhoneIntl(d.phone);
         const used = db.activity.filter(a => a.kind === 'free' && a.event === 'start' && normPhoneIntl(a.phone) === key && new Date(a.time).toDateString() === today);
-        if (!paid && used.length >= 3 && !used.some(a => a.aid === d.aid)) { const r = new Date(); r.setHours(24, 0, 0, 0); return { limit: true, resetAt: r.getTime() }; }
+        const got = (db.bonus || {})[key];
+        if (!paid && used.length >= 3 + (got === today ? 1 : 0) && !used.some(a => a.aid === d.aid)) { const r = new Date(); r.setHours(24, 0, 0, 0); return { limit: true, resetAt: r.getTime(), offer: !got }; }
         db.activity.push(Object.assign({ time: new Date().toISOString() }, d, { kind: 'free', event: 'start' })); this.save(db); return { ok: 1 };
       }
       case 'login': {
         const u = db.accounts.find(a => a.user.toLowerCase() === String(d.user || '').trim().toLowerCase());
         if (!u || u.pass !== String(d.pass || '').trim()) throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
         if (u.status !== 'active') throw new Error('هذا الحساب موقوف حاليًا. تواصل مع ' + CFG.teacher);
-        u.lastLogin = new Date().toISOString(); this.save(db);
-        return { token: 'tok:' + u.user, name: u.name, user: u.user };
+        u.lastLogin = new Date().toISOString();
+        u.devices = (Array.isArray(u.devices) ? u.devices : []).filter(x => x !== d.device).concat([d.device]).slice(-2);
+        u.seen = [...new Set([...(Array.isArray(u.seen) ? u.seen : []), d.device])]; this.save(db);
+        return { token: 'tok:' + u.user + '|' + d.device, name: u.name, user: u.user };
       }
       case 'me': {
         const u = who(d.token);
@@ -141,7 +190,14 @@ const Mock = {
       }
       case 'test': { who(d.token); const t = (await this.tests()).find(x => x.no == d.no); if (!t) throw new Error('الاختبار غير موجود'); return t; }
       case 'adminLogin': if (d.pass !== db.adminPass) throw new Error('كلمة المرور غير صحيحة'); return { atoken: 'admintok' };
-      case 'adminData': admin(d.atoken); return { accounts: db.accounts, activity: db.activity, tests: await list() };
+      case 'logout': { const [t, dev] = String(d.token || '').split('|'); const u = db.accounts.find(a => 'tok:' + a.user === t); if (u) { u.devices = (u.devices || []).filter(x => x !== dev); this.save(db); } return { ok: 1 }; }
+      case 'resetDevices': { admin(d.atoken); const u = db.accounts.find(a => a.user === d.user); if (u) u.devices = []; this.save(db); return { ok: 1 }; }
+      case 'feedback': { if (String(d.text || '').trim().length < 3) throw new Error('اكتب رأيك أولًا'); const u = d.token ? who(d.token) : null; let bonus = false; if (!u && d.bonus) { if (String(d.text).trim().length < 10) throw new Error('اكتب رأيك بجملة قصيرة على الأقل'); db.bonus = db.bonus || {}; const k = normPhoneIntl(d.phone); if (!db.bonus[k]) { db.bonus[k] = new Date().toDateString(); bonus = true; } }
+        let code = '', fresh = false; if (!u && d.kind === 'free') { if (String(d.text).trim().length < 10) throw new Error('اكتب رأيك بجملة قصيرة على الأقل'); const mine = (db.feedback || []).find(x => x.code && normPhoneIntl(x.phone) === normPhoneIntl(d.phone)); code = mine ? mine.code : 'LM10-' + Math.random().toString(36).slice(2, 7).toUpperCase(); fresh = !mine; }
+        db.feedback = db.feedback || []; db.feedback.push({ code: fresh ? code : '', codeStatus: fresh ? 'new' : '', usedAt: '', bonus: bonus ? 'yes' : '', id: newId(), time: new Date().toISOString(), kind: u ? 'member' : (d.kind || 'free'), name: u ? u.name : d.name, phone: u ? u.phone : d.phone, user: u ? u.user : '', rating: d.rating, text: String(d.text).trim().slice(0, 600), status: 'pending' }); this.save(db); return { ok: 1, bonus, code }; }
+      case 'setCode': { admin(d.atoken); const f = (db.feedback || []).find(x => x.id === d.id && x.code); if (!f) throw new Error('الكود غير موجود'); if (f.codeStatus === 'used') throw new Error('هذا الكود استُخدم من قبل ولا يمكن استخدامه مرة أخرى'); if (d.codeStatus === 'used' && f.codeStatus !== 'approved') throw new Error('اعتمد الكود أولًا'); f.codeStatus = d.codeStatus; if (d.codeStatus === 'used') f.usedAt = new Date().toISOString(); this.save(db); return { ok: 1 }; }
+      case 'setFeedback': { admin(d.atoken); const f = (db.feedback || []).find(x => x.id === d.id); if (f) f.status = d.status; this.save(db); return { ok: 1 }; }
+      case 'adminData': admin(d.atoken); await this.answersFor(db); this.save(db); return { accounts: db.accounts.map(a => Object.assign({}, a, { devices: (a.devices || []).length, seen: (a.seen || []).length })), feedback: db.feedback || [], activity: db.activity, tests: await list() };
       case 'saveStudent': {
         admin(d.atoken); const s = d.student; s.user = String(s.user || '').trim();
         if (!s.user || !s.pass) throw new Error('اسم المستخدم وكلمة المرور مطلوبان');
@@ -152,6 +208,8 @@ const Mock = {
       }
       case 'deleteStudent': admin(d.atoken); db.accounts = db.accounts.filter(a => a.user !== d.user); this.save(db); return { ok: 1 };
       case 'setAdminPass': admin(d.atoken); if (String(d.newPass || '').length < 6) throw new Error('كلمة المرور قصيرة (6 أحرف على الأقل)'); db.adminPass = d.newPass; this.save(db); return { ok: 1 };
+      case 'saveDraft': admin(d.atoken); return { ok: 1 };
+      case 'adminTest': { admin(d.atoken); const t = (await this.tests()).find(x => x.no == d.no); if (!t) throw new Error('الاختبار غير موجود'); return t; }
       case 'reset': localStorage.removeItem(this.key); return { ok: 1 };
     }
     throw new Error('unknown action');
