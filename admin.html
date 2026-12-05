@@ -8,424 +8,1893 @@
 <link rel="icon" href="assets/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=18">
+<link rel="stylesheet" href="assets/app.css?v=30">
 <style>
-body{background:#f4f2ec}
-.dash{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-.side{background:var(--navy-3);color:#c9d1e2;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
-.side .who{display:flex;gap:10px;align-items:center;padding:4px 6px 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
-.side .who img{width:44px;height:44px;border-radius:50%;background:#fff}
-.side .who b{color:#fff;font-family:'El Messiri';display:block;line-height:1.2}
-.side .who small{color:var(--gold-2);font-size:12px;font-weight:700}
-.side button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;font-weight:700;font-size:15px}
-.side button svg{width:19px;height:19px}
-.side button:hover{background:rgba(255,255,255,.06);color:#fff}
-.side button.on{background:rgba(217,184,102,.14);color:var(--gold-2)}
-.side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:4px}
-.main{padding:24px 26px;min-width:0}
-.main h1{font-size:27px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
-.kpi span{color:var(--muted);font-size:13.5px;font-weight:700}
-.kpi b{display:block;font-family:'El Messiri';font-size:30px;color:var(--navy);line-height:1.2}
-.kpi small{color:var(--ok);font-weight:700}
+body{background:#f4f2ec;color:var(--ink)}
+.dash{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}
+.dash-col{min-width:0;display:flex;flex-direction:column}
+.side{background:var(--navy-3);color:#c9d1e2;padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:3px;z-index:45}
+.side .who-box{display:flex;gap:10px;align-items:center;padding:4px 6px 14px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.side .who-box img{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
+.side .who-box b{color:#fff;display:block;line-height:1.25;font-size:15.5px}
+.side .who-box small{color:var(--gold-2);font-size:12px;font-weight:600}
+.side .x-side{display:none;margin-inline-start:auto;background:rgba(255,255,255,.08);border:0;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer}
+.side button[data-tab],.side .bottom button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;font-weight:600;font-size:14.5px;font-family:var(--font);color:#c9d1e2;transition:background .15s,color .15s}
+.side button svg{width:18px;height:18px;flex:none}
+.side button[data-tab]:hover,.side .bottom button:hover{background:rgba(255,255,255,.07);color:#fff}
+.side button[data-tab].on{background:rgba(217,184,102,.16);color:var(--gold-2);font-weight:700}
+.bdg{margin-inline-start:auto;background:rgba(255,255,255,.14);color:#fff;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;line-height:1.5}
+.bdg:empty{display:none}
+.bdg.red{background:var(--bad);color:#fff}
+.bdg.warn{background:rgba(217,184,102,.25);color:var(--gold-2)}
+.side .bottom{margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:5px}
+.side .btn.soft{background:rgba(255,255,255,.09);color:#e5ebf5;justify-content:center;font-size:13px;padding:7px 10px}
+.side .btn.soft:hover{background:rgba(255,255,255,.16);color:#fff}
+.side-phones{font-size:11.5px;color:#9aa6bf;text-align:center;padding:4px 2px;line-height:1.6}
+.side-phones a{color:var(--gold-2);font-weight:600}
+.side-backdrop{position:fixed;inset:0;background:rgba(11,24,48,.48);z-index:40}
+
+/* Gate */
+.gate-card{max-width:430px;margin:7vh auto;text-align:center;padding:28px 26px}
+.gate-card img{width:180px;margin:0 auto 6px;border-radius:18px}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap .inp{padding-inline-end:44px}
+.pw-eye{position:absolute;inset-inline-end:8px;background:none;border:0;color:var(--muted);cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:8px}
+.pw-eye:hover{background:rgba(19,38,74,.06);color:var(--navy)}
+.pw-eye svg{width:18px;height:18px}
+
+/* Sticky Top Utility Bar & Mobile Nav */
+.topbar-admin{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 26px;background:rgba(244,242,236,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.global-search{flex:1;min-width:220px;max-width:460px;position:relative;display:flex;align-items:center}
+.global-search .inp{padding:9px 36px 9px 34px;font-size:14px;border-radius:999px;background:#fff}
+.gs-ico{position:absolute;inset-inline-start:12px;color:var(--muted);display:grid;place-items:center;pointer-events:none}
+.gs-ico svg{width:16px;height:16px}
+.gs-kbd{position:absolute;inset-inline-end:10px;font-size:11.5px;color:var(--muted);background:#f3f1ea;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-family:ui-monospace,monospace;pointer-events:none}
+.gs-pop{position:absolute;top:calc(100% + 6px);inset-inline:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lift);max-height:360px;overflow-y:auto;z-index:35;padding:6px}
+.gs-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:13.5px}
+.gs-item:hover{background:#f5f3ec}
+.gs-item small{color:var(--muted);font-size:12px}
+.sync-pill{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.dot-ok{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.mobile-head,.mobile-tabs{display:none}
+.ic-btn{background:rgba(255,255,255,.1);border:0;color:#fff;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.ic-btn svg{width:19px;height:19px}
+
+/* Main Content, KPIs & Action Queue */
+.main{padding:22px 26px 64px;min-width:0}
+.main h1{font-size:25px}
+.btn.xs{padding:4px 10px;font-size:12.5px;border-radius:999px}
+.local-tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#7a5a14;background:rgba(184,145,63,.14);padding:2px 8px;border-radius:999px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.kpi span{color:var(--muted);font-size:13px;font-weight:600;display:block}
+.kpi b{display:block;font-size:27px;color:var(--navy);line-height:1.25;margin:2px 0;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--ok);font-weight:600;font-size:12px}
+.kpi small.down{color:var(--bad)}.kpi small.warn{color:#9a6b10}.kpi small.muted{color:var(--muted)}
+
+.q-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.q-col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.q-head h3{font-size:15.5px;display:flex;align-items:center;gap:6px}
+.q-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(19,38,74,.07);font-size:13.5px}
+.q-item:last-child{border-bottom:0;padding-bottom:0}
+.q-meta{min-width:0;flex:1}
+.q-meta b{display:block;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-meta small{color:var(--muted);font-size:12px;display:block}
+.q-acts{display:flex;gap:4px;flex:none;align-items:center}
+
+.grid-2col{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-bottom:16px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
-.panel-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.panel-h h2{font-size:20px;flex:1}
-.tbl{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:12px}
-.tbl table.t td{font-size:14.5px}
+.panel-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.panel-h h2{font-size:18.5px;flex:1;min-width:160px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+.filters small{opacity:.7;margin-inline-start:3px}
+.search{max-width:260px;padding:8px 13px;font-size:14px}
+
+/* Tables & Sort */
+.tbl{overflow:auto;max-height:66vh;border:1px solid var(--line);border-radius:14px}
 .tbl table.t{min-width:860px}
-.tbl table.t th{white-space:nowrap}
-.acts{display:flex;gap:6px;flex-wrap:nowrap}
-.acts .btn{padding:6px 10px;font-size:13px}
-.search{max-width:280px;padding:9px 12px}
-.modal-bg{position:fixed;inset:0;background:rgba(11,24,48,.45);display:grid;place-items:center;z-index:60;padding:16px}
-.modal{background:#fff;border-radius:20px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.pw{font-family:ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:embed}
+.tbl table.t th{white-space:nowrap;background:#faf8f3;position:sticky;top:0;z-index:2;font-weight:700;font-size:13px}
+.tbl table.t td{font-size:14px;padding:10px}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--navy)}
+th.sort::after{content:" ↕";opacity:.35;font-size:11px}
+th.sort.asc::after{content:" ▲";opacity:1;color:var(--gold)}
+th.sort.desc::after{content:" ▼";opacity:1;color:var(--gold)}
+tr.rowp{cursor:pointer}
+tr.rowp:hover td{background:rgba(19,38,74,.025)}
+.acts{display:flex;gap:5px;flex-wrap:nowrap;align-items:center}
+.acts .btn{padding:5px 10px;font-size:12.5px}
+.pw{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed}
 td.pw{text-align:right}
-.bars .r{display:grid;grid-template-columns:170px 1fr 50px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
-.empty{color:var(--muted);text-align:center;padding:26px}
-.mobile-tabs{display:none}
-@media (max-width:900px){
-  .dash{grid-template-columns:1fr}.side{display:none}
-  .mobile-tabs{display:flex;gap:6px;overflow:auto;padding:10px 14px;background:var(--navy-3);position:sticky;top:0;z-index:5}
-  .mobile-tabs button{all:unset;color:#c9d1e2;padding:7px 12px;border-radius:10px;font-weight:700;white-space:nowrap}
-  .mobile-tabs button.on{background:rgba(217,184,102,.18);color:var(--gold-2)}
-  .main{padding:16px}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}
-  .bars .r{grid-template-columns:110px 1fr 40px}
-}
-.dash>div{min-width:0}
-.side .btn.soft{background:rgba(255,255,255,.1);color:#fff}
-.kpi b{font-family:var(--font)}
-.side button{font-family:var(--font)}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.filters small{opacity:.65;margin-inline-start:4px}
-tr.rowp{cursor:pointer}tr.rowp:hover td{background:rgba(19,38,74,.025)}
-.drawer-bg{position:fixed;inset:0;background:rgba(11,24,48,.4);z-index:60;display:flex;justify-content:flex-end}
-.drawer{background:#fff;width:min(620px,100%);height:100%;overflow:auto;padding:24px}
-.drawer h2{font-size:23px}.drawer h3{font-size:16.5px;margin:24px 0 10px}
-.d-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.d-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.d-kpis div{background:#f6f5f2;border-radius:14px;padding:12px}
-.d-kpis span{display:block;font-size:12px;color:var(--muted)}.d-kpis b{font-size:22px;color:var(--navy);display:block}.d-kpis small{font-size:11px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:24px;font-size:14.5px}
+
+/* Bars & WhatsApp Dropdown */
+.bars .r{display:grid;grid-template-columns:155px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar-mini i.ok{background:var(--ok)}.bar-mini i.mid{background:var(--gold)}.bar-mini i.bad{background:var(--bad)}
+.wa-wrap{position:relative;display:inline-flex}
+.wa-wrap .wa-trig{padding:5px 7px;border-start-start-radius:0;border-end-start-radius:0;border-inline-start:1px solid rgba(255,255,255,.25);margin-inline-start:-2px}
+.wa-wrap .wa-main{border-start-end-radius:0;border-end-end-radius:0}
+.wa-dd{position:absolute;top:calc(100% + 4px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lift);min-width:185px;z-index:30;padding:5px;display:none}
+.wa-dd.open{display:block}
+.wa-dd a{display:block;padding:6px 10px;font-size:13px;border-radius:8px;color:var(--ink);font-weight:500;white-space:nowrap}
+.wa-dd a:hover{background:#f4f2ec;color:var(--navy)}
+
+/* Upgraded Drawer & Modals */
+.drawer-bg{position:fixed;inset:0;background:rgba(11,24,48,.42);backdrop-filter:blur(4px);z-index:60;display:flex;justify-content:flex-end}
+.drawer{background:#fff;width:min(660px,100%);height:100%;overflow-y:auto;padding:0;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(11,24,48,.18)}
+.drawer-head{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);padding:16px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.drawer-body{padding:18px 24px 36px}
+.drawer h2{font-size:22px}.drawer h3{font-size:16px;margin:22px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.d-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.d-kpis div{background:#f6f5f2;border-radius:14px;padding:11px 12px}
+.d-kpis span{display:block;font-size:12px;color:var(--muted)}.d-kpis b{font-size:21px;color:var(--navy);display:block}.d-kpis small{font-size:11px;color:var(--muted)}
 .d-kpis b.up{color:var(--ok)}.d-kpis b.down{color:var(--bad)}
-.spark{display:flex;gap:8px;align-items:flex-end;height:110px;direction:rtl}
-.spark div{flex:1;max-width:38px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
-.spark i{display:block;width:100%;background:var(--gold);border-radius:6px 6px 2px 2px;max-height:85%}
-.spark small{font-size:11px;color:var(--muted)}
 .att{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
 .att summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.att summary::-webkit-details-marker{display:none}
 .att summary small{display:block;color:var(--muted);font-size:12.5px}
-.miss{border-top:1px solid var(--line);padding:10px 0;font-size:14px}.miss p{margin:0 0 4px;font-weight:600}.miss .chip{white-space:normal}
-@media (max-width:620px){.d-kpis{grid-template-columns:1fr 1fr}.drawer{padding:18px}}
+.miss{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.miss p{margin:0 0 5px;font-weight:600}
+.miss .chip{white-space:normal}
+.note-box{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:12px}
+
+.modal-bg .modal.adm{text-align:right;width:min(540px,100%);max-height:92vh;overflow-y:auto;padding:24px;border-radius:22px}
+.modal-bg .modal.adm.wide{width:min(720px,100%)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.f-row{display:flex;gap:6px;align-items:center}
+
+/* Question Bank & Reports Inline Preview */
+.q-card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;background:#fff;transition:border-color .15s}
+.q-card:hover{border-color:var(--gold-2)}
+.q-card.flagged{border-inline-start:4px solid var(--bad)}
+.q-card.warn-b{border-inline-start:4px solid var(--gold)}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.q-opt{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#faf9f5;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.q-opt.ans{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.psg-box{background:#faf8f2;border-inline-start:3px solid var(--gold);padding:10px 14px;border-radius:10px;font-size:13.5px;line-height:1.85;margin:8px 0;max-height:160px;overflow-y:auto;white-space:pre-wrap}
+
+/* Feedback Summary */
+.fb-sum{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}
+.fb-big{text-align:center;border-inline-end:1px solid var(--line);padding-inline-end:16px}
+.fb-big b{font-size:38px;color:var(--navy);line-height:1.1;display:block}
+.fb-dist .fb-r{display:grid;grid-template-columns:56px 1fr 42px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .q-strip,.grid-2col{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .dash{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 0 0 auto;width:270px;transform:translateX(100%);transition:transform .22s ease}
+  .side.open{transform:translateX(0)}
+  .side .x-side{display:grid;place-items:center}
+  .mobile-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--navy-3);color:#fff}
+  .m-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+  .m-brand img{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:contain}
+  .m-acts{display:flex;align-items:center;gap:6px}
+  .m-acts .btn.soft{background:rgba(255,255,255,.12);color:#fff}
+  .mobile-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#132445;position:sticky;top:0;z-index:25;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mobile-tabs button{all:unset;cursor:pointer;color:#c9d1e2;padding:6px 12px;border-radius:999px;font-weight:600;font-size:13.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-family:var(--font)}
+  .mobile-tabs button.on{background:rgba(217,184,102,.2);color:var(--gold-2);font-weight:700}
+  .topbar-admin{position:static;padding:10px 14px}
+  .main{padding:16px 14px 72px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid2,.q-opts,.fb-sum{grid-template-columns:1fr}
+  .fb-big{border-inline-end:0;border-bottom:1px solid var(--line);padding:0 0 12px}
+  .bars .r{grid-template-columns:110px 1fr 44px}
+}
+@media (max-width:620px){
+  .d-kpis{grid-template-columns:1fr 1fr}
+  .drawer-head,.drawer-body{padding-inline:16px}
+  .sync-pill span#syncTime{display:none}
+}
 </style>
 </head>
 <body>
 <div id="demoflag" class="demo-flag hide">نسخة معاينة: البيانات هنا تجريبية وتُحفظ في هذا المتصفح فقط. كلمة مرور المعاينة: admin</div>
 
-<!-- login -->
-<div id="gate" class="wrap"><div class="form" style="margin-top:8vh"><div class="card" style="text-align:center">
-  <img src="assets/personal.jpg" alt="" style="width:220px;margin:0 auto">
-  <h1 style="font-size:24px;margin-top:8px">لوحة تحكم أ. لطفي</h1>
-  <p class="muted" style="margin:2px 0 0;font-size:15px">إدارة الطلاب والاختبارات والتواصل</p>
-  <label class="f" for="ap" style="text-align:right">كلمة مرور الإدارة</label>
-  <input class="inp" id="ap" type="password" dir="ltr" autocomplete="current-password">
-  <div class="err" id="aerr"></div>
-  <button class="btn primary block" id="ago">دخول</button>
-</div></div></div>
+<!-- Auth Gate -->
+<div id="gate" class="wrap">
+  <div class="card gate-card">
+    <img src="assets/personal.jpg" alt="أ. لطفي متولي">
+    <h1 style="font-size:24px;margin-top:6px">لوحة تحكم أ. لطفي</h1>
+    <p class="muted" style="margin:2px 0 0;font-size:14.5px">إدارة الطلاب والتدريب والاختبارات والتواصل</p>
+    <label class="f" for="ap" style="text-align:right">كلمة مرور الإدارة</label>
+    <div class="pw-wrap">
+      <input class="inp" id="ap" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
+      <button type="button" class="pw-eye" id="apToggle" aria-label="إظهار أو إخفاء كلمة المرور"><i data-i="eye"></i></button>
+    </div>
+    <div class="err" id="aerr"></div>
+    <button class="btn primary block" id="ago">دخول</button>
+    <button class="btn gold block hide" id="ademo" type="button" style="margin-top:8px">دخول سريع للمعاينة (admin)</button>
+  </div>
+</div>
 
+<!-- Dashboard Shell -->
 <div id="dash" class="dash hide">
-  <aside class="side">
-    <div class="who"><img src="assets/icon.jpg" alt=""><div><b>أ. لطفي متولي</b><small>لوحة التحكم</small></div></div>
-    <button data-tab="overview" class="on"><i data-i="target"></i>نظرة عامة</button>
-    <button data-tab="people"><i data-i="users"></i>الطلاب</button>
-    <button data-tab="students"><i data-i="gift"></i>حسابات الدخول</button>
-    <button data-tab="results"><i data-i="book"></i>النتائج</button>
-    <button data-tab="feedback"><i data-i="check"></i>آراء الطلاب <small id="fbn"></small></button>
-    <button data-tab="codes"><i data-i="gift"></i>أكواد الخصم <small id="cdn"></small></button>
-    <button data-tab="settings"><i data-i="lock"></i>الإعدادات</button>
-    <div class="bottom"><button id="refresh"><i data-i="clock"></i>تحديث البيانات</button><a class="btn soft sm" href="index.html" target="_blank">فتح الموقع</a><button id="alogout"><i data-i="out"></i>خروج</button></div>
+  <div id="sideBackdrop" class="side-backdrop hide"></div>
+  <aside class="side" id="side">
+    <div class="who-box">
+      <img src="assets/icon.jpg" alt="">
+      <div><b>أ. لطفي متولي</b><small>لوحة التحكم</small></div>
+      <button type="button" class="x-side" id="sideClose" aria-label="إغلاق القائمة">✕</button>
+    </div>
+    <button data-tab="overview" class="on"><i data-i="dashboard"></i><span>نظرة عامة</span></button>
+    <button data-tab="people"><i data-i="users"></i><span>الطلاب</span></button>
+    <button data-tab="perf"><i data-i="chart"></i><span>أداء المشتركين</span></button>
+    <button data-tab="students"><i data-i="key"></i><span>حسابات الدخول</span></button>
+    <button data-tab="bank"><i data-i="book"></i><span>بنك الأسئلة</span><small class="bdg warn" id="bkn"></small></button>
+    <button data-tab="feedback"><i data-i="star"></i><span>آراء الطلاب</span><small class="bdg" id="fbn"></small></button>
+    <button data-tab="codes"><i data-i="ticket"></i><span>أكواد الخصم</span><small class="bdg" id="cdn"></small></button>
+    <button data-tab="reports"><i data-i="flag"></i><span>البلاغات</span><small class="bdg red" id="rpn"></small></button>
+    <button data-tab="settings"><i data-i="settings"></i><span>الإعدادات</span></button>
+    <div class="bottom">
+      <a class="btn soft sm" href="index.html" target="_blank">فتح الموقع</a>
+      <a class="btn soft sm" href="school/" target="_blank">صفحة المدرسة</a>
+      <button id="refresh" type="button"><i data-i="refresh"></i><span>تحديث البيانات</span></button>
+      <div class="side-phones">واتساب: <a href="https://wa.me/966566178406" target="_blank" rel="noopener" class="ltr">0566178406</a><br>اتصال: <a href="tel:0580154290" class="ltr">0580154290</a></div>
+      <button id="alogout" type="button"><i data-i="out"></i><span>خروج</span></button>
+    </div>
   </aside>
-  <div>
-    <div class="mobile-tabs"><button data-tab="overview" class="on">نظرة عامة</button><button data-tab="people">الطلاب</button><button data-tab="students">الحسابات</button><button data-tab="results">النتائج</button><button data-tab="feedback">الآراء</button><button data-tab="codes">الأكواد</button><button data-tab="settings">الإعدادات</button><button id="alogout2">خروج</button></div>
+
+  <div class="dash-col">
+    <header class="mobile-head">
+      <button type="button" class="ic-btn" id="mmenu" aria-label="فتح القائمة"><i data-i="menu"></i></button>
+      <div class="m-brand"><img src="assets/icon.jpg" alt=""><span>لوحة أ. لطفي</span></div>
+      <div class="m-acts">
+        <button type="button" class="ic-btn" id="mrefresh" aria-label="تحديث البيانات"><i data-i="refresh"></i></button>
+      </div>
+    </header>
+
+    <nav class="mobile-tabs" aria-label="أقسام اللوحة">
+      <button data-tab="overview" class="on">نظرة عامة</button>
+      <button data-tab="people">الطلاب</button>
+      <button data-tab="perf">الأداء</button>
+      <button data-tab="students">الحسابات</button>
+      <button data-tab="bank">بنك الأسئلة <small class="bdg warn" data-b="bkn"></small></button>
+      <button data-tab="feedback">الآراء <small class="bdg" data-b="fbn"></small></button>
+      <button data-tab="codes">الأكواد <small class="bdg" data-b="cdn"></small></button>
+      <button data-tab="reports">البلاغات <small class="bdg red" data-b="rpn"></small></button>
+      <button data-tab="settings">الإعدادات</button>
+    </nav>
+
+    <div class="topbar-admin">
+      <div class="global-search">
+        <span class="gs-ico"><i data-i="search"></i></span>
+        <input class="inp" id="gsearch" type="search" placeholder="بحث شامل: اسم، جوال، حساب، كود خصم، أو سؤال (T18Q49)…" autocomplete="off">
+        <kbd class="gs-kbd">/</kbd>
+        <div id="gresults" class="gs-pop hide"></div>
+      </div>
+      <div class="sync-pill">
+        <span class="dot-ok" id="syncDot"></span>
+        <span id="syncTime">آخر تحديث: —</span>
+        <button type="button" class="btn soft sm" id="refreshTop"><i data-i="refresh"></i><span>تحديث</span></button>
+      </div>
+    </div>
+
     <main class="main" id="view"></main>
   </div>
 </div>
 
-<script src="assets/api.js?v=18"></script>
+<script src="assets/api.js?v=30"></script>
+<script src="assets/smart.js?v=30"></script>
+<script src="assets/report.js?v=30"></script>
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let A=null, D=null, TAB='overview';
-if(DEMO) $('#demoflag').classList.remove('hide');
-function icons(root=document){ root.querySelectorAll('i[data-i]').forEach(i=>i.outerHTML=ICONS[i.dataset.i]); }
-icons();
-const fmt=t=>{ if(!t) return '—'; const d=new Date(t); return isNaN(d)?t:d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'}); };
-const TPL_KEY='lotfi_admin_tpl';
-const tpl=()=>localStorage.getItem(TPL_KEY)||'السلام عليكم {name}، معك أ. لطفي متولي. شكرًا لحلك الاختبار المجاني 🌟 يسعدني أساعدك ترفع درجتك في القسم اللفظي، عندنا دورات أونلاين وحضوري. هل تحب أرسل لك التفاصيل؟';
+Object.assign(ICONS,{
+  dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  ticket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.05 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'
+});
 
-/* ---------- auth ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const DAY=864e5, SECN={analogy:'التناظر اللفظي',complete:'إكمال الجمل',context:'الخطأ السياقي',reading:'استيعاب المقروء',odd:'المفردة الشاذة'};
+const SRC={free:['مجاني','gold'],school:['المدرسة','green'],member:['مشترك','']};
+const STATUS={struggling:['متعثر','red'],improving:['يتحسن','green'],steady:['ثابت','gold'],new:['لم يبدأ','']};
+const CODE_ST={new:['بانتظار الموافقة','gold'],approved:['معتمد، لم يُستخدم','green'],used:['استُخدم ✅','red'],rejected:['مرفوض','']};
+const RTYPE={question:['خطأ في السؤال','red'],answer:['الإجابة غير صحيحة','red'],page:['مشكلة في الصفحة','gold'],idea:['اقتراح تحسين','green']};
+const LT=['أ','ب','ج','د'];
+
+let A=null, D=null, TAB='overview';
+let FILTER='all', PSORT=['last',-1], PF='all', MSORT=['status',1], FBF='pending', FBSTAR='all', CDF='all', RPF='new';
+let BKF={src:'all',sec:'all',flag:'all',q:''};
+let IX=null, IXERR='', FREEIX=null, RAW_MEMBER=null, RAW_FREE=null, BANK_SCAN=null, BANK_CACHE={};
+
+function icons(root=document){ root.querySelectorAll('i[data-i]').forEach(i=>{ if(ICONS[i.dataset.i]) i.outerHTML=ICONS[i.dataset.i]; }); }
+icons();
+
+if(DEMO){ $('#demoflag').classList.remove('hide'); $('#ademo').classList.remove('hide'); }
+
+const fmt=t=>{ if(!t) return '—'; const d=new Date(t); return isNaN(d)?esc(t):d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'}); };
+const tsOf=t=>{ if(!t) return 0; const n=new Date(t).getTime(); return isNaN(n)?0:n; };
+const daysAgo=t=>t?Math.floor((Date.now()-tsOf(t))/DAY):999;
+const isToday=t=>t&&new Date(t).toDateString()===new Date().toDateString();
+const copyTxt=(txt,msg='تم النسخ')=>{ navigator.clipboard.writeText(String(txt||'')).then(()=>toast(msg)).catch(()=>toast('تعذّر النسخ')); };
+
+/* ---------- Local-only device storage (labelled clearly in UI) ---------- */
+const LKEY='lotfi_admin_local_v1';
+function Lget(){
+  try{ const o=JSON.parse(localStorage.getItem(LKEY))||{}; return Object.assign({notes:{},expiry:{},qFlags:{},repRev:{},fbStar:{},codeContact:{}},o); }
+  catch(e){ return {notes:{},expiry:{},qFlags:{},repRev:{},fbStar:{},codeContact:{}}; }
+}
+function Lsave(fn){ const o=Lget(); fn(o); try{ localStorage.setItem(LKEY,JSON.stringify(o)); }catch(e){} return o; }
+
+/* ---------- Auth, Shell & Shortcuts ---------- */
+$('#apToggle').onclick=()=>{
+  const inp=$('#ap'), show=inp.type==='password';
+  inp.type=show?'text':'password';
+  $('#apToggle').innerHTML=show?ICONS.eyeOff:ICONS.eye;
+};
 async function doLogin(){
   $('#aerr').textContent=''; $('#ago').disabled=true;
   try{ const r=await api('adminLogin',{pass:$('#ap').value}); A=r.atoken; sessionStorage.setItem('lotfi_atok',A); await load(); }
   catch(e){ $('#aerr').textContent=e.message; } finally{ $('#ago').disabled=false; }
 }
-$('#ago').onclick=doLogin; $('#ap').onkeydown=e=>{ if(e.key==='Enter') doLogin(); };
+$('#ago').onclick=doLogin;
+$('#ap').onkeydown=e=>{ if(e.key==='Enter') doLogin(); };
+$('#ademo').onclick=()=>{ $('#ap').value='admin'; doLogin(); };
+
 const logout=()=>{ sessionStorage.removeItem('lotfi_atok'); location.reload(); };
-$('#alogout').onclick=logout; $('#alogout2').onclick=logout;
-$('#refresh').onclick=()=>load().then(()=>toast('تم تحديث البيانات'));
-$$('[data-tab]').forEach(b=>b.onclick=()=>{ TAB=b.dataset.tab; $$('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===TAB)); render(); });
+$('#alogout').onclick=logout;
 
+function toggleMobileSide(open){
+  $('#side').classList.toggle('open',open);
+  $('#sideBackdrop').classList.toggle('hide',!open);
+}
+$('#mmenu').onclick=()=>toggleMobileSide(true);
+$('#sideClose').onclick=()=>toggleMobileSide(false);
+$('#sideBackdrop').onclick=()=>toggleMobileSide(false);
+
+const doRefresh=()=>load().then(()=>toast('تم تحديث البيانات'));
+$('#refresh').onclick=doRefresh; $('#mrefresh').onclick=doRefresh; $('#refreshTop').onclick=doRefresh;
+
+function switchTab(t){
+  TAB=t; toggleMobileSide(false);
+  $$('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===TAB));
+  render();
+}
+$$('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+window.addEventListener('keydown',e=>{
+  if((e.key==='/' || ((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')) && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){
+    if(!$('#dash').classList.contains('hide')){ e.preventDefault(); $('#gsearch').focus(); $('#gsearch').select(); }
+  }
+  if(e.key==='Escape'){
+    $('#gresults').classList.add('hide');
+    $$('.wa-dd.open').forEach(x=>x.classList.remove('open'));
+    const modal=document.querySelector('.modal-bg:not(.asking):not(.reporting)');
+    if(modal){ modal.remove(); return; }
+    const drw=document.querySelector('.drawer-bg');
+    if(drw){ drw.remove(); return; }
+    toggleMobileSide(false);
+  }
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.wa-wrap')) $$('.wa-dd.open').forEach(x=>x.classList.remove('open'));
+  if(!e.target.closest('.global-search')) $('#gresults').classList.add('hide');
+});
+
+/* ---------- Load Backend Data & Question Banks ---------- */
 async function load(){
-  try{ D=await api('adminData',{atoken:A}); }catch(e){ sessionStorage.removeItem('lotfi_atok'); $('#gate').classList.remove('hide'); $('#dash').classList.add('hide'); $('#aerr').textContent=e.message; return; }
-  $('#gate').classList.add('hide'); $('#dash').classList.remove('hide'); render();
+  try{ D=await api('adminData',{atoken:A}); }
+  catch(e){ sessionStorage.removeItem('lotfi_atok'); $('#gate').classList.remove('hide'); $('#dash').classList.add('hide'); $('#aerr').textContent=e.message; return; }
+  $('#gate').classList.add('hide'); $('#dash').classList.remove('hide');
+  const nowStr=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
+  $('#syncTime').textContent='آخر تحديث: '+nowStr;
+  try{ localStorage.setItem('lotfi_owner','1'); }catch(e){}
+  render();
+  loadBanks().then(()=>{ if(D) render(); });
 }
 
-/* ---------- one record per student, whatever page they used ---------- */
-const SECN={analogy:'التناظر اللفظي',complete:'إكمال الجمل',context:'الخطأ السياقي',reading:'استيعاب المقروء',odd:'المفردة الشاذة'};
-const SRC={free:['مجاني','gold'],school:['المدرسة','green'],member:['مشترك','']};
-const LT=['أ','ب','ج','د'];
-let FILTER='all';
-function pKey(phone,user,name){ const d=phone?normPhoneIntl(String(phone)):''; return d.length>=9?d:(user?'u:'+String(user).toLowerCase():'n:'+name); }
-function people(){
-  const m={};
-  const get=(k,seed)=>m[k]||(m[k]=Object.assign({key:k,name:'',phone:'',grade:'',user:'',src:new Set(),starts:0,attempts:[],first:'',last:''},seed));
-  D.accounts.forEach(a=>{ const p=get(pKey(a.phone,a.user,a.name)); p.name=a.name; p.phone=String(a.phone||p.phone); p.user=a.user; p.account=a; p.src.add('member'); });
-  D.activity.slice().sort((a,b)=>a.time>b.time?1:-1).forEach(a=>{
-    const acc=a.user&&D.accounts.find(x=>x.user===a.user);
-    const p=get(acc?pKey(acc.phone,acc.user,acc.name):pKey(a.phone,a.user,a.name));
-    if(!p.account&&a.name) p.name=a.name; if(a.phone&&!p.phone) p.phone=String(a.phone); if(a.grade) p.grade=a.grade;
-    p.src.add(a.kind||'free'); if(!p.first) p.first=a.time; p.last=a.time;
-    if(a.event==='start') p.starts++;
-    if(a.event==='finish') p.attempts.push(a);
-  });
-  return Object.values(m).map(p=>{
-    const sc=p.attempts.map(a=>+a.percent||0);
-    p.lastA=p.attempts[p.attempts.length-1]; p.avg=sc.length?Math.round(sc.reduce((s,x)=>s+x,0)/sc.length):null; p.best=sc.length?Math.max(...sc):null;
-    p.change=sc.length>1?sc[sc.length-1]-sc[0]:null;
-    p.weak=weakest(p.attempts);
-    return p;
-  }).sort((a,b)=>(b.last||'')>(a.last||'')?1:-1);
+async function loadBanks(){
+  let changed=false;
+  if(!RAW_MEMBER){
+    try{ RAW_MEMBER=(await api('bank',{atoken:A})).tests||[]; IX=Smart.index(RAW_MEMBER); IXERR=''; changed=true; }
+    catch(e){ IXERR=e.message; }
+  }
+  if(!RAW_FREE){
+    try{ RAW_FREE=await fetch('data/free.json').then(r=>r.json()); FREEIX=Smart.index(RAW_FREE); changed=true; }
+    catch(e){ RAW_FREE=[]; }
+  }
+  if(changed || !BANK_SCAN) BANK_SCAN=scanBanks(RAW_FREE||[], RAW_MEMBER||[]);
+  return IX;
 }
+
+/* Read-only Question Bank Indexer & Hygiene Scanner (never mutates q.a) */
+function scanBanks(freeTests, memberTests){
+  const byId=new Map(), list=[];
+  const prefixRe=/^[أابجد][\s>,،.:\-]+/;
+  const ingest=(tests, source)=>{
+    (tests||[]).forEach(test=>{
+      (test.sections||[]).forEach(sec=>{
+        const visit=(qObj, passage=null)=>{
+          if(!qObj||!qObj.id) return;
+          const issues=[];
+          const rawStem=String(qObj.q||'').trim();
+          if(sec.key!=='odd' && !rawStem) issues.push('نص السؤال فارغ');
+          if(sec.key==='odd' && !rawStem) issues.push('سؤال مفردة شاذة بدون نص تمهيدي (يُعرض نص افتراضي)');
+          if(sec.key==='reading' && /المفردة\s*ا?لمخالفة|المفردة\s*الشاذة/.test(rawStem)){
+            issues.push('سؤال مفردة شاذة مُدرج بالخطأ داخل قسم استيعاب المقروء');
+          }
+          const opts=(qObj.o||[]).map(o=>String(o??''));
+          const stripped=opts.map((raw,idx)=>{
+            if(prefixRe.test(raw)) issues.push(`بادئة زائدة في الخيار (${LT[idx]||idx+1}): "${raw}"`);
+            return raw.replace(prefixRe,'').trim();
+          });
+          if(stripped.some(s=>!s)) issues.push('يوجد خيار فارغ ضمن الاختيارات');
+          if(stripped.length && new Set(stripped).size!==stripped.length) issues.push('يوجد خيار مكرر بنفس النص ضمن الاختيارات');
+          const lens=stripped.map(s=>s.length).filter(Boolean);
+          if(lens.length===4 && Math.max(...lens)>=12){
+            stripped.forEach((s,idx)=>{ if(s.length>=2 && /\s/.test(s) && s.split(/\s+/).pop().length<=2 && !/^(في|من|عن|على|إلى|لا|ما|هو|هي|هم|كل|بل|أو|أم)$/.test(s.split(/\s+/).pop())) issues.push(`احتمال بتر في نهاية الخيار (${LT[idx]}): "${s}"`); });
+          }
+          const entry={
+            id:qObj.id, q:qObj.q, o:opts, a:qObj.a,
+            displayQ:rawStem||(sec.key==='odd'?'اختر المفردة الشاذة (المخالفة لباقي الكلمات):':'—'),
+            source, testNo:test.no, testTitle:test.title||('اختبار '+test.no),
+            testKind:source==='free'?'free':(test.kind||'mock'),
+            secKey:sec.key, secTitle:SECN[sec.key]||sec.title||sec.key,
+            passage, issues
+          };
+          list.push(entry);
+          if(!byId.has(qObj.id)) byId.set(qObj.id, entry);
+        };
+        (sec.items||[]).forEach(it=>{
+          if(Array.isArray(it.qs)) it.qs.forEach(q=>visit(q,{title:it.title||'',text:it.text||''}));
+          else visit(it,null);
+        });
+      });
+    });
+  };
+  ingest(freeTests,'free');
+  ingest(memberTests,'member');
+  return {list, byId, issuesCount:list.filter(x=>x.issues.length>0).length};
+}
+
+function findQuestion(qid){
+  if(!qid) return null;
+  if(BANK_SCAN&&BANK_SCAN.byId.has(qid)) return BANK_SCAN.byId.get(qid);
+  const e=(IX&&IX.Q[qid])||(FREEIX&&FREEIX.Q[qid]);
+  if(!e) return null;
+  return {id:qid, q:e.q.q, o:e.q.o||[], a:e.q.a, displayQ:e.q.q||(e.sec==='odd'?'اختر المفردة الشاذة:':'—'), secKey:e.sec, secTitle:SECN[e.sec]||e.sec, testTitle:'', issues:[], passage:null};
+}
+
+/* ---------- Unified People, Subscribers & Analytics ---------- */
+function pKey(phone,user,name){
+  const d=phone?normPhoneIntl(String(phone)):'';
+  return d.length>=9?d:(user?'u:'+String(user).toLowerCase():'n:'+String(name||'').trim());
+}
+const pKeyOf=r=>{ const acc=r.user&&D.accounts.find(x=>x.user===r.user); return acc?pKey(acc.phone,acc.user,acc.name):pKey(r.phone,r.user,r.name); };
+const finishes=()=>D.activity.filter(a=>a.event==='finish').sort((a,b)=>b.time>a.time?1:-1);
+
 function secTotals(attempts){
   const t={};
-  attempts.forEach(a=>String(a.sections||'').split(',').forEach(x=>{ const m=x.match(/^(\w+):(\d+)\/(\d+)$/); if(!m) return; const s=t[m[1]]||(t[m[1]]=[0,0]); s[0]+=+m[2]; s[1]+=+m[3]; }));
+  attempts.forEach(a=>String(a.sections||'').split(',').forEach(x=>{
+    const m=x.match(/^(\w+):(\d+)\/(\d+)$/); if(!m) return;
+    const s=t[m[1]]||(t[m[1]]=[0,0]); s[0]+=+m[2]; s[1]+=+m[3];
+  }));
   return Object.entries(t).filter(([,v])=>v[1]).map(([k,v])=>({key:k,name:SECN[k]||k,pct:Math.round(v[0]/v[1]*100),r:v[0],n:v[1]}));
 }
 function weakest(attempts){ const t=secTotals(attempts).sort((a,b)=>a.pct-b.pct); return t.length?t[0].name:''; }
+
+function people(){
+  if(!D) return [];
+  const m={};
+  const get=(k,seed)=>m[k]||(m[k]=Object.assign({key:k,name:'',phone:'',grade:'',user:'',src:new Set(),starts:0,attempts:[],first:'',last:'',codes:[]},seed));
+  D.accounts.forEach(a=>{
+    const p=get(pKey(a.phone,a.user,a.name));
+    p.name=a.name; p.phone=String(a.phone||p.phone); p.user=a.user; p.account=a; p.src.add('member');
+  });
+  D.activity.slice().sort((a,b)=>a.time>b.time?1:-1).forEach(a=>{
+    const acc=a.user&&D.accounts.find(x=>x.user===a.user);
+    const p=get(acc?pKey(acc.phone,acc.user,acc.name):pKey(a.phone,a.user,a.name));
+    if(!p.account&&a.name) p.name=a.name;
+    if(a.phone&&!p.phone) p.phone=String(a.phone);
+    if(a.grade) p.grade=a.grade;
+    p.src.add(a.kind||'free');
+    if(!p.first) p.first=a.time;
+    p.last=a.time;
+    if(a.event==='start') p.starts++;
+    if(a.event==='finish') p.attempts.push(a);
+  });
+  (D.feedback||[]).forEach(f=>{
+    if(!f.phone && !f.user && !f.name) return;
+    const p=get(pKeyOf(f));
+    if(!p.name&&f.name) p.name=f.name;
+    if(!p.phone&&f.phone) p.phone=String(f.phone);
+    if(!p.last||f.time>p.last) p.last=f.time;
+    if(f.code) p.codes.push(f);
+  });
+  return Object.values(m).map(p=>{
+    const mock=p.attempts.filter(a=>!(a.kind==='member'&&Smart.isSmart(a)));
+    const sc=mock.map(a=>+a.percent||0);
+    p.lastA=mock[mock.length-1];
+    p.avg=sc.length?Math.round(sc.reduce((s,x)=>s+x,0)/sc.length):null;
+    p.best=sc.length?Math.max(...sc):null;
+    p.change=sc.length>1?sc[sc.length-1]-sc[0]:null;
+    p.weak=weakest(mock);
+    p.lastTs=tsOf(p.last);
+    p.codeObj=p.codes[p.codes.length-1]||null;
+    p.hasCode=!!p.codeObj;
+    p.isPaid=!!p.account;
+    p.isHot=!p.isPaid && ((p.best!==null&&p.best>=75) || p.attempts.length>=2 || p.hasCode);
+    return p;
+  }).sort((a,b)=>b.lastTs-a.lastTs);
+}
+
+function memberStats(user){
+  if(!IX) return null;
+  const raw=D.activity.filter(a=>a.event==='finish'&&a.kind==='member'&&String(a.user)===String(user));
+  const list=Smart.attempts(raw, IX);
+  const lastTime=raw.length?raw.map(x=>x.time).sort().pop():'';
+  return {list, sum:Smart.summary(list), lastTime, lastTs:tsOf(lastTime)};
+}
+
+function members(){
+  if(!IX||!D) return [];
+  return D.accounts.map(a=>{
+    const st=memberStats(a.user); if(!st) return null;
+    const lastActive=st.lastTime||a.lastLogin||'';
+    const idle=daysAgo(lastActive);
+    const atRisk=a.status==='active' && (st.sum.status==='struggling' || idle>=7 || (st.sum.avg!==null&&st.sum.avg<65) || (st.sum.trend!==null&&st.sum.trend<=-10));
+    return Object.assign({account:a, key:pKey(a.phone,a.user,a.name), lastActive, lastActiveTs:tsOf(lastActive), idle, atRisk}, st);
+  }).filter(Boolean).sort((x,y)=>{
+    const o={struggling:0,steady:1,improving:2,new:3};
+    return o[x.sum.status]-o[y.sum.status] || (x.sum.avg??101)-(y.sum.avg??101);
+  });
+}
+
+function buildCohortAnalytics(){
+  const ps=people(), ms=IX?members():[];
+  const hotLeads=ps.filter(p=>p.isHot && p.phone).sort((a,b)=>b.lastTs-a.lastTs).slice(0,5);
+  const atRiskSubs=ms.filter(m=>m.atRisk).sort((a,b)=>(a.sum.avg??99)-(b.sum.avg??99)).slice(0,5);
+  const openReports=(D.reports||[]).filter(r=>r.status==='new');
+
+  // Cohort mastery across all non-smart attempts
+  const skillAcc={}; Smart.ORDER.forEach(k=>skillAcc[k]=[0,0]);
+  finishes().filter(a=>!(a.kind==='member'&&Smart.isSmart(a))).forEach(a=>{
+    String(a.sections||'').split(',').forEach(s=>{
+      const m=s.match(/^(\w+):(\d+)\/(\d+)$/);
+      if(m && skillAcc[m[1]]){ skillAcc[m[1]][0]+=+m[2]; skillAcc[m[1]][1]+=+m[3]; }
+    });
+  });
+  const cohortSkills=Smart.ORDER.map(k=>{
+    const [r,n]=skillAcc[k];
+    return {key:k, name:SECN[k], r, n, pct:n?Math.round(r/n*100):null};
+  }).filter(s=>s.pct!==null);
+
+  // Top 10 hardest / most-missed questions across all recorded answers
+  const qStats={};
+  finishes().forEach(a=>{
+    if(!a.answers) return;
+    String(a.answers).split(',').forEach(tok=>{
+      const idx=tok.lastIndexOf(':'); if(idx<0) return;
+      const qid=tok.slice(0,idx), ans=tok.slice(idx+1);
+      const q=findQuestion(qid); if(!q || q.a==null) return;
+      const st=qStats[qid]||(qStats[qid]={q, total:0, miss:0, wrongCounts:[0,0,0,0]});
+      st.total++;
+      if(ans==='-' || +ans!==q.a){
+        st.miss++;
+        if(ans!=='-' && +ans>=0 && +ans<4) st.wrongCounts[+ans]++;
+      }
+    });
+  });
+  const topMissed=Object.values(qStats).filter(s=>s.total>=2 && s.miss>0).map(s=>{
+    const errPct=Math.round(s.miss/s.total*100);
+    let topW=-1, maxW=0;
+    s.wrongCounts.forEach((c,i)=>{ if(c>maxW){ maxW=c; topW=i; } });
+    return {q:s.q, total:s.total, miss:s.miss, errPct, topWrongIdx:topW, topWrongCount:maxW};
+  }).sort((a,b)=>b.errPct-a.errPct || b.miss-a.miss).slice(0,10);
+
+  return {hotLeads, atRiskSubs, openReports, cohortSkills, topMissed};
+}
+
+/* ---------- Smart WhatsApp Templates, CSV & SVG Trend Chart ---------- */
+const DEFAULT_TPL={
+  result:['بعد آخر اختبار','السلام عليكم {name}، معك أ. لطفي متولي 🌟\nلاحظنا أن آخر اختبار لك ({test}) كانت نتيجتك {percent}%.\nوأكثر قسم يحتاج تركيزًا في التدريب: {weak}.\n\nللوصول إلى 100%:\n١) راجع أخطاءك في هذا الاختبار.\n٢) درّب نفسك يوميًا على {weak}.\n٣) تواصل معنا لنضع لك خطة تدريب تناسبك.'],
+  join:['دعوة للاشتراك','السلام عليكم {name}، معك أ. لطفي متولي 🌟\nأحسنت في أداء التدريب وحصولك على نتيجة {percent}% في ({test})! 👏{codeLine}\nطلابنا المشتركون يحصلون على الاختبارات المحاكية الشاملة، ومراجعات ليلة الاختبار، وتدريب ذكي مخصص للأخطاء. هل ترغب أن أرسل لك تفاصيل الاشتراك؟'],
+  praise:['تشجيع على التقدم','السلام عليكم {name}، ما شاء الله، مستواك في تقدم رائع 👏\nأفضل نتيجة لك حتى الآن {best}%. واصل التدريب، باقي خطوات بسيطة على الدرجة النهائية ونحن معك!'],
+  back:['تذكير بالعودة للتدريب','السلام عليكم {name} 👋\nاشتقنا لتدريبك معنا في المنصة. آخر اختبار لك كان ({test}) بنتيجة {percent}%.\nننصحك اليوم بحل تدريب على قسم «{weak}» ومواصلة الاستمرار 💪']
+};
+const tplAll=()=>{
+  let s={}; try{ s=JSON.parse(localStorage.getItem('lotfi_admin_tpls'))||{}; }catch(e){}
+  return Object.fromEntries(Object.entries(DEFAULT_TPL).map(([k,[label,text]])=>[k,[label,s[k]||text]]));
+};
+function fillTpl(text,p){
+  const a=p.lastA||{};
+  const codeLine=p.codeObj?`\nيسعدني تفعيل كود الخصم الخاص بك (${p.codeObj.code}) عند الانضمام لدورة المشتركين.`:'';
+  const v={
+    name:(p.name||'بطل القدرات').split(' ')[0],
+    test:a.title||'الاختبار',
+    percent:a.percent??p.avg??'—',
+    weak:p.weak||'القسم اللفظي',
+    best:p.best??'—',
+    codeLine
+  };
+  return String(text||'').replace(/\{(name|test|percent|weak|best|codeLine)\}/g,(_,k)=>v[k]);
+}
+const defaultKind=p=>!p.isPaid&&p.isHot?'join':!p.lastA?'join':(+p.lastA.percent>=85?'praise':'result');
+const waFor=(p,k)=>waLink(fillTpl(tplAll()[k||defaultKind(p)][1],p),p.phone);
+
+function credMsg(a){
+  const base=location.href.replace(/admin\.html.*$/,'');
+  return `أهلاً بك يا ${(a.name||'').split(' ')[0]} في منصة أ. لطفي متولي للقدرات 🎓\n\nبيانات دخولك لمنصة المشتركين:\n👤 اسم المستخدم: ${a.user}\n🔑 كلمة المرور: ${a.pass}\n🔗 رابط الدخول: ${base}#/login\n\nبالتوفيق في تدريبك وفالك الـ 100%!`;
+}
+function codeFollowMsg(c){
+  return `السلام عليكم ${(c.name||'بطل القدرات').split(' ')[0]} 🌟\nمعك أ. لطفي متولي. شكرًا لمشاركتنا رأيك في المنصة!\nكود الخصم الخاص بك (${c.code}) بخصم 10% جاهز للتفعيل عند اشتراكك في باقة الاختبارات المحاكية والتدريب المكثف. هل تحب نفعّله لك اليوم؟`;
+}
+function reportThanksMsg(r){
+  return `شكراً لك يا ${(r.name||'بطل القدرات').split(' ')[0]} على دقة ملاحظتك وإبلاغك${r.qid?' عن السؤال ('+r.qid+')':''} 🙏\nتمت مراجعة ملاحظتك من قِبل أ. لطفي متولي. بالتوفيق في تدريبك!`;
+}
+function waDropdown(phone, primaryHref, items){
+  if(!phone) return '';
+  return `<div class="wa-wrap">
+    <a class="btn wa sm wa-main" target="_blank" rel="noopener" href="${primaryHref}" title="فتح واتساب">${ICONS.wa}</a>
+    <button type="button" class="btn wa sm wa-trig" data-wadd aria-label="قوالب الرسائل">▾</button>
+    <div class="wa-dd">${items.map(([lbl,href])=>`<a target="_blank" rel="noopener" href="${href}">${esc(lbl)}</a>`).join('')}</div>
+  </div>`;
+}
+function personWaMenu(p){
+  const T=tplAll();
+  const items=Object.entries(T).map(([k,[lbl,txt]])=>[lbl, waLink(fillTpl(txt,p),p.phone)]);
+  if(p.account) items.push(['إرسال بيانات الدخول', waLink(credMsg(p.account),p.phone)]);
+  return waDropdown(p.phone, waFor(p), items);
+}
+
+function exportCsv(filename, headers, rows){
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const csv='\uFEFF'+[headers.map(q).join(','), ...rows.map(r=>r.map(q).join(','))].join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+
+function renderTrendSvg(attempts=[]){
+  const scores=attempts.slice(-14).map(a=>({pct:+a.percent||0, isDrill:Smart.isSmart(a), title:a.title||'اختبار', time:a.time}));
+  if(!scores.length) return '<div class="empty">لا توجد محاولات مسجلة بعد</div>';
+  const W=540, H=165, padX=34, padY=24, n=scores.length;
+  const xAt=i=>n===1?W/2:(W-padX)-(i/(n-1))*(W-padX*2);
+  const yAt=v=>padY+((100-Math.max(0,Math.min(100,v)))/100)*(H-padY*2);
+  const pts=scores.map((s,i)=>`${xAt(i).toFixed(1)},${yAt(s.pct).toFixed(1)}`).join(' ');
+  const dStr=t=>{ const d=new Date(t); return isNaN(d)?'':(d.getDate()+'/'+(d.getMonth()+1)); };
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" direction="ltr" role="img" aria-label="منحنى الدرجات">
+    ${[100,75,50].map(g=>`<line x1="${padX}" x2="${W-padX}" y1="${yAt(g)}" y2="${yAt(g)}" class="gl" ${g===75?'stroke-dasharray="4 4"':''}/><text x="${W-4}" y="${yAt(g)+4}" class="ax" text-anchor="end">${g}%</text>`).join('')}
+    ${n>1?`<polyline points="${pts}" class="ln"/>`:''}
+    ${scores.map((s,i)=>`<g>
+      <circle cx="${xAt(i).toFixed(1)}" cy="${yAt(s.pct).toFixed(1)}" r="${s.isDrill?6:5}" class="pt ${s.isDrill?'sm':''}">
+        <title>${esc(s.title)} • ${s.pct}% • ${dStr(s.time)}</title>
+      </circle>
+      ${(n<=10||i===n-1||i===0)?`<text x="${xAt(i).toFixed(1)}" y="${(yAt(s.pct)-10).toFixed(1)}" text-anchor="middle" class="vl">${s.pct}%</text>`:''}
+      ${(n<=8||i%2===0)?`<text x="${xAt(i).toFixed(1)}" y="${H-5}" text-anchor="middle" class="ax">${dStr(s.time)}</text>`:''}
+    </g>`).join('')}
+  </svg>`;
+}
+
+/* ---------- Global Quick Search ---------- */
+$('#gsearch').oninput=runGlobalSearch;
+$('#gsearch').onfocus=runGlobalSearch;
+function runGlobalSearch(){
+  const q=$('#gsearch').value.trim().toLowerCase(), box=$('#gresults');
+  if(!q || !D){ box.classList.add('hide'); return; }
+  const hits=[];
+  people().forEach(p=>{
+    if((p.name||'').toLowerCase().includes(q) || (p.phone||'').includes(q) || (p.user||'').toLowerCase().includes(q)){
+      hits.push({kind:'طالب', label:p.name||p.user||p.phone, sub:(p.phone||'')+(p.user?' • @'+p.user:''), act:()=>openStudent(p.key)});
+    }
+  });
+  (D.feedback||[]).filter(f=>f.code && f.code.toLowerCase().includes(q)).forEach(c=>{
+    hits.push({kind:'كود خصم', label:c.code, sub:c.name||c.phone||'', act:()=>{ switchTab('codes'); setTimeout(()=>{ if($('#chk')){ $('#chk').value=c.code; checkCode(); } },30); }});
+  });
+  if(BANK_SCAN){
+    BANK_SCAN.list.forEach(item=>{
+      if(hits.length>=18) return;
+      if(item.id.toLowerCase().includes(q) || item.displayQ.toLowerCase().includes(q)){
+        hits.push({kind:'سؤال '+item.id, label:item.displayQ.slice(0,55), sub:item.testTitle+' • '+item.secTitle, act:()=>previewQuestionModal(item.id)});
+      }
+    });
+  }
+  if(!hits.length){ box.innerHTML='<div class="empty" style="padding:12px">لا توجد نتائج مطابقة</div>'; box.classList.remove('hide'); return; }
+  box.innerHTML=hits.slice(0,12).map((h,i)=>`<div class="gs-item" data-gsi="${i}"><div><b>${esc(h.label)}</b><br><small>${esc(h.sub)}</small></div><span class="chip">${esc(h.kind)}</span></div>`).join('');
+  box.classList.remove('hide');
+  box.querySelectorAll('[data-gsi]').forEach(el=>el.onclick=()=>{ box.classList.add('hide'); hits[+el.dataset.gsi].act(); });
+}
+/* ---------- Shared UI Helpers & Badges ---------- */
 const pill=v=>v==null?'—':`<span class="chip ${v>=70?'green':v<50?'red':'gold'}">${v}%</span>`;
 const srcChips=p=>[...p.src].map(s=>`<span class="chip ${(SRC[s]||SRC.free)[1]}">${(SRC[s]||SRC.free)[0]}</span>`).join(' ');
+const arrow=v=>v==null?'—':`<span class="delta ${v>0?'up':v<0?'down':''}">${v>0?'▲ +'+v:v<0?'▼ '+v:'＝ 0'}%</span>`;
+const barCls=v=>v>=80?'ok':v>=65?'mid':'bad';
+const sortTh=(col,lbl,cur)=>`<th class="sort ${cur[0]===col?(cur[1]>0?'asc':'desc'):''}" data-sort="${col}">${lbl}</th>`;
 
-/* ---------- follow-up messages, filled with the student's own results ---------- */
-const DEFAULT_TPL={
-  result:['بعد آخر اختبار','السلام عليكم {name}، معك أ. لطفي متولي 🌟\nلاحظنا أن آخر اختبار لك ({test}) كانت نتيجتك {percent}%.\nوأكثر قسم يحتاج تركيزًا: {weak}.\n\nللوصول إلى 100%:\n١) راجع أخطاءك في هذا الاختبار.\n٢) درّب نفسك يوميًا على {weak}.\n٣) تواصل معنا لنضع لك خطة تناسبك.'],
-  join:['دعوة للانضمام','السلام عليكم {name}، معك أ. لطفي متولي.\nأحسنت على تدريبك، وآخر نتيجة لك {percent}% في ({test}).\nطلابنا يحصلون على أكثر من 23 اختبارًا محاكيًا، ومراجعات ليلة الاختبار، ومتابعة شخصية للأخطاء. هل تحب أرسل لك التفاصيل؟'],
-  praise:['تشجيع على التقدم','السلام عليكم {name}، ما شاء الله، مستواك في تقدم 👏\nأفضل نتيجة لك حتى الآن {best}%. باقي خطوات بسيطة على الدرجة النهائية، ونحن معك.'],
-  back:['تذكير بالعودة','السلام عليكم {name}، اشتقنا لتدريبك معنا.\nآخر اختبار لك كان ({test}) بنتيجة {percent}%. حل اختبارًا جديدًا اليوم ولا تقطع الاستمرار 💪']
-};
-const tplAll=()=>{ let s={}; try{ s=JSON.parse(localStorage.getItem('lotfi_admin_tpls'))||{}; }catch(e){} return Object.fromEntries(Object.entries(DEFAULT_TPL).map(([k,[label,text]])=>[k,[label,s[k]||text]])); };
-function fill(text,p){
-  const a=p.lastA||{};
-  const v={name:(p.name||'').split(' ')[0],test:a.title||'الاختبار',percent:a.percent??'—',weak:p.weak||'مراجعة الأخطاء',best:p.best??'—'};
-  return text.replace(/\{(name|test|percent|weak|best)\}/g,(m,k)=>v[k]);
+function setBadge(id, n){
+  const txt=n>0?String(n):'';
+  const el=$('#'+id); if(el) el.textContent=txt;
+  $$(`[data-b="${id}"]`).forEach(b=>b.textContent=txt);
 }
-const defaultKind=p=>!p.attempts.length?'join':(+p.lastA.percent>=85?'praise':'result');
-const waFor=(p,k)=>waLink(fill(tplAll()[k||defaultKind(p)][1],p),p.phone);
+function updateBadges(){
+  if(!D) return;
+  const pendFb=(D.feedback||[]).filter(f=>f.status==='pending').length;
+  const newCodes=(D.feedback||[]).filter(f=>f.code && f.codeStatus==='new').length;
+  const openRep=(D.reports||[]).filter(r=>r.status==='new').length;
+  const L=Lget(), qFlagCnt=Object.keys(L.qFlags||{}).length;
+  const bankIssues=(BANK_SCAN?BANK_SCAN.issuesCount:0)+qFlagCnt;
+  setBadge('fbn',pendFb);
+  setBadge('cdn',newCodes);
+  setBadge('rpn',openRep);
+  setBadge('bkn',bankIssues);
+}
 
-/* ---------- list ---------- */
-function filtered(){
+/* ---------- Render Router ---------- */
+let BK_LIMIT=50;
+function render(){
+  if(!D) return;
+  updateBadges();
+  const v=$('#view');
+  if(TAB==='overview') v.innerHTML=overviewView();
+  else if(TAB==='people') v.innerHTML=peopleView();
+  else if(TAB==='perf') v.innerHTML=perfView();
+  else if(TAB==='students') v.innerHTML=studentsView();
+  else if(TAB==='bank') v.innerHTML=bankView();
+  else if(TAB==='feedback') v.innerHTML=feedbackView();
+  else if(TAB==='codes') v.innerHTML=codesView();
+  else if(TAB==='reports') v.innerHTML=reportsView();
+  else if(TAB==='settings') v.innerHTML=settingsView();
+  icons(v);
+  bindView();
+}
+
+/* ---------- 1. Executive Overview ---------- */
+function overviewView(){
+  const ps=people(), fn=finishes(), now=Date.now(), wk=now-7*DAY;
+  const freeLeads=ps.filter(p=>p.src.has('free')||p.src.has('school'));
+  const newFreeWk=freeLeads.filter(p=>p.first && tsOf(p.first)>wk).length;
+  const activeAccs=D.accounts.filter(a=>a.status==='active');
+  const active7d=ps.filter(p=>p.account && p.account.status==='active' && (p.lastTs>wk || tsOf(p.account.lastLogin)>wk)).length;
+  const active7dPct=activeAccs.length?Math.round(active7d/activeAccs.length*100):0;
+  const totalPool=ps.length||1;
+  const convPct=ps.length?Math.round(D.accounts.length/totalPool*100):0;
+
+  const ms=IX?members():[];
+  const subAvgs=ms.filter(m=>m.sum.avg!==null).map(m=>m.sum.avg);
+  const subDeltas=ms.filter(m=>m.sum.trend!==null).map(m=>m.sum.trend);
+  const cohortAvg=subAvgs.length?Math.round(subAvgs.reduce((s,x)=>s+x,0)/subAvgs.length):(fn.length?Math.round(fn.reduce((s,a)=>s+(+a.percent||0),0)/fn.length):0);
+  const avgDelta=subDeltas.length?Math.round(subDeltas.reduce((s,x)=>s+x,0)/subDeltas.length):null;
+
+  const openReps=(D.reports||[]).filter(r=>r.status==='new');
+  const unredeemedCodes=(D.feedback||[]).filter(f=>f.code && (f.codeStatus==='new'||f.codeStatus==='approved'));
+  const pendTasks=openReps.length+unredeemedCodes.length;
+
+  const {hotLeads, atRiskSubs, openReports, cohortSkills, topMissed}=buildCohortAnalytics();
+
+  const per={};
+  D.activity.filter(a=>a.event==='start').forEach(a=>{
+    const k=(a.kind==='member'?'مشتركون: ':a.kind==='school'?'مدرسة: ':'مجاني: ')+(a.title||a.test);
+    per[k]=(per[k]||0)+1;
+  });
+  const topTests=Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,6), mxT=Math.max(1,...topTests.map(x=>x[1]));
+
+  return `<span class="eyebrow">لوحة التحكم التنفيذية</span><h1>أهلًا أ. لطفي 👋</h1>
+  <div class="kpis">
+    <div class="kpi"><span>إجمالي المختبرين مجانًا</span><b>${freeLeads.length}</b><small>+${newFreeWk} هذا الأسبوع</small></div>
+    <div class="kpi"><span>المشتركون النشطون</span><b>${activeAccs.length}</b><small class="${active7dPct>=50?'':'warn'}">${active7dPct}% نشطون آخر 7 أيام (من ${D.accounts.length})</small></div>
+    <div class="kpi"><span>معدل التحويل للمشتركين</span><b>${convPct}%</b><small class="muted">${D.accounts.length} مشترك من ${ps.length} طالب</small></div>
+    <div class="kpi"><span>متوسط درجات المشتركين</span><b>${cohortAvg}%</b><small class="${avgDelta!==null&&avgDelta<0?'down':''}">${avgDelta===null?fn.length+' محاولة مكتملة':(avgDelta>=0?'▲ +'+avgDelta:'▼ '+avgDelta)+'% تحسّن عن البداية'}</small></div>
+    <div class="kpi"><span>مهام معلّقة اليوم</span><b>${pendTasks}</b><small class="${openReps.length?'down':'warn'}">${openReps.length} بلاغ • ${unredeemedCodes.length} كود غير مستخدم</small></div>
+  </div>
+
+  <div class="panel-h" style="margin:6px 0 8px"><h2 style="font-size:18px">أولويات المتابعة اليوم</h2></div>
+  <div class="q-strip">
+    <div class="q-col">
+      <div class="q-head"><h3>مرشحون للاشتراك <span class="chip gold">${hotLeads.length}</span></h3><button class="btn soft xs" data-go="hot">الكل</button></div>
+      ${hotLeads.length?hotLeads.map(p=>`<div class="q-item">
+        <div class="q-meta"><b style="cursor:pointer" data-open="${esc(p.key)}">${esc(p.name||p.phone)}</b><small>${p.best!==null?'أفضل درجة '+p.best+'%':'لم يكمل'} • ${p.attempts.length} اختبار${p.hasCode?' • كود خصم':''}</small></div>
+        <div class="q-acts">
+          <a class="btn wa xs" target="_blank" rel="noopener" href="${waFor(p,'join')}" title="واتساب دعوة للاشتراك">${ICONS.wa}</a>
+          <button class="btn soft xs" data-upgrade="${esc(p.key)}" title="إنشاء حساب مشترك">+ حساب</button>
+        </div>
+      </div>`).join(''):'<div class="empty" style="padding:14px">لا يوجد مرشحون جدد حاليًا</div>'}
+    </div>
+
+    <div class="q-col">
+      <div class="q-head"><h3>مشتركون يحتاجون متابعة <span class="chip red">${atRiskSubs.length}</span></h3><button class="btn soft xs" data-gotab="perf">الأداء</button></div>
+      ${atRiskSubs.length?atRiskSubs.map(m=>{
+        const p=ps.find(x=>x.key===m.key)||{name:m.account.name,phone:m.account.phone,weak:m.sum.mockWeakest?.name||'',lastA:{percent:m.sum.last,title:'الاختبار المحاكي'}};
+        const why=m.idle>=7?`منقطع منذ ${m.idle===999?'البداية':m.idle+' يوم'}`:(m.sum.trend!==null&&m.sum.trend<=-10?`تراجع ${m.sum.trend}%`:`متوسطه ${m.sum.avg??'—'}%`);
+        return `<div class="q-item">
+          <div class="q-meta"><b style="cursor:pointer" data-open="${esc(m.key)}">${esc(m.account.name)}</b><small>${esc(why)}${m.sum.mockWeakest?' • أضعف قسم: '+esc(m.sum.mockWeakest.name):''}</small></div>
+          <div class="q-acts">
+            ${m.account.phone?`<a class="btn wa xs" target="_blank" rel="noopener" href="${waFor(p,m.idle>=7?'back':'result')}" title="رسالة متابعة وتدريب">${ICONS.wa}</a>`:''}
+            <button class="btn soft xs" data-open="${esc(m.key)}">الملف</button>
+          </div>
+        </div>`;
+      }).join(''):'<div class="empty" style="padding:14px">كل المشتركين في وضع مطمئن 🎉</div>'}
+    </div>
+
+    <div class="q-col">
+      <div class="q-head"><h3>بلاغات الأسئلة المفتوحة <span class="chip ${openReports.length?'red':'green'}">${openReports.length}</span></h3><button class="btn soft xs" data-gotab="reports">المراجعة</button></div>
+      ${openReports.length?openReports.slice(0,5).map(r=>`<div class="q-item">
+        <div class="q-meta"><b>${esc(r.page||'بلاغ')}${r.qid?' ('+esc(r.qid)+')':''}</b><small>${esc((r.text||r.question||'بدون نص').slice(0,55))}</small></div>
+        <div class="q-acts"><button class="btn soft xs" data-gotab="reports">فحص</button></div>
+      </div>`).join(''):'<div class="empty" style="padding:14px">لا توجد بلاغات مفتوحة حاليًا</div>'}
+    </div>
+  </div>
+
+  <div class="grid-2col">
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-h"><h2>إتقان المهارات اللفظية (المجموعة)</h2></div>
+      <p class="muted" style="font-size:13px;margin:-6px 0 10px">أخضر (≥80%) • ذهبي (65–79%) • أحمر (&lt;65% يحتاج مراجعة وتدريب)</p>
+      <div class="bars">
+        ${cohortSkills.length?cohortSkills.slice().sort((a,b)=>a.pct-b.pct).map(s=>`<div class="r">
+          <span>${esc(s.name)}</span>
+          <div class="bar-mini"><i class="${barCls(s.pct)}" style="width:${s.pct}%"></i></div>
+          <b>${s.pct}%</b>
+        </div>`).join(''):'<div class="empty">لا توجد محاولات كافية بعد</div>'}
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-h"><h2>أصعب 10 أسئلة وأكثرها خطأً</h2><button class="btn soft xs" data-gotab="bank">بنك الأسئلة</button></div>
+      ${topMissed.length?`<div class="tbl" style="max-height:290px"><table class="t" style="min-width:520px">
+        <tr><th>المعرّف</th><th>القسم</th><th>السؤال</th><th>نسبة الخطأ</th><th>أكثر مُشتِّت</th></tr>
+        ${topMissed.map(x=>`<tr class="rowp" data-qprev="${esc(x.q.id)}">
+          <td class="pw"><b>${esc(x.q.id)}</b></td>
+          <td><span class="chip">${esc(x.q.secTitle)}</span></td>
+          <td>${esc(x.q.displayQ.slice(0,44))}${x.q.displayQ.length>44?'…':''}</td>
+          <td><span class="chip red">${x.errPct}% (${x.miss}/${x.total})</span></td>
+          <td>${x.topWrongIdx>=0?`<small>${LT[x.topWrongIdx]}) ${esc(String(x.q.o[x.topWrongIdx]||'').slice(0,22))}</small>`:'—'}</td>
+        </tr>`).join('')}
+      </table></div>`:'<div class="empty">تظهر الإحصائية فور توفّر إجابات تفصيلية للطلاب</div>'}
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>أحدث نشاط للطلاب</h2><button class="btn soft sm" data-go="all">كل الطلاب</button></div>
+    ${peopleTable(ps.slice(0,6), false)}
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>أكثر الاختبارات حلًا</h2></div>
+    <div class="bars">${topTests.map(([k,n])=>`<div class="r"><span>${esc(k)}</span><div class="bar-mini"><i style="width:${n/mxT*100}%"></i></div><b>${n}</b></div>`).join('')||'<div class="empty">لا توجد بيانات بعد</div>'}</div>
+  </div>`;
+}
+
+/* ---------- 2. People / CRM ---------- */
+function filteredPeople(){
   const all=people();
-  if(FILTER==='all') return all;
-  if(FILTER==='follow') return all.filter(p=>p.lastA&&+p.lastA.percent<70);
-  return all.filter(p=>p.src.has(FILTER));
-}
-function peopleTable(ls){
-  if(!ls.length) return '<div class="empty">لا يوجد طلاب هنا بعد</div>';
-  return `<div class="tbl"><table class="t"><tr><th>الطالب</th><th>الجوال</th><th>النوع</th><th>الاختبارات</th><th>آخر نتيجة</th><th>المتوسط</th><th>أضعف قسم</th><th>آخر نشاط</th><th></th></tr>${ls.map(p=>`<tr class="rowp" data-p="${esc(p.key)}">
-    <td><b>${esc(p.name||'—')}</b>${p.grade?`<div class="muted" style="font-size:12.5px">${esc(p.grade)}</div>`:''}</td><td class="pw">${esc(p.phone||'—')}</td><td>${srcChips(p)}</td>
-    <td>${p.attempts.length}</td><td>${pill(p.lastA?+p.lastA.percent:null)}</td><td>${pill(p.avg)}</td><td>${esc(p.weak||'—')}</td><td>${fmt(p.last)}</td>
-    <td><div class="acts"><button class="btn soft" data-open="${esc(p.key)}">الملف</button>${p.phone?`<a class="btn wa" target="_blank" rel="noopener" href="${waFor(p)}" title="رسالة متابعة">${ICONS.wa}</a><a class="btn soft" href="tel:+${normPhoneIntl(p.phone)}" title="اتصال">${ICONS.call}</a>`:''}</div></td></tr>`).join('')}</table></div>`;
-}
-function peopleView(){
-  const all=people(), ls=filtered();
-  const f=(k,t,n)=>`<button class="btn sm ${FILTER===k?'primary':'soft'}" data-filter="${k}">${t} <small>${n}</small></button>`;
-  const url=location.href.replace(/admin\.html.*$/,'')+'school/';
-  return `<span class="eyebrow">كل من استخدم الموقع</span><h1>الطلاب</h1>
-  <p class="muted" style="margin:4px 0 14px">رابط طلاب المدرسة: <a class="pw" style="color:var(--navy);font-weight:600" href="school/" target="_blank">${esc(url)}</a></p>
-  <div class="filters">${f('all','الكل',all.length)}${f('member','المشتركون',all.filter(p=>p.src.has('member')).length)}${f('free','المجاني',all.filter(p=>p.src.has('free')).length)}${f('school','المدرسة',all.filter(p=>p.src.has('school')).length)}${f('follow','يحتاج متابعة',all.filter(p=>p.lastA&&+p.lastA.percent<70).length)}</div>
-  <div class="panel"><div class="panel-h"><h2>${ls.length} طالب</h2><input class="inp search" id="q" placeholder="بحث بالاسم أو الجوال"><button class="btn soft sm" id="copyNums">نسخ الأرقام</button><button class="btn soft sm" id="csv">تنزيل Excel (CSV)</button></div>${peopleTable(ls)}</div>`;
+  let ls=all;
+  if(FILTER==='hot') ls=all.filter(p=>p.isHot);
+  else if(FILTER==='code') ls=all.filter(p=>p.hasCode);
+  else if(FILTER==='today') ls=all.filter(p=>isToday(p.last));
+  else if(FILTER==='unpaid') ls=all.filter(p=>!p.isPaid);
+  else if(FILTER==='follow') ls=all.filter(p=>p.lastA&&+p.lastA.percent<70);
+  else if(FILTER!=='all') ls=all.filter(p=>p.src.has(FILTER));
+
+  const [col,dir]=PSORT;
+  return ls.slice().sort((a,b)=>{
+    const va=col==='best'?(a.best??-1):col==='avg'?(a.avg??-1):col==='attempts'?a.attempts.length:a.lastTs;
+    const vb=col==='best'?(b.best??-1):col==='avg'?(b.avg??-1):col==='attempts'?b.attempts.length:b.lastTs;
+    return (va-vb)*dir;
+  });
 }
 
-/* ---------- one student's file ---------- */
-const BANK={};
+function peopleTable(ls, sortable=true){
+  if(!ls.length) return '<div class="empty">لا يوجد طلاب في هذا التصنيف بعد</div>';
+  return `<div class="tbl"><table class="t">
+    <tr>
+      <th>الطالب</th><th>الجوال</th><th>النوع</th>
+      ${sortable?sortTh('attempts','الاختبارات',PSORT):'<th>الاختبارات</th>'}
+      <th>آخر نتيجة</th>
+      ${sortable?sortTh('best','الأفضل',PSORT):'<th>الأفضل</th>'}
+      ${sortable?sortTh('avg','المتوسط',PSORT):'<th>المتوسط</th>'}
+      <th>أضعف قسم</th>
+      ${sortable?sortTh('last','آخر نشاط',PSORT):'<th>آخر نشاط</th>'}
+      <th>إجراءات</th>
+    </tr>
+    ${ls.map(p=>`<tr class="rowp" data-p="${esc(p.key)}">
+      <td><b>${esc(p.name||'—')}</b>${p.isHot?' <span title="مرشح للاشتراك">🔥</span>':''}${p.grade?`<div class="muted" style="font-size:12px">${esc(p.grade)}</div>`:''}</td>
+      <td class="pw">${esc(p.phone||'—')}</td>
+      <td>${srcChips(p)}${p.hasCode?` <span class="chip gold" title="${esc(p.codeObj.code)}">كود</span>`:''}</td>
+      <td>${p.attempts.length}</td>
+      <td>${pill(p.lastA?+p.lastA.percent:null)}</td>
+      <td>${pill(p.best)}</td>
+      <td>${pill(p.avg)}</td>
+      <td>${esc(p.weak||'—')}</td>
+      <td>${fmt(p.last)}</td>
+      <td><div class="acts">
+        <button class="btn soft sm" data-open="${esc(p.key)}">الملف</button>
+        ${!p.isPaid?`<button class="btn gold sm" data-upgrade="${esc(p.key)}" title="ترقية لمشترك">ترقية ➕</button>`:''}
+        ${personWaMenu(p)}
+        ${p.phone?`<a class="btn soft sm" href="tel:+${normPhoneIntl(p.phone)}" title="اتصال">${ICONS.call}</a>`:''}
+      </div></td>
+    </tr>`).join('')}
+  </table></div>`;
+}
+
+function peopleView(){
+  const all=people(), ls=filteredPeople();
+  const f=(k,t,n)=>`<button class="btn sm ${FILTER===k?'primary':'soft'}" data-filter="${k}">${t} <small>${n}</small></button>`;
+  const schoolUrl=location.href.replace(/admin\.html.*$/,'')+'school/';
+  return `<span class="eyebrow">إدارة الطلاب والمرشحين</span><h1>الطلاب</h1>
+  <p class="muted" style="margin:4px 0 12px;font-size:14px">رابط طلاب المدرسة: <a class="pw" style="color:var(--navy);font-weight:700" href="school/" target="_blank">${esc(schoolUrl)}</a></p>
+  <div class="filters">
+    ${f('all','الكل',all.length)}
+    ${f('hot','مرشح للاشتراك 🔥',all.filter(p=>p.isHot).length)}
+    ${f('code','حصل على كود خصم',all.filter(p=>p.hasCode).length)}
+    ${f('today','اختبر اليوم',all.filter(p=>isToday(p.last)).length)}
+    ${f('unpaid','لم يشترك بعد',all.filter(p=>!p.isPaid).length)}
+    ${f('member','المشتركون',all.filter(p=>p.src.has('member')).length)}
+    ${f('free','المجاني',all.filter(p=>p.src.has('free')).length)}
+    ${f('school','المدرسة',all.filter(p=>p.src.has('school')).length)}
+    ${f('follow','أقل من 70%',all.filter(p=>p.lastA&&+p.lastA.percent<70).length)}
+  </div>
+  <div class="panel">
+    <div class="panel-h">
+      <h2>${ls.length} طالب</h2>
+      <input class="inp search" id="q" placeholder="تصفية سريعة بالاسم أو الجوال…">
+      <button class="btn soft sm" id="copyNums">نسخ الأرقام</button>
+      <button class="btn soft sm" id="csvPeople">تصدير Excel (CSV)</button>
+    </div>
+    ${peopleTable(ls, true)}
+  </div>`;
+}
+
+/* ---------- 3. Subscriber Performance ---------- */
+function filteredMembers(){
+  const all=members();
+  let ls=all;
+  if(PF==='elite') ls=all.filter(m=>m.sum.avg!==null && m.sum.avg>=85);
+  else if(PF==='support') ls=all.filter(m=>m.sum.avg!==null && m.sum.avg<65);
+  else if(PF==='drop') ls=all.filter(m=>m.sum.status==='struggling' || (m.sum.trend!==null && m.sum.trend<=-5));
+  else if(PF==='idle') ls=all.filter(m=>m.idle>=7);
+  else if(PF!=='all') ls=all.filter(m=>m.sum.status===PF);
+
+  const [col,dir]=MSORT;
+  const ord={struggling:0,steady:1,improving:2,new:3};
+  return ls.slice().sort((a,b)=>{
+    let va,vb;
+    if(col==='avg'){ va=a.sum.avg??-1; vb=b.sum.avg??-1; }
+    else if(col==='last'){ va=a.sum.last??-1; vb=b.sum.last??-1; }
+    else if(col==='trend'){ va=a.sum.trend??-999; vb=b.sum.trend??-999; }
+    else if(col==='count'){ va=a.sum.count; vb=b.sum.count; }
+    else if(col==='active'){ va=a.lastActiveTs; vb=b.lastActiveTs; }
+    else { va=ord[a.sum.status]; vb=ord[b.sum.status]; }
+    return (va-vb)*dir;
+  });
+}
+
+function perfView(){
+  if(!IX) return `<span class="eyebrow">طلابك المشتركون</span><h1>أداء المشتركين</h1><div class="panel"><div class="empty">${IXERR?esc(IXERR):'جارٍ تحميل بنك الأسئلة وتحليل الأداء…'}</div></div>`;
+  const all=members(), ls=filteredMembers(), ps=people();
+  const tab=(k,t,n)=>`<button class="btn sm ${PF===k?'primary':'soft'}" data-pf="${k}">${t} <small>${n}</small></button>`;
+  const secs=Smart.ORDER.map(k=>{
+    const t=all.reduce((s,m)=>{ const p=m.sum.profile.find(x=>x.key===k); return {r:s.r+(p?p.mockRight:0),n:s.n+(p?p.mockN:0)}; },{r:0,n:0});
+    return {name:Smart.NAMES[k],pct:t.n?Math.round(t.r/t.n*100):null};
+  }).filter(s=>s.pct!=null).sort((a,b)=>a.pct-b.pct);
+
+  return `<span class="eyebrow">تحليل التدريب والاختبارات المحاكية</span><h1>أداء المشتركين</h1>
+  <div class="filters">
+    ${tab('all','الكل',all.length)}
+    ${tab('elite','متميز (≥85%)',all.filter(m=>m.sum.avg!==null&&m.sum.avg>=85).length)}
+    ${tab('support','يحتاج دعم (&lt;65%)',all.filter(m=>m.sum.avg!==null&&m.sum.avg<65).length)}
+    ${tab('drop','في تراجع 📉',all.filter(m=>m.sum.status==='struggling'||(m.sum.trend!==null&&m.sum.trend<=-5)).length)}
+    ${tab('idle','منقطع (+7 أيام)',all.filter(m=>m.idle>=7).length)}
+    ${tab('improving','يتحسن',all.filter(m=>m.sum.status==='improving').length)}
+    ${tab('new','لم يبدأ',all.filter(m=>m.sum.status==='new').length)}
+  </div>
+  <div class="panel">
+    <div class="panel-h">
+      <h2>${ls.length} مشترك</h2>
+      <input class="inp search" id="q" placeholder="بحث باسم المشترك…">
+      <button class="btn soft sm" id="csvPerf">تصدير Excel (CSV)</button>
+    </div>
+    ${ls.length?`<div class="tbl"><table class="t">
+      <tr>
+        <th>المشترك</th>
+        ${sortTh('status','الحالة',MSORT)}
+        ${sortTh('count','المحاكية / التدريب',MSORT)}
+        ${sortTh('avg','المتوسط',MSORT)}
+        ${sortTh('last','آخر نتيجة',MSORT)}
+        ${sortTh('trend','التغيّر Δ',MSORT)}
+        <th>أضعف قسم</th>
+        <th>أخطاء مفتوحة</th>
+        ${sortTh('active','آخر نشاط',MSORT)}
+        <th>إجراءات</th>
+      </tr>
+      ${ls.map(m=>{
+        const p=ps.find(x=>x.key===m.key)||{name:m.account.name,phone:m.account.phone,account:m.account,isPaid:true,weak:m.sum.mockWeakest?.name||'',best:m.sum.best,avg:m.sum.avg,lastA:{percent:m.sum.last,title:'الاختبار المحاكي'}};
+        return `<tr class="rowp" data-p="${esc(m.key)}">
+          <td><b>${esc(m.account.name)}</b><div class="muted pw" style="font-size:12px">@${esc(m.account.user)}</div></td>
+          <td><span class="chip ${STATUS[m.sum.status][1]}">${STATUS[m.sum.status][0]}</span>${m.idle>=7&&m.sum.count?` <span class="chip red">+${m.idle}ي</span>`:''}</td>
+          <td>${m.sum.count-m.sum.smartCount} محاكي • ${m.sum.smartCount} تدريب</td>
+          <td>${pill(m.sum.avg)}</td>
+          <td>${pill(m.sum.last)}</td>
+          <td>${arrow(m.sum.trend)}</td>
+          <td>${m.sum.mockWeakest?esc(m.sum.mockWeakest.name)+' ('+m.sum.mockWeakest.mockPct+'%)':'—'}</td>
+          <td>${m.sum.open}${m.sum.recurring?` <small class="muted">(${m.sum.recurring} متكررة)</small>`:''}</td>
+          <td>${fmt(m.lastActive)}</td>
+          <td><div class="acts">
+            <button class="btn soft sm" data-open="${esc(m.key)}">التقرير</button>
+            ${personWaMenu(p)}
+          </div></td>
+        </tr>`;
+      }).join('')}
+    </table></div>`:'<div class="empty">لا يوجد مشتركون مطابقون لهذا الفلتر</div>'}
+  </div>
+  <div class="panel">
+    <div class="panel-h"><h2>متوسط الأقسام لدى المشتركين في الاختبارات المحاكية</h2></div>
+    <div class="bars">${secs.map(s=>`<div class="r"><span>${esc(s.name)}</span><div class="bar-mini"><i class="${barCls(s.pct)}" style="width:${s.pct}%"></i></div><b>${s.pct}%</b></div>`).join('')||'<div class="empty">لا توجد بيانات محاكية بعد</div>'}</div>
+  </div>`;
+}
+
+/* ---------- Student Detail Drawer & Question Preview ---------- */
 async function testById(a){
-  const key=(a.kind==='member'?'m':'f')+a.test;
-  if(!BANK[key]){
+  if(a.kind==='member'){
+    const ix=await loadBanks();
+    return ix?{sections:[{items:Object.values(ix.Q).map(e=>e.q)}]}:null;
+  }
+  const key='f'+a.test;
+  if(!BANK_CACHE[key]){
     try{
-      if(a.kind==='member') BANK[key]=await api('adminTest',{atoken:A,no:a.test});
-      else { if(!BANK.free) BANK.free=await fetch('data/free.json').then(r=>r.json()); BANK[key]=BANK.free.find(t=>t.no==a.test); }
+      if(!RAW_FREE) RAW_FREE=await fetch('data/free.json').then(r=>r.json());
+      BANK_CACHE[key]=(RAW_FREE||[]).find(t=>t.no==a.test)||null;
     }catch(e){ return null; }
   }
-  return BANK[key];
+  return BANK_CACHE[key];
 }
+
+function extraInfo(p){
+  const done=new Set(p.attempts.map(a=>a.aid).filter(Boolean));
+  const mineAct=D.activity.filter(a=>a.event==='start'&&a.aid&&!done.has(a.aid)&&pKeyOf(a)===p.key).sort((a,b)=>b.time>a.time?1:-1);
+  const fb=(D.feedback||[]).filter(f=>pKeyOf(f)===p.key).sort((a,b)=>b.time>a.time?1:-1);
+  const ac=p.account, exp=ac?Lget().expiry[ac.user]:'';
+  return `${ac?`<h3>حساب الدخول</h3><p style="margin:0;font-size:14px">اسم المستخدم: <b class="pw">${esc(ac.user)}</b> • كلمة المرور: <span class="pw">${esc(ac.pass)}</span> • ${ac.status==='active'?'<span class="chip green">فعال</span>':'<span class="chip red">موقوف</span>'}${exp?` • ينتهي: <span class="pw">${esc(exp)}</span> <span class="local-tag">محفوظ على هذا الجهاز</span>`:''}<br><small class="muted">آخر دخول: ${fmt(ac.lastLogin)}${ac.notes?' • '+esc(ac.notes):''}</small></p>`:''}
+    ${mineAct.length?`<h3>اختبارات بدأها ولم يكملها (${mineAct.length})</h3>${mineAct.slice(0,12).map(a=>`<div class="miss">${esc(a.title||a.test)} <small class="muted">• ${fmt(a.time)}</small></div>`).join('')}`:''}
+    ${fb.length?`<h3>آراؤه وأكواده</h3>${fb.map(f=>`<div class="miss"><p>${esc(f.text)}</p><small class="muted">${'★'.repeat(+f.rating||0)} • ${fmt(f.time)}${f.code?' • كود الخصم: '+esc(f.code)+' ('+(CODE_ST[f.codeStatus]||CODE_ST.new)[0]+')':''}</small></div>`).join('')}`:''}`;
+}
+
 function openStudent(key){
   const p=people().find(x=>x.key===key); if(!p) return;
-  const secs=secTotals(p.attempts), T=tplAll();
+  document.querySelectorAll('.drawer-bg').forEach(x=>x.remove());
+  const nonSmart=p.attempts.filter(a=>!Smart.isSmart(a));
+  const secs=secTotals(nonSmart);
+  const prevSecs=nonSmart.length>1?Object.fromEntries(secTotals(nonSmart.slice(0,-1)).map(s=>[s.key,s.pct])):{};
+  const m=p.account&&IX?memberStats(p.account.user):null;
+  const T=tplAll(), L=Lget(), savedNote=L.notes[p.key]||'';
+
+  let memberBlock='';
+  if(m && m.sum.count){
+    const S=m.sum, rem=m.list.map((a,i)=>({a,i})).filter(x=>x.a.smart).reverse();
+    const repeated=Object.values(S.memory).filter(e=>e.open&&e.wrong+e.skipped>=2).sort((a,b)=>(b.wrong+b.skipped)-(a.wrong+a.skipped)).slice(0,8);
+    memberBlock=`<h3>إتقان المهارات والتطور <span class="chip ${STATUS[S.status][1]}">${STATUS[S.status][0]}</span></h3>
+      <div class="bars">${S.profile.filter(x=>x.score!=null).map(x=>`<div class="r">
+        <span>${esc(x.name)}</span>
+        <div class="bar-mini"><i class="${barCls(x.score)}" style="width:${x.score}%"></i></div>
+        <b>${x.score}% ${x.change?`<small class="delta ${x.change>0?'up':'down'}">${x.change>0?'+'+x.change:x.change}</small>`:''}</b>
+      </div>`).join('')}</div>
+      <p style="margin:10px 0 0;font-size:13.5px">أخطاء مفتوحة للتدريب: <b>${S.open}</b> • متكررة: <b>${S.recurring}</b> • أتقنها بعد التدريب: <b>${S.fixed}</b></p>
+      ${repeated.length?`<h3>أسئلة تكرر خطؤه فيها</h3>${repeated.map(e=>{ const q=IX.Q[e.id].q; return `<div class="miss"><p style="cursor:pointer" data-qprev="${esc(e.id)}">${esc(q.q||'اختر المفردة الشاذة')} <small class="pw muted">(${esc(e.id)})</small></p><span class="chip">${Smart.NAMES[e.sec]}</span> <span class="chip red">تكرر ${e.wrong+e.skipped}×</span> <span class="chip green">الصحيح: ${esc(q.o[q.a])}</span></div>`; }).join('')}`:''}
+      <h3>جلسات التدريب الذكي المخصصة</h3>
+      ${rem.length?rem.map(({a,i})=>{ const c=Smart.compare(m.list,i); return `<div class="miss"><p>${esc(a.title)} ${pill(a.percent)}</p><small class="muted">${fmt(a.time)} • ${c.oldTried?'أتقن '+c.recovered+' من '+c.oldTried+' أخطاء سابقة':'أسئلة تدريب جديدة'}</small></div>`; }).join(''):'<p class="muted" style="font-size:13.5px">لم يحل جلسة تدريب مخصصة بعد.</p>'}`;
+  }
+
   const bg=document.createElement('div'); bg.className='drawer-bg';
   bg.innerHTML=`<aside class="drawer" role="dialog" aria-modal="true">
-    <div class="d-head"><div><h2>${esc(p.name||'—')}</h2><div class="muted"><span class="pw">${esc(p.phone||'')}</span> ${p.grade?'• '+esc(p.grade):''}</div><div style="margin-top:6px">${srcChips(p)}</div></div><button class="btn soft sm" data-x>إغلاق</button></div>
-    <div class="d-kpis"><div><span>اختبارات مكتملة</span><b>${p.attempts.length}</b><small>من ${p.starts} بدأها</small></div><div><span>المتوسط</span><b>${p.avg==null?'—':p.avg+'%'}</b></div><div><span>الأفضل</span><b>${p.best==null?'—':p.best+'%'}</b></div><div><span>التغيّر</span><b class="${p.change>0?'up':p.change<0?'down':''}">${p.change==null?'—':(p.change>0?'+':'')+p.change+'%'}</b><small>من أول اختبار</small></div></div>
-    ${p.phone?`<h3>رسالة متابعة</h3><div class="filters">${Object.entries(T).map(([k,[l]])=>`<button class="btn sm ${k===defaultKind(p)?'primary':'soft'}" data-msg="${k}">${l}</button>`).join('')}</div>
-    <textarea class="inp" id="d_msg" rows="7">${esc(fill(T[defaultKind(p)][1],p))}</textarea>
-    <div class="row" style="justify-content:flex-start;margin-top:10px"><a class="btn wa" id="d_wa" target="_blank" rel="noopener">${ICONS.wa}فتح واتساب بالرسالة</a><a class="btn soft" href="tel:+${normPhoneIntl(p.phone)}">${ICONS.call}اتصال</a></div>`:'<p class="muted">لا يوجد رقم جوال لهذا الطالب.</p>'}
-    ${p.attempts.length>1?`<h3>التقدم</h3><div class="spark">${p.attempts.slice(-12).map(a=>`<div title="${esc(a.title)} • ${esc(a.percent)}%"><i style="height:${Math.max(4,+a.percent||0)}%"></i><small>${esc(a.percent)}</small></div>`).join('')}</div>`:''}
-    ${secs.length?`<h3>حسب القسم</h3><div class="bars">${secs.map(s=>`<div class="r"><span>${s.name}</span><div class="bar-mini"><i style="width:${s.pct}%"></i></div><b>${s.pct}%</b></div>`).join('')}</div>`:''}
-    <h3>كل المحاولات</h3>
-    ${p.attempts.length?p.attempts.slice().reverse().map((a,i)=>`<details class="att" data-i="${p.attempts.length-1-i}"><summary><span><b>${esc(a.title||a.test)}</b><small>${fmt(a.time)} • ${esc(a.score||'')}${a.minutes?' • '+esc(a.minutes)+' د':''}</small></span>${pill(+a.percent)}</summary><div class="wrong">…</div></details>`).join(''):'<p class="muted">لم يكمل أي اختبار بعد.</p>'}
+    <div class="drawer-head">
+      <div>
+        <h2>${esc(p.name||'—')}</h2>
+        <div class="muted" style="font-size:13.5px"><span class="pw">${esc(p.phone||'لا يوجد جوال')}</span>${p.grade?' • '+esc(p.grade):''}${p.user?' • <span class="pw">@'+esc(p.user)+'</span>':''}</div>
+        <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">${srcChips(p)}${p.isHot?'<span class="chip gold">مرشح للاشتراك 🔥</span>':''}</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${!p.isPaid?`<button class="btn gold sm" id="d_upg">ترقية لمشترك ➕</button>`:''}
+        <button class="btn soft sm" data-x>إغلاق ✕</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="d-kpis">
+        <div><span>اختبارات مكتملة</span><b>${p.attempts.length}</b><small>من ${p.starts} بدأها</small></div>
+        <div><span>المتوسط</span><b>${p.avg==null?'—':p.avg+'%'}</b></div>
+        <div><span>الأفضل</span><b>${p.best==null?'—':p.best+'%'}</b></div>
+        <div><span>التغيّر Δ</span><b class="${p.change>0?'up':p.change<0?'down':''}">${p.change==null?'—':(p.change>0?'+':'')+p.change+'%'}</b><small>من أول اختبار</small></div>
+      </div>
+
+      <h3>منحنى تطور الدرجات (من الأقدم يمينًا للأحدث يسارًا)</h3>
+      <div class="chart-box">${renderTrendSvg(p.attempts)}</div>
+      <div class="legend"><span><i></i>اختبار قياسي / محاكي</span><span><i class="sm"></i>تدريب مخصص</span></div>
+
+      ${!memberBlock && secs.length?`<h3>الأداء حسب المهارة</h3><div class="bars">${secs.map(s=>{
+        const d=prevSecs[s.key]!==undefined?s.pct-prevSecs[s.key]:null;
+        return `<div class="r"><span>${esc(s.name)}</span><div class="bar-mini"><i class="${barCls(s.pct)}" style="width:${s.pct}%"></i></div><b>${s.pct}% ${d?`<small class="delta ${d>0?'up':'down'}">${d>0?'+'+d:d}</small>`:''}</b></div>`;
+      }).join('')}</div>`:''}
+
+      ${memberBlock}
+
+      <h3>ملاحظات خاصة بالأستاذ <span class="local-tag">محفوظ على هذا الجهاز فقط</span></h3>
+      <div class="note-box">
+        <textarea class="inp" id="d_note" rows="2" placeholder="اكتب ملاحظة خاصة عن مستوى الطالب أو خطة تدريبه…">${esc(savedNote)}</textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" class="btn soft xs" id="d_savenote">حفظ الملاحظة</button></div>
+      </div>
+
+      ${p.phone?`<h3>رسالة متابعة ذكية عبر واتساب</h3>
+        <div class="filters">
+          ${Object.entries(T).map(([k,[l]])=>`<button class="btn sm ${k===defaultKind(p)?'primary':'soft'}" data-msg="${k}">${esc(l)}</button>`).join('')}
+          ${p.account?`<button class="btn sm soft" data-msg="creds">بيانات الدخول</button>`:''}
+        </div>
+        <textarea class="inp" id="d_msg" rows="6">${esc(fillTpl(T[defaultKind(p)][1],p))}</textarea>
+        <div class="row" style="justify-content:flex-start;margin-top:8px">
+          <a class="btn wa sm" id="d_wa" target="_blank" rel="noopener">${ICONS.wa}فتح واتساب بالرسالة</a>
+          <button type="button" class="btn soft sm" id="d_copymsg">${ICONS.copy}نسخ الرسالة</button>
+          <a class="btn soft sm" href="tel:+${normPhoneIntl(p.phone)}">${ICONS.call}اتصال</a>
+        </div>`:'<p class="muted" style="margin-top:14px">لا يوجد رقم جوال مسجل لهذا الطالب.</p>'}
+
+      <h3>سجل المحاولات التفصيلي (${p.attempts.length})</h3>
+      ${p.attempts.length?p.attempts.slice().reverse().map((a,i)=>`<details class="att" data-i="${p.attempts.length-1-i}">
+        <summary><span><b>${esc(a.title||('اختبار '+a.test))}</b><small>${fmt(a.time)} • الدرجة ${esc(a.score||'—')}${a.minutes?' • '+esc(a.minutes)+' د':''}</small></span>${pill(+a.percent)}</summary>
+        <div class="wrong"><p class="muted">جارٍ التحميل…</p></div>
+      </details>`).join(''):'<p class="muted">لم يكمل أي اختبار بعد.</p>'}
+
+      ${extraInfo(p)}
+    </div>
   </aside>`;
   document.body.appendChild(bg);
+
   const close=()=>bg.remove();
-  bg.onclick=e=>{ if(e.target===bg) close(); }; bg.querySelector('[data-x]').onclick=close;
+  bg.onclick=e=>{ if(e.target===bg) close(); };
+  bg.querySelector('[data-x]').onclick=close;
+  if(bg.querySelector('#d_upg')) bg.querySelector('#d_upg').onclick=()=>{ close(); studentModal(null,{name:p.name,phone:p.phone}); };
+
+  bg.querySelector('#d_savenote').onclick=()=>{
+    const val=bg.querySelector('#d_note').value.trim();
+    Lsave(o=>{ if(val) o.notes[p.key]=val; else delete o.notes[p.key]; });
+    toast('تم حفظ الملاحظة على هذا الجهاز');
+  };
+
   const msg=bg.querySelector('#d_msg'), wa=bg.querySelector('#d_wa');
-  if(msg){ const link=()=>wa.href=waLink(msg.value,p.phone); link(); msg.oninput=link;
-    bg.querySelectorAll('[data-msg]').forEach(b=>b.onclick=()=>{ bg.querySelectorAll('[data-msg]').forEach(x=>x.className='btn sm soft'); b.className='btn sm primary'; msg.value=fill(T[b.dataset.msg][1],p); link(); }); }
+  if(msg){
+    const upd=()=>wa.href=waLink(msg.value,p.phone);
+    upd(); msg.oninput=upd;
+    bg.querySelector('#d_copymsg').onclick=()=>copyTxt(msg.value,'تم نسخ الرسالة');
+    bg.querySelectorAll('[data-msg]').forEach(b=>b.onclick=()=>{
+      bg.querySelectorAll('[data-msg]').forEach(x=>x.className='btn sm soft');
+      b.className='btn sm primary';
+      msg.value=b.dataset.msg==='creds'?credMsg(p.account):fillTpl(T[b.dataset.msg][1],p);
+      upd();
+    });
+  }
+
+  bg.querySelectorAll('[data-qprev]').forEach(el=>el.onclick=()=>previewQuestionModal(el.dataset.qprev));
+
   bg.querySelectorAll('details.att').forEach(d=>d.addEventListener('toggle',async()=>{
-    if(!d.open||d.dataset.done) return; d.dataset.done=1;
+    if(!d.open||d.dataset.done) return;
+    d.dataset.done='1';
     const a=p.attempts[+d.dataset.i], box=d.querySelector('.wrong');
     if(!a.answers){ box.innerHTML='<p class="muted">لم تُسجَّل الإجابات التفصيلية لهذه المحاولة.</p>'; return; }
-    const t=await testById(a); if(!t){ box.innerHTML='<p class="muted">تعذّر تحميل أسئلة الاختبار.</p>'; delete d.dataset.done; return; }
+    const t=await testById(a);
+    if(!t){ box.innerHTML='<p class="muted">تعذّر تحميل أسئلة الاختبار.</p>'; delete d.dataset.done; return; }
     const Q={}; t.sections.forEach(s=>s.items.forEach(it=>(it.qs||[it]).forEach(q=>Q[q.id]=q)));
-    const rows=String(a.answers).split(',').map(x=>{ const i=x.lastIndexOf(':'); return [Q[x.slice(0,i)],x.slice(i+1)]; }).filter(([q,v])=>q&&q.a!=null&&String(q.a)!==v);
-    box.innerHTML=rows.length?rows.map(([q,v])=>`<div class="miss"><p>${esc(q.q||'المفردة الشاذة')}</p><div><span class="chip red">${v==='-'?'لم يُجب':'إجابته: '+LT[+v]+') '+esc(q.o[+v])}</span> <span class="chip green">الصحيح: ${LT[q.a]}) ${esc(q.o[q.a])}</span></div></div>`).join(''):'<p class="muted">كل الإجابات صحيحة 🎉</p>';
+    const rows=String(a.answers).split(',').map(x=>{ const idx=x.lastIndexOf(':'); return [x.slice(0,idx), Q[x.slice(0,idx)], x.slice(idx+1)]; }).filter(([,q,v])=>q&&q.a!=null&&String(q.a)!==v);
+    box.innerHTML=rows.length?rows.map(([qid,q,v])=>`<div class="miss">
+      <p style="cursor:pointer" data-qprev="${esc(qid)}">${esc(q.q||'اختر المفردة الشاذة')} <small class="pw muted">(${esc(qid)})</small></p>
+      <div><span class="chip red">${v==='-'?'لم يُجب':'اختار: '+LT[+v]+') '+esc(q.o[+v])}</span> <span class="chip green">الصحيح: ${LT[q.a]}) ${esc(q.o[q.a])}</span></div>
+    </div>`).join(''):'<p class="muted">جميع الإجابات في هذه المحاولة صحيحة 🎉</p>';
+    box.querySelectorAll('[data-qprev]').forEach(el=>el.onclick=()=>previewQuestionModal(el.dataset.qprev));
   }));
 }
-const finishes=()=>D.activity.filter(a=>a.event==='finish').sort((a,b)=>b.time>a.time?1:-1);
 
-/* ---------- views ---------- */
-function render(){
-  const v=$('#view');
-  if(TAB==='overview') v.innerHTML=overview();
-  if(TAB==='students') v.innerHTML=students();
-  if(TAB==='people') v.innerHTML=peopleView();
-  if(TAB==='results') v.innerHTML=results();
-  if(TAB==='settings') v.innerHTML=settings();
-  if(TAB==='feedback') v.innerHTML=feedbackView();
-  if(TAB==='codes') v.innerHTML=codesView();
-  const nc=(D.feedback||[]).filter(f=>f.codeStatus==='new').length; $('#cdn').textContent=nc?'('+nc+')':'';
-  const pend=(D.feedback||[]).filter(f=>f.status==='pending').length; $('#fbn').textContent=pend?'('+pend+')':'';
-  icons(v); bind();
-}
-function overview(){
-  const ps=people(), f=finishes(), wk=Date.now()-7*864e5;
-  const active=D.accounts.filter(a=>a.status==='active').length;
-  const newWeek=ps.filter(p=>p.first&&new Date(p.first)>wk).length;
-  const avg=f.length?Math.round(f.reduce((s,a)=>s+(+a.percent||0),0)/f.length):0;
-  const follow=ps.filter(p=>p.lastA&&+p.lastA.percent<70&&p.phone);
-  const per={}; D.activity.filter(a=>a.event==='start').forEach(a=>{ const k=(a.kind==='member'?'طلاب: ':a.kind==='school'?'مدرسة: ':'مجاني: ')+(a.title||a.test); per[k]=(per[k]||0)+1; });
-  const top=Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,8), mx=Math.max(1,...top.map(x=>x[1]));
-  return `<span class="eyebrow">لوحة التحكم</span><h1>أهلًا أ. لطفي 👋</h1>
-  <div class="kpis">
-    <div class="kpi"><span>كل الطلاب</span><b>${ps.length}</b><small>+${newWeek} هذا الأسبوع</small></div>
-    <div class="kpi"><span>حسابات الطلاب الفعالة</span><b>${active}</b><small style="color:var(--muted)">من ${D.accounts.length} حساب</small></div>
-    <div class="kpi"><span>اختبارات مكتملة</span><b>${f.length}</b></div>
-    <div class="kpi"><span>متوسط الدرجات</span><b>${avg}%</b></div>
-  </div>
-  <div class="panel"><div class="panel-h"><h2>يحتاجون متابعة (${follow.length})</h2><button class="btn soft sm" data-go="follow">عرض الكل</button></div>${peopleTable(follow.slice(0,5))}</div>
-  <div class="panel"><div class="panel-h"><h2>أحدث نشاط</h2><button class="btn soft sm" data-go="all">كل الطلاب</button></div>${peopleTable(ps.slice(0,5))}</div>
-  <div class="panel"><div class="panel-h"><h2>أكثر الاختبارات حلًا</h2></div><div class="bars">${top.map(([k,n])=>`<div class="r"><span>${esc(k)}</span><div class="bar-mini"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`).join('')||'<div class="empty">لا توجد بيانات بعد</div>'}</div></div>`;
-}
-function students(){
+/* ---------- 4. Accounts Management (students) ---------- */
+function studentsView(){
   const rows=D.accounts.slice().sort((a,b)=>(b.created||'')>(a.created||'')?1:-1);
   const best={}; finishes().filter(a=>a.user).forEach(a=>{ (best[a.user]=best[a.user]||[]).push(+a.percent); });
-  return `<span class="eyebrow">طلاب أ. لطفي</span><h1>حسابات الطلاب</h1>
-  <p class="muted" style="margin:4px 0 12px;font-size:14px">العلامة ⚠ تعني أن الحساب استُخدم على 4 أجهزة أو أكثر، فقد يكون مُشارَكًا. مسح بيانات المتصفح أو التصفح الخاص يُحسب جهازًا جديدًا.</p>
-  <div class="panel"><div class="panel-h"><h2>${rows.length} حساب</h2><input class="inp search" id="q" placeholder="بحث"><button class="btn primary sm" id="add">+ إضافة طالب</button></div>
-  ${rows.length?`<div class="tbl"><table class="t"><tr><th>الطالب</th><th>اسم المستخدم</th><th>كلمة المرور</th><th>الجوال</th><th>الحالة</th><th>الاختبارات</th><th>آخر دخول</th><th>الأجهزة (الآن / إجمالي)</th><th></th></tr>${rows.map(a=>{ const b=best[a.user]||[]; return `<tr data-row="${esc(a.user)}">
-    <td><b>${esc(a.name)}</b>${a.notes?`<div class="muted" style="font-size:12.5px">${esc(a.notes)}</div>`:''}</td><td class="pw">${esc(a.user)}</td><td class="pw">${esc(a.pass)}</td><td class="pw">${esc(a.phone||'')}</td>
-    <td>${a.status==='active'?'<span class="chip green">فعال</span>':'<span class="chip red">موقوف</span>'}</td>
-    <td>${b.length?`${b.length} • متوسط ${Math.round(b.reduce((s,x)=>s+x,0)/b.length)}%`:'—'}</td><td>${fmt(a.lastLogin)}</td><td>${+a.devices||0} / 2 • <span class="chip ${+a.seen>=4?'red':+a.seen===3?'gold':''}" title="عدد الأجهزة المختلفة التي دخلت بهذا الحساب">${+a.seen||0} أجهزة${+a.seen>=4?' ⚠':''}</span>${+a.devices?` <button class="btn soft sm" data-dev="${esc(a.user)}" title="تسجيل الخروج من كل الأجهزة">إخراج</button>`:''}</td>
-    <td><div class="acts"><button class="btn soft" data-edit="${esc(a.user)}">تعديل</button><button class="btn ${a.status==='active'?'danger':'soft'}" data-toggle="${esc(a.user)}">${a.status==='active'?'إيقاف':'تفعيل'}</button>${a.phone?`<a class="btn wa" target="_blank" rel="noopener" href="${waLink(credMsg(a),a.phone)}" title="إرسال بيانات الدخول">${ICONS.wa}</a>`:''}<button class="btn danger" data-del="${esc(a.user)}">حذف</button></div></td></tr>`;}).join('')}</table></div>`:'<div class="empty">لا توجد حسابات بعد. اضغط «إضافة طالب».</div>'}</div>`;
+  const L=Lget(), todayIso=new Date().toISOString().slice(0,10);
+
+  return `<span class="eyebrow">إدارة حسابات المشتركين</span><h1>حسابات الدخول</h1>
+  <p class="muted" style="margin:4px 0 12px;font-size:13.5px">العلامة ⚠ تعني أن الحساب استُخدم على 4 أجهزة أو أكثر. تواريخ الانتهاء الاختيارية تُحفظ محليًا على هذا الجهاز للمتابعة.</p>
+  <div class="panel">
+    <div class="panel-h">
+      <h2>${rows.length} حساب</h2>
+      <input class="inp search" id="q" placeholder="بحث بالاسم، المستخدم، الجوال، أو المجموعة…">
+      <button class="btn primary sm" id="addStudent">${ICONS.plus}إضافة طالب</button>
+      <button class="btn gold sm" id="bulkAdd">إضافة جماعية (CSV)</button>
+      <button class="btn soft sm" id="csvStudents">تصدير Excel (CSV)</button>
+    </div>
+    ${rows.length?`<div class="tbl"><table class="t">
+      <tr><th>الطالب والمجموعة</th><th>اسم المستخدم</th><th>كلمة المرور</th><th>الجوال</th><th>الحالة</th><th>الاختبارات</th><th>آخر دخول</th><th>الأجهزة</th><th>إجراءات</th></tr>
+      ${rows.map(a=>{
+        const b=best[a.user]||[], exp=L.expiry[a.user]||'', isExp=exp&&exp<todayIso;
+        return `<tr data-row="${esc(a.user)}">
+          <td>
+            <b style="cursor:pointer" data-open="${esc(pKey(a.phone,a.user,a.name))}">${esc(a.name)}</b>
+            ${a.notes?`<div class="muted" style="font-size:12px">${esc(a.notes)}</div>`:''}
+            ${exp?`<div style="margin-top:2px"><span class="chip ${isExp?'red':'gold'}" title="محفوظ على هذا الجهاز فقط">ينتهي: ${esc(exp)}${isExp?' (منتهي)':''}</span></div>`:''}
+          </td>
+          <td class="pw"><b>${esc(a.user)}</b></td>
+          <td class="pw">${esc(a.pass)}</td>
+          <td class="pw">${esc(a.phone||'—')}</td>
+          <td>${a.status==='active'?'<span class="chip green">نشط</span>':'<span class="chip red">موقوف مؤقتًا</span>'}</td>
+          <td>${b.length?`${b.length} • متوسط ${Math.round(b.reduce((s,x)=>s+x,0)/b.length)}%`:'—'}</td>
+          <td>${fmt(a.lastLogin)}</td>
+          <td>${+a.devices||0}/2 • <span class="chip ${+a.seen>=4?'red':+a.seen===3?'gold':''}">${+a.seen||0} أجهزة${+a.seen>=4?' ⚠':''}</span>${+a.devices?` <button class="btn soft xs" data-dev="${esc(a.user)}">إخراج</button>`:''}</td>
+          <td><div class="acts">
+            <button class="btn soft sm" data-copycred="${esc(a.user)}" title="نسخ بطاقة الدخول">${ICONS.copy}البطاقة</button>
+            ${a.phone?`<a class="btn wa sm" target="_blank" rel="noopener" href="${waLink(credMsg(a),a.phone)}" title="إرسال بيانات الدخول عبر واتساب">${ICONS.wa}</a>`:''}
+            <button class="btn soft sm" data-edit="${esc(a.user)}">تعديل</button>
+            <button class="btn ${a.status==='active'?'danger':'soft'} sm" data-toggle="${esc(a.user)}">${a.status==='active'?'إيقاف':'تفعيل'}</button>
+            <button class="btn danger sm" data-del="${esc(a.user)}">حذف</button>
+          </div></td>
+        </tr>`;
+      }).join('')}
+    </table></div>`:'<div class="empty">لا توجد حسابات بعد. اضغط «إضافة طالب» أو «إضافة جماعية».</div>'}
+  </div>`;
 }
-function credMsg(a){ return `السلام عليكم ${a.name.split(' ')[0]}، أهلًا بك في منصة أ. لطفي متولي للقدرات 🌟\nرابط الدخول: ${location.href.replace(/admin\.html.*$/,'')}#/login\nاسم المستخدم: ${a.user}\nكلمة المرور: ${a.pass}\nبالتوفيق!`; }
-let FBF='pending';
+
+function rnd(n,chars='abcdefghjkmnpqrstuvwxyz23456789'){ let s=''; const a=new Uint32Array(n); crypto.getRandomValues(a); a.forEach(x=>s+=chars[x%chars.length]); return s; }
+const TR={'ا':'a','أ':'a','إ':'e','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'th','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','و':'w','ي':'y','ى':'a','ئ':'e','ؤ':'o','ء':''};
+function suggestUser(n, phone=''){
+  const p=String(n||'').trim().split(/\s+/);
+  const t=w=>[...(w||'')].map(c=>TR[c]??(/[a-z0-9]/i.test(c)?c.toLowerCase():'')).join('');
+  const base=(t(p[0])+(p[1]?'.'+t(p[1]).slice(0,3):'')).slice(0,15);
+  const tail=String(phone||'').replace(/\D+/g,'').slice(-3)||rnd(3,'0123456789');
+  const existing=new Set((D?.accounts||[]).map(a=>a.user.toLowerCase()));
+  let cand=base?(base+tail):('st_'+rnd(4,'0123456789'));
+  while(existing.has(cand.toLowerCase())) cand=(base||'st_')+rnd(4,'0123456789');
+  return cand;
+}
+
+function studentModal(a, prefill=null){
+  const isNew=!a;
+  const seed=a||Object.assign({name:'',phone:'',user:'',pass:rnd(5,'0123456789'),notes:'',status:'active'},prefill||{});
+  if(isNew && seed.name && !seed.user) seed.user=suggestUser(seed.name, seed.phone);
+  const savedExp=(!isNew && a.user)?(Lget().expiry[a.user]||''):'';
+
+  const bg=document.createElement('div'); bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal adm" role="dialog" aria-modal="true">
+    <h2 style="font-size:21px;margin-bottom:10px">${isNew?'إنشاء حساب مشترك جديد':'تعديل بيانات المشترك'}</h2>
+    <div class="grid2">
+      <div><label class="f">اسم الطالب</label><input class="inp" id="m_name" value="${esc(seed.name)}"></div>
+      <div><label class="f">رقم الجوال</label><input class="inp" id="m_phone" dir="ltr" value="${esc(seed.phone||'')}" placeholder="05XXXXXXXX"></div>
+      <div><label class="f">اسم المستخدم</label><div class="f-row"><input class="inp" id="m_user" dir="ltr" value="${esc(seed.user)}"><button class="btn soft sm" id="m_genu" type="button">توليد تلقائي</button></div></div>
+      <div><label class="f">كلمة المرور (PIN)</label><div class="f-row"><input class="inp" id="m_pass" dir="ltr" value="${esc(seed.pass)}"><button class="btn soft sm" id="m_genp" type="button">توليد تلقائي</button></div></div>
+      <div><label class="f">المجموعة / الدورة / ملاحظات</label><input class="inp" id="m_notes" value="${esc(seed.notes||'')}" placeholder="مثال: مجموعة الأحد - تأسيس وتدريب"></div>
+      <div><label class="f">حالة الحساب</label>
+        <select class="inp" id="m_status">
+          <option value="active" ${seed.status!=='blocked'?'selected':''}>نشط (فعال)</option>
+          <option value="blocked" ${seed.status==='blocked'?'selected':''}>موقوف مؤقتًا</option>
+        </select>
+      </div>
+    </div>
+    <label class="f">تاريخ انتهاء الاشتراك (اختياري) <span class="local-tag">محفوظ على هذا الجهاز فقط</span></label>
+    <input class="inp" id="m_exp" type="date" dir="ltr" value="${esc(savedExp)}" style="max-width:240px">
+    <div class="err" id="m_err"></div>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn primary" id="m_save">حفظ الحساب</button>
+      <button class="btn soft" id="m_cancel" type="button">إلغاء</button>
+    </div>
+  </div>`;
+  document.body.appendChild(bg);
+  const close=()=>bg.remove();
+  bg.onclick=e=>{ if(e.target===bg) close(); };
+  bg.querySelector('#m_cancel').onclick=close;
+  bg.querySelector('#m_genp').onclick=()=>bg.querySelector('#m_pass').value=rnd(5,'0123456789');
+  bg.querySelector('#m_genu').onclick=()=>{
+    bg.querySelector('#m_user').value=suggestUser(bg.querySelector('#m_name').value, bg.querySelector('#m_phone').value)||('st_'+rnd(4,'0123456789'));
+    bg.querySelector('#m_user').dataset.touched='1';
+  };
+  bg.querySelector('#m_name').oninput=e=>{ if(isNew && !bg.querySelector('#m_user').dataset.touched) bg.querySelector('#m_user').value=suggestUser(e.target.value, bg.querySelector('#m_phone').value); };
+  bg.querySelector('#m_user').oninput=e=>e.target.dataset.touched='1';
+
+  bg.querySelector('#m_save').onclick=async()=>{
+    const s={
+      name:bg.querySelector('#m_name').value.trim(),
+      phone:normPhone(bg.querySelector('#m_phone').value),
+      user:bg.querySelector('#m_user').value.trim(),
+      pass:bg.querySelector('#m_pass').value.trim(),
+      notes:bg.querySelector('#m_notes').value.trim(),
+      status:bg.querySelector('#m_status').value
+    };
+    const expVal=bg.querySelector('#m_exp').value.trim();
+    if(!s.name) return bg.querySelector('#m_err').textContent='اكتب اسم الطالب';
+    if(!/^[A-Za-z0-9._-]{3,30}$/.test(s.user)) return bg.querySelector('#m_err').textContent='اسم المستخدم بالإنجليزي أو أرقام فقط (3 أحرف على الأقل)';
+    if(s.pass.length<4) return bg.querySelector('#m_err').textContent='كلمة المرور 4 خانات على الأقل';
+    bg.querySelector('#m_save').disabled=true;
+    try{
+      await api('saveStudent',{atoken:A,student:s,isNew,orig:isNew?'':a.user});
+      Lsave(o=>{
+        if(!isNew && a.user && a.user!==s.user) delete o.expiry[a.user];
+        if(expVal) o.expiry[s.user]=expVal; else delete o.expiry[s.user];
+      });
+      close(); await load(); toast('تم حفظ الحساب');
+      if(isNew && s.phone) ask('تم إنشاء الحساب بنجاح. هل تريد فتح واتساب لإرسال بطاقة الدخول للطالب؟','فتح واتساب','لاحقًا',waLink(credMsg(s),s.phone));
+    }catch(e){ bg.querySelector('#m_err').textContent=e.message; bg.querySelector('#m_save').disabled=false; }
+  };
+}
+
+function bulkModal(){
+  const bg=document.createElement('div'); bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal adm wide" role="dialog" aria-modal="true">
+    <h2 style="font-size:21px;margin-bottom:6px">إضافة جماعية للطلاب (لصق من Excel أو نص)</h2>
+    <p class="muted" style="font-size:13.5px;margin:0 0 10px">الصق كل طالب في سطر بصيغة: <b>الاسم, الجوال</b> (أو مفصولة بمسافة جدولة Tab). سيتم توليد أسماء مستخدمين وكلمات مرور تلقائيًا.</p>
+    <div class="grid2">
+      <div><label class="f">المجموعة / الدورة (تُطبّق على الكل)</label><input class="inp" id="b_notes" placeholder="مثال: دفعة التميز - أحد وثلاثاء"></div>
+      <div><label class="f">تاريخ الانتهاء (اختياري) <span class="local-tag">على هذا الجهاز</span></label><input class="inp" id="b_exp" type="date" dir="ltr"></div>
+    </div>
+    <label class="f">قائمة الطلاب (الاسم, الجوال)</label>
+    <textarea class="inp" id="b_raw" rows="6" placeholder="محمد أحمد العتيبي, 0501234567&#10;عبدالله سعد القحطاني, 0559876543"></textarea>
+    <div class="err" id="b_err"></div>
+    <div id="b_out"></div>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn primary" id="b_run">توليد وحفظ الحسابات</button>
+      <button class="btn soft" id="b_close" type="button">إغلاق</button>
+    </div>
+  </div>`;
+  document.body.appendChild(bg);
+  const close=()=>bg.remove();
+  bg.onclick=e=>{ if(e.target===bg) close(); };
+  bg.querySelector('#b_close').onclick=close;
+
+  bg.querySelector('#b_run').onclick=async()=>{
+    const lines=bg.querySelector('#b_raw').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    if(!lines.length) return bg.querySelector('#b_err').textContent='الصق سطرًا واحدًا على الأقل';
+    const notes=bg.querySelector('#b_notes').value.trim(), expVal=bg.querySelector('#b_exp').value.trim();
+    const used=new Set((D.accounts||[]).map(a=>a.user.toLowerCase()));
+    const batch=[];
+    for(const ln of lines){
+      const parts=ln.split(/[,،;\t|]+/).map(s=>s.trim()).filter(Boolean);
+      let name=parts[0]||'', phone=parts[1]||'';
+      if(!phone){ const m=ln.match(/(0?5\d{8}|\+?9665\d{8})/); if(m){ phone=m[1]; name=ln.replace(m[1],'').replace(/[,،;\-|]+/g,' ').trim(); } }
+      if(!name) continue;
+      let u=suggestUser(name, phone)||('st_'+rnd(4,'0123456789'));
+      while(used.has(u.toLowerCase())) u='st_'+rnd(4,'0123456789');
+      used.add(u.toLowerCase());
+      batch.push({name, phone:normPhone(phone), user:u, pass:rnd(5,'0123456789'), notes, status:'active'});
+    }
+    if(!batch.length) return bg.querySelector('#b_err').textContent='تعذّر قراءة الأسماء، تأكد من التنسيق';
+    bg.querySelector('#b_run').disabled=true; bg.querySelector('#b_err').textContent='';
+    const created=[], failed=[];
+    for(const st of batch){
+      try{
+        await api('saveStudent',{atoken:A,student:st,isNew:true,orig:''});
+        if(expVal) Lsave(o=>{ o.expiry[st.user]=expVal; });
+        created.push(st);
+      }catch(e){ failed.push(st.name+': '+e.message); }
+    }
+    await load();
+    bg.querySelector('#b_run').classList.add('hide');
+    if(failed.length) bg.querySelector('#b_err').textContent='تعذّر إنشاء بعض الحسابات: '+failed.join(' | ');
+    bg.querySelector('#b_out').innerHTML=`<div class="panel" style="background:#f6f5f2;margin-top:10px">
+      <div class="panel-h"><h2>تم إنشاء ${created.length} حساب بنجاح ✅</h2>
+        <button type="button" class="btn primary sm" id="b_csv">تنزيل كشف الحسابات (CSV)</button>
+        <button type="button" class="btn gold sm" id="b_copyall">نسخ كل بطاقات واتساب</button>
+      </div>
+      <div class="tbl" style="max-height:220px"><table class="t" style="min-width:480px">
+        <tr><th>الاسم</th><th>المستخدم</th><th>كلمة المرور</th><th>الجوال</th><th>واتساب</th></tr>
+        ${created.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td class="pw">${esc(c.user)}</td><td class="pw">${esc(c.pass)}</td><td class="pw">${esc(c.phone||'—')}</td><td>${c.phone?`<a class="btn wa xs" target="_blank" rel="noopener" href="${waLink(credMsg(c),c.phone)}">${ICONS.wa}إرسال</a>`:'—'}</td></tr>`).join('')}
+      </table></div>
+    </div>`;
+    bg.querySelector('#b_csv').onclick=()=>exportCsv('new-accounts.csv',['الاسم','اسم المستخدم','كلمة المرور','الجوال','المجموعة'],created.map(c=>[c.name,c.user,c.pass,c.phone,c.notes]));
+    bg.querySelector('#b_copyall').onclick=()=>copyTxt(created.map(c=>credMsg(c)).join('\n\n────────────────\n\n'),'تم نسخ جميع بطاقات الدخول');
+  };
+}
+
+/* ---------- 5. Question Bank Explorer & Read-Only Hygiene Scanner ---------- */
+function filteredBankList(){
+  if(!BANK_SCAN) return [];
+  const L=Lget(), repIds=new Set((D.reports||[]).map(r=>r.qid).filter(Boolean));
+  const q=BKF.q.trim().toLowerCase();
+  return BANK_SCAN.list.filter(it=>{
+    if(BKF.src==='free' && it.source!=='free') return false;
+    if(BKF.src==='mock' && !(it.source==='member' && it.testKind!=='review')) return false;
+    if(BKF.src==='review' && it.testKind!=='review') return false;
+    if(BKF.sec!=='all' && it.secKey!==BKF.sec) return false;
+    if(BKF.flag==='issues' && !it.issues.length) return false;
+    if(BKF.flag==='flagged' && !L.qFlags[it.id]) return false;
+    if(BKF.flag==='reported' && !repIds.has(it.id)) return false;
+    if(q && !(it.id.toLowerCase().includes(q) || it.displayQ.toLowerCase().includes(q) || it.o.some(o=>o.toLowerCase().includes(q)) || it.testTitle.toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+
+function bankView(){
+  if(!BANK_SCAN) return `<span class="eyebrow">فحص واستعراض الأسئلة</span><h1>بنك الأسئلة</h1><div class="panel"><div class="empty">${IXERR?esc(IXERR):'جارٍ تحميل وفحص بنك الأسئلة…'}</div></div>`;
+  const all=BANK_SCAN.list, ls=filteredBankList(), L=Lget();
+  const repIds=new Set((D.reports||[]).map(r=>r.qid).filter(Boolean));
+  const flaggedCnt=all.filter(x=>L.qFlags[x.id]).length;
+  const repCnt=all.filter(x=>repIds.has(x.id)).length;
+  const shown=ls.slice(0,BK_LIMIT);
+
+  const pillBtn=(grp,val,lbl,cnt)=>`<button class="btn sm ${BKF[grp]===val?'primary':'soft'}" data-bk-${grp}="${val}">${lbl}${cnt!==undefined?` <small>${cnt}</small>`:''}</button>`;
+
+  return `<span class="eyebrow">مفاتيح الإجابات معتمدة وللقراءة فقط — الأسئلة المشكوك فيها تُعلَّم للمراجعة</span><h1>بنك الأسئلة</h1>
+  <div class="filters">
+    ${pillBtn('src','all','كل الاختبارات',all.length)}
+    ${pillBtn('src','free','المجانية',all.filter(x=>x.source==='free').length)}
+    ${pillBtn('src','mock','المحاكية',all.filter(x=>x.source==='member'&&x.testKind!=='review').length)}
+    ${pillBtn('src','review','مراجعة ليلة الاختبار',all.filter(x=>x.testKind==='review').length)}
+  </div>
+  <div class="filters">
+    ${pillBtn('sec','all','كل الأقسام')}
+    ${Smart.ORDER.map(k=>pillBtn('sec',k,SECN[k])).join('')}
+  </div>
+  <div class="filters">
+    ${pillBtn('flag','all','كل الحالات')}
+    ${pillBtn('flag','issues','تنبيهات التدقيق اللغوي ⚠️',BANK_SCAN.issuesCount)}
+    ${pillBtn('flag','flagged','مُعلّمة للمراجعة 🚩',flaggedCnt)}
+    ${pillBtn('flag','reported','عليها بلاغ طالب',repCnt)}
+    <span class="local-tag">علامات المراجعة تُحفظ على هذا الجهاز فقط</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h">
+      <h2>${ls.length} سؤال مطابق</h2>
+      <input class="inp search" id="bk_q" value="${esc(BKF.q)}" placeholder="بحث بالنص أو رقم السؤال (مثل T18Q49, T3Q53)…" style="max-width:340px">
+      <button class="btn soft sm" id="csvBank">تصدير القائمة للمراجعة (CSV)</button>
+    </div>
+    ${shown.length?shown.map(it=>renderQuestionCard(it, L.qFlags[it.id], repIds.has(it.id))).join(''):'<div class="empty">لا توجد أسئلة مطابقة لخيارات البحث</div>'}
+    ${ls.length>BK_LIMIT?`<div style="text-align:center;margin-top:12px"><button class="btn soft sm" id="bkMore">عرض المزيد (${ls.length-BK_LIMIT} متبقٍ)</button></div>`:''}
+  </div>`;
+}
+
+function renderQuestionCard(it, flagObj, hasRep){
+  return `<div class="q-card ${flagObj?'flagged':it.issues.length?'warn-b':''}">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <span class="chip"><b class="pw">${esc(it.id)}</b></span>
+        <span class="chip ${it.source==='free'?'gold':''}">${esc(it.testTitle)}</span>
+        <span class="chip">${esc(it.secTitle)}</span>
+        ${hasRep?'<span class="chip red">عليه بلاغ</span>':''}
+        ${flagObj?`<span class="chip red" title="${esc(flagObj.note||'')}">مُعلّم للمراجعة 🚩</span>`:''}
+      </div>
+      <div class="acts">
+        <button class="btn soft xs" data-qprev="${esc(it.id)}">معاينة كاملة</button>
+        <button class="btn ${flagObj?'danger':'soft'} xs" data-qflag="${esc(it.id)}">${flagObj?'إلغاء التعليم':'تعليم للمراجعة 🚩'}</button>
+      </div>
+    </div>
+    ${it.passage?`<div class="psg-box"><b>${esc(it.passage.title||'نص الاستيعاب')}:</b> ${esc(it.passage.text.slice(0,220))}${it.passage.text.length>220?'…':''}</div>`:''}
+    <p style="margin:4px 0 6px;font-weight:700;font-size:15px">${esc(it.displayQ)}</p>
+    <div class="q-opts">
+      ${it.o.map((opt,idx)=>`<div class="q-opt ${idx===it.a?'ans':''}"><span>${LT[idx]||idx+1})</span><span>${esc(opt)}</span>${idx===it.a?'<span style="margin-inline-start:auto">✓ مفتاح معتمد</span>':''}</div>`).join('')}
+    </div>
+    ${it.issues.length?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${it.issues.map(iss=>`<span class="chip gold">⚠️ ${esc(iss)}</span>`).join('')}</div>`:''}
+    ${flagObj&&flagObj.note?`<p class="muted" style="margin:6px 0 0;font-size:12.5px">ملاحظة المراجعة (على هذا الجهاز): ${esc(flagObj.note)}</p>`:''}
+  </div>`;
+}
+
+function previewQuestionModal(qid){
+  const it=findQuestion(qid);
+  if(!it){ toast('لم يتم العثور على السؤال '+qid); return; }
+  const L=Lget(), fl=L.qFlags[it.id]||null;
+  const linkedReps=(D.reports||[]).filter(r=>r.qid===it.id);
+  const bg=document.createElement('div'); bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal adm wide" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+      <div>
+        <h2 style="font-size:20px">معاينة السؤال <span class="pw">${esc(it.id)}</span></h2>
+        <small class="muted">${esc(it.testTitle||'')} • ${esc(it.secTitle||'')} • مفتاح الإجابة معتمد للقراءة فقط</small>
+      </div>
+      <button class="btn soft sm" data-x>إغلاق ✕</button>
+    </div>
+    ${it.passage?`<div class="psg-box" style="max-height:220px"><b>${esc(it.passage.title||'النص')}:</b>\n${esc(it.passage.text)}</div>`:''}
+    <p style="font-weight:700;font-size:17px;margin:10px 0">${esc(it.displayQ)}</p>
+    <div class="q-opts">
+      ${(it.o||[]).map((opt,idx)=>`<div class="q-opt ${idx===it.a?'ans':''}"><b>${LT[idx]||idx+1})</b> <span>${esc(opt)}</span>${idx===it.a?'<span style="margin-inline-start:auto">✓ الإجابة المعتمدة</span>':''}</div>`).join('')}
+    </div>
+    ${it.issues&&it.issues.length?`<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${it.issues.map(iss=>`<span class="chip gold">⚠️ ${esc(iss)}</span>`).join('')}</div>`:''}
+    ${linkedReps.length?`<div style="margin-top:12px"><b>بلاغات مرتبطة بهذا السؤال (${linkedReps.length}):</b>${linkedReps.map(r=>`<div class="miss"><p>${esc(r.text||'بدون نص')}</p><small class="muted">${esc(r.name||r.phone||'زائر')} • ${fmt(r.time)}</small></div>`).join('')}</div>`:''}
+    <div class="note-box" style="margin-top:14px">
+      <label class="f" style="margin-top:0">تعليم السؤال للمراجعة اللغوية <span class="local-tag">محفوظ على هذا الجهاز فقط</span></label>
+      <input class="inp" id="qp_note" value="${esc(fl?fl.note:'')}" placeholder="مثال: مراجعة بادئة الخيار أو تنسيق السؤال…">
+      <div class="row" style="justify-content:flex-start;margin-top:10px">
+        <button class="btn ${fl?'gold':'primary'} sm" id="qp_flag">${fl?'تحديث علامة المراجعة 🚩':'تعليم للمراجعة 🚩'}</button>
+        ${fl?`<button class="btn danger sm" id="qp_unflag">إزالة العلامة</button>`:''}
+        <button class="btn soft sm" id="qp_copy">${ICONS.copy}نسخ معرّف ونص السؤال</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(bg);
+  const close=()=>bg.remove();
+  bg.onclick=e=>{ if(e.target===bg) close(); };
+  bg.querySelector('[data-x]').onclick=close;
+  bg.querySelector('#qp_copy').onclick=()=>copyTxt(`${it.id} (${it.testTitle} - ${it.secTitle})\n${it.displayQ}\n${(it.o||[]).map((o,i)=>LT[i]+') '+o+(i===it.a?' ✓':'')).join(' | ')}`);
+  bg.querySelector('#qp_flag').onclick=()=>{
+    const note=bg.querySelector('#qp_note').value.trim();
+    Lsave(o=>{ o.qFlags[it.id]={note:note||'مُعلّم للمراجعة', time:new Date().toISOString()}; });
+    toast('تم تعليم السؤال للمراجعة على هذا الجهاز'); close(); render();
+  };
+  if(bg.querySelector('#qp_unflag')) bg.querySelector('#qp_unflag').onclick=()=>{
+    Lsave(o=>{ delete o.qFlags[it.id]; });
+    toast('تمت إزالة العلامة'); close(); render();
+  };
+}
+
+/* ---------- 6. Feedback Curation ---------- */
 function feedbackView(){
-  const all=(D.feedback||[]).slice().sort((a,b)=>b.time>a.time?1:-1), ls=all.filter(f=>f.status===FBF);
-  const tab=(k,t)=>`<button class="btn sm ${FBF===k?'primary':'soft'}" data-fbf="${k}">${t} <small>${all.filter(f=>f.status===k).length}</small></button>`;
-  return `<span class="eyebrow">ينتظر موافقتك</span><h1>آراء الطلاب</h1>
-  <p class="muted" style="margin:4px 0 14px">الآراء المعتمدة تُحفظ هنا لعرضها في الموقع لاحقًا. لا يظهر أي رأي للزوار الآن.</p>
-  <div class="filters">${tab('pending','بانتظار الموافقة')}${tab('approved','المعتمدة')}${tab('hidden','المخفية')}</div>
-  ${ls.map(f=>`<div class="panel"><div class="panel-h"><h2 style="font-size:16px">${esc(f.name||'طالب')} <span class="chip ${(SRC[f.kind]||SRC.free)[1]}">${(SRC[f.kind]||SRC.free)[0]}</span></h2><span style="color:var(--gold)">${'★'.repeat(+f.rating||0)}</span><span class="muted" style="font-size:12.5px">${fmt(f.time)}</span>${f.bonus==='yes'?'<span class="chip">مقابل اختبار إضافي</span>':''}</div>
-    <p style="margin:0 0 12px;white-space:pre-wrap">${esc(f.text)}</p><div class="acts">${f.status!=='approved'?`<button class="btn primary sm" data-fb="${esc(f.id)}" data-st="approved">اعتماد</button>`:''}${f.status!=='hidden'?`<button class="btn soft sm" data-fb="${esc(f.id)}" data-st="hidden">إخفاء</button>`:''}${f.phone?`<a class="btn wa sm" target="_blank" rel="noopener" href="${waLink('السلام عليكم '+String(f.name||'').split(' ')[0]+'، معك أ. لطفي. شكرًا على رأيك 🌟',f.phone)}">${ICONS.wa}شكر</a>`:''}</div></div>`).join('')||'<div class="panel"><div class="empty">لا توجد آراء هنا</div></div>'}`;
+  const all=(D.feedback||[]).slice().sort((a,b)=>b.time>a.time?1:-1);
+  const L=Lget();
+  const rated=all.filter(f=>+f.rating>0);
+  const avgR=rated.length?(rated.reduce((s,f)=>s+(+f.rating),0)/rated.length).toFixed(1):'—';
+  const dist=[5,4,3,2,1].map(st=>{ const c=rated.filter(f=>+f.rating===st).length; return {st, c, pct:rated.length?Math.round(c/rated.length*100):0}; });
+
+  let ls=FBF==='all'?all:all.filter(f=>f.status===FBF);
+  if(FBSTAR==='5') ls=ls.filter(f=>+f.rating===5);
+  else if(FBSTAR==='low') ls=ls.filter(f=>+f.rating>0 && +f.rating<=3);
+  else if(FBSTAR==='feat') ls=ls.filter(f=>L.fbStar[f.id]);
+
+  const tab=(k,t,n)=>`<button class="btn sm ${FBF===k?'primary':'soft'}" data-fbf="${k}">${t} <small>${n}</small></button>`;
+  const stab=(k,t)=>`<button class="btn sm ${FBSTAR===k?'gold':'soft'}" data-fbs="${k}">${t}</button>`;
+
+  return `<span class="eyebrow">تقييمات وآراء المختبرين والمشتركين</span><h1>آراء الطلاب</h1>
+  <div class="panel">
+    <div class="fb-sum">
+      <div class="fb-big">
+        <b>${avgR} <span style="color:var(--gold);font-size:28px">★</span></b>
+        <span class="muted" style="font-size:13px">من إجمالي ${all.length} رأي</span>
+      </div>
+      <div class="fb-dist">
+        ${dist.map(d=>`<div class="fb-r"><span>${d.st} نجوم</span><div class="bar-mini"><i class="${d.st>=4?'ok':d.st===3?'mid':'bad'}" style="width:${d.pct}%"></i></div><b>${d.c}</b></div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="filters">
+    ${tab('pending','بانتظار الموافقة',all.filter(f=>f.status==='pending').length)}
+    ${tab('approved','المعتمدة',all.filter(f=>f.status==='approved').length)}
+    ${tab('hidden','المخفية',all.filter(f=>f.status==='hidden').length)}
+    ${tab('all','الكل',all.length)}
+  </div>
+  <div class="filters">
+    ${stab('all','كل التقييمات')}
+    ${stab('5','5 نجوم ★')}
+    ${stab('low','≤ 3 نجوم للمتابعة')}
+    ${stab('feat','مميز للنشر ⭐')}
+    <span class="local-tag">وسم «مميز للنشر» يُحفظ على هذا الجهاز فقط</span>
+  </div>
+
+  ${ls.length?ls.map(f=>`<div class="panel">
+    <div class="panel-h">
+      <h2 style="font-size:16px">${esc(f.name||'طالب')} <span class="chip ${(SRC[f.kind]||SRC.free)[1]}">${(SRC[f.kind]||SRC.free)[0]}</span> ${L.fbStar[f.id]?'<span class="chip gold">مميز للنشر ⭐</span>':''}</h2>
+      <span style="color:var(--gold);letter-spacing:1px">${'★'.repeat(+f.rating||0)}${'☆'.repeat(Math.max(0,5-(+f.rating||0)))}</span>
+      <span class="muted" style="font-size:12.5px">${fmt(f.time)}</span>
+      ${f.bonus==='yes'?'<span class="chip">مقابل تدريب إضافي</span>':''}
+    </div>
+    <p style="margin:0 0 12px;white-space:pre-wrap">${esc(f.text)}</p>
+    <div class="acts" style="flex-wrap:wrap">
+      ${f.status!=='approved'?`<button class="btn primary sm" data-fb="${esc(f.id)}" data-st="approved">اعتماد</button>`:''}
+      ${f.status!=='hidden'?`<button class="btn soft sm" data-fb="${esc(f.id)}" data-st="hidden">إخفاء</button>`:''}
+      <button class="btn ${L.fbStar[f.id]?'gold':'soft'} sm" data-fbstar="${esc(f.id)}">${L.fbStar[f.id]?'إلغاء التمييز ⭐':'تمييز للنشر ⭐'}</button>
+      <button class="btn soft sm" data-fbcopy="${esc(f.id)}">${ICONS.copy}نسخ الرأي للتسويق</button>
+      ${f.phone?`<a class="btn wa sm" target="_blank" rel="noopener" href="${waLink('السلام عليكم '+String(f.name||'').split(' ')[0]+'، معك أ. لطفي متولي. شكرًا جزيلًا على رأيك وتقييمك، وبالتوفيق في تدريبك 🌟',f.phone)}">${ICONS.wa}شكر</a>`:''}
+    </div>
+  </div>`).join(''):'<div class="panel"><div class="empty">لا توجد آراء مطابقة هنا</div></div>'}`;
 }
-const CODE_ST={new:['بانتظار الموافقة','gold'],approved:['معتمد، لم يُستخدم','green'],used:['استُخدم','red'],rejected:['مرفوض','']};
-const codes=()=>(D.feedback||[]).filter(f=>f.code).sort((a,b)=>b.time>a.time?1:-1);
+
+/* ---------- 7. Discount Codes ---------- */
+const allCodes=()=>(D.feedback||[]).filter(f=>f.code).sort((a,b)=>b.time>a.time?1:-1);
 function codeActions(c){
   const b=(st,t,cls)=>`<button class="btn ${cls} sm" data-code="${esc(c.id)}" data-st="${st}">${t}</button>`;
   if(c.codeStatus==='new') return b('approved','اعتماد','primary')+b('rejected','رفض','soft');
-  if(c.codeStatus==='approved') return b('used','استخدمه الآن (خصم 10%)','gold')+b('rejected','إلغاء','soft');
-  if(c.codeStatus==='rejected') return b('approved','اعتماد','soft');
-  return `<span class="muted" style="font-size:13px">استُخدم ${fmt(c.usedAt)}</span>`;
+  if(c.codeStatus==='approved') return b('used','تسجيل الاشتراك (استُخدم)','gold')+b('rejected','إلغاء','soft');
+  if(c.codeStatus==='rejected') return b('approved','إعادة اعتماد','soft');
+  return `<span class="chip green">تم الاشتراك ${fmt(c.usedAt)}</span>`;
 }
+
 function codesView(){
-  const ls=codes();
-  return `<span class="eyebrow">خصم 10% مقابل الرأي</span><h1>أكواد الخصم</h1>
-  <div class="panel"><div class="panel-h"><h2>تحقّق من كود</h2></div>
-    <input class="inp" id="chk" dir="ltr" placeholder="LM10-XXXXX" style="max-width:260px;text-align:right"><div id="chkres" style="margin-top:10px"></div></div>
-  <div class="panel"><div class="panel-h"><h2>${ls.length} كود</h2></div>
-  ${ls.length?`<div class="tbl"><table class="t"><tr><th>الكود</th><th>الطالب</th><th>الجوال</th><th>التاريخ</th><th>الحالة</th><th></th></tr>${ls.map(c=>`<tr><td class="pw"><b>${esc(c.code)}</b></td><td>${esc(c.name||'—')}</td><td class="pw">${esc(c.phone||'')}</td><td>${fmt(c.time)}</td><td><span class="chip ${(CODE_ST[c.codeStatus]||CODE_ST.new)[1]}">${(CODE_ST[c.codeStatus]||CODE_ST.new)[0]}</span></td><td><div class="acts">${codeActions(c)}</div></td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد أكواد بعد</div>'}</div>`;
+  const lsAll=allCodes(), L=Lget();
+  const paidPhones=new Set(D.accounts.map(a=>normPhoneIntl(a.phone)).filter(Boolean));
+  const isConverted=c=>c.codeStatus==='used' || (c.phone && paidPhones.has(normPhoneIntl(c.phone)));
+  const convCnt=lsAll.filter(isConverted).length;
+  const convPct=lsAll.length?Math.round(convCnt/lsAll.length*100):0;
+
+  let ls=lsAll;
+  if(CDF==='new') ls=lsAll.filter(c=>c.codeStatus==='new' && !isConverted(c));
+  else if(CDF==='contacted') ls=lsAll.filter(c=>L.codeContact[c.id] && !isConverted(c));
+  else if(CDF==='approved') ls=lsAll.filter(c=>c.codeStatus==='approved' && !isConverted(c));
+  else if(CDF==='converted') ls=lsAll.filter(isConverted);
+
+  const tab=(k,t,n)=>`<button class="btn sm ${CDF===k?'primary':'soft'}" data-cdf="${k}">${t} <small>${n}</small></button>`;
+
+  return `<span class="eyebrow">أكواد خصم 10% ومتابعة التحويل</span><h1>أكواد الخصم <span class="chip green" style="font-size:14px;vertical-align:middle">معدل التحويل للاشتراك: ${convPct}% (${convCnt}/${lsAll.length})</span></h1>
+  <div class="panel">
+    <div class="panel-h"><h2>التحقق السريع من كود خصم</h2></div>
+    <input class="inp" id="chk" dir="ltr" placeholder="LM10-XXXXX" style="max-width:260px;text-align:right">
+    <div id="chkres" style="margin-top:10px"></div>
+  </div>
+
+  <div class="filters">
+    ${tab('all','الكل',lsAll.length)}
+    ${tab('new','جديد',lsAll.filter(c=>c.codeStatus==='new'&&!isConverted(c)).length)}
+    ${tab('contacted','تم التواصل 💬',lsAll.filter(c=>L.codeContact[c.id]&&!isConverted(c)).length)}
+    ${tab('approved','معتمد بانتظار السداد',lsAll.filter(c=>c.codeStatus==='approved'&&!isConverted(c)).length)}
+    ${tab('converted','تم الاشتراك ✅',convCnt)}
+    <span class="local-tag">حالة «تم التواصل» تُحفظ على هذا الجهاز فقط</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>${ls.length} كود</h2><button class="btn soft sm" id="csvCodes">تصدير Excel (CSV)</button></div>
+    ${ls.length?`<div class="tbl"><table class="t">
+      <tr><th>الكود</th><th>الطالب</th><th>الجوال</th><th>التاريخ</th><th>حالة الكود</th><th>متابعة الاشتراك</th><th>إجراءات</th></tr>
+      ${ls.map(c=>{
+        const conv=isConverted(c), contacted=!!L.codeContact[c.id];
+        return `<tr>
+          <td class="pw"><b>${esc(c.code)}</b></td>
+          <td><b>${esc(c.name||'—')}</b></td>
+          <td class="pw">${esc(c.phone||'—')}</td>
+          <td>${fmt(c.time)}</td>
+          <td><span class="chip ${(CODE_ST[c.codeStatus]||CODE_ST.new)[1]}">${(CODE_ST[c.codeStatus]||CODE_ST.new)[0]}</span></td>
+          <td>${conv?'<span class="chip green">تم الاشتراك ✅</span>':contacted?'<span class="chip gold">تم التواصل 💬</span>':'<span class="chip">جديد</span>'}</td>
+          <td><div class="acts">
+            ${codeActions(c)}
+            ${c.phone?`<a class="btn wa sm" data-codewa="${esc(c.id)}" target="_blank" rel="noopener" href="${waLink(codeFollowMsg(c),c.phone)}" title="متابعة واتساب مع الكود">${ICONS.wa}متابعة</a>`:''}
+            ${!conv?`<button class="btn soft sm" data-codecnt="${esc(c.id)}">${contacted?'إلغاء التواصل':'تم التواصل'}</button>`:''}
+            ${!paidPhones.has(normPhoneIntl(c.phone||''))?`<button class="btn gold sm" data-upgcode="${esc(c.id)}">+ حساب</button>`:''}
+          </div></td>
+        </tr>`;
+      }).join('')}
+    </table></div>`:'<div class="empty">لا توجد أكواد في هذا التصنيف</div>'}
+  </div>`;
 }
+
 function checkCode(){
-  const v=$('#chk').value.trim().toUpperCase(), out=$('#chkres'); if(!v){ out.innerHTML=''; return; }
-  const c=codes().find(x=>x.code===v||x.code==='LM10-'+v);
-  out.innerHTML=!c?(v.length>=5?'<span class="chip red">هذا الكود غير موجود</span>':''):`<p style="margin:0 0 8px"><b class="pw">${esc(c.code)}</b> — ${esc(c.name)} <span class="chip ${(CODE_ST[c.codeStatus]||CODE_ST.new)[1]}">${(CODE_ST[c.codeStatus]||CODE_ST.new)[0]}</span></p><div class="acts">${codeActions(c)}</div>`;
+  const v=($('#chk')?.value||'').trim().toUpperCase(), out=$('#chkres'); if(!out) return;
+  if(!v){ out.innerHTML=''; return; }
+  const c=allCodes().find(x=>x.code===v||x.code==='LM10-'+v);
+  out.innerHTML=!c?(v.length>=4?'<span class="chip red">هذا الكود غير موجود</span>':''):`<p style="margin:0 0 8px"><b class="pw">${esc(c.code)}</b> — ${esc(c.name||'طالب')} <span class="chip ${(CODE_ST[c.codeStatus]||CODE_ST.new)[1]}">${(CODE_ST[c.codeStatus]||CODE_ST.new)[0]}</span></p><div class="acts">${codeActions(c)}</div>`;
   bindCodes(out);
 }
 function bindCodes(root){
   root.querySelectorAll('[data-code]').forEach(b=>b.onclick=async()=>{
-    if(b.dataset.st==='used' && !confirm('تسجيل استخدام الكود؟ لا يمكن استخدامه مرة أخرى.')) return;
+    if(b.dataset.st==='used' && !(await ask('تسجيل استخدام الكود؟ لا يمكن استخدامه مرة أخرى بعد ذلك.','نعم، سجّله'))) return;
     b.disabled=true;
-    try{ await api('setCode',{atoken:A,id:b.dataset.code,codeStatus:b.dataset.st}); await load(); toast('تم'); }catch(e){ toast(e.message,3500); b.disabled=false; }
+    try{ await api('setCode',{atoken:A,id:b.dataset.code,codeStatus:b.dataset.st}); await load(); toast('تم تحديث حالة الكود'); }
+    catch(e){ toast(e.message,3500); b.disabled=false; }
   });
 }
-function results(){
-  const f=finishes();
-  return `<span class="eyebrow">كل الاختبارات المكتملة</span><h1>النتائج</h1>
-  <div class="panel"><div class="panel-h"><h2>${f.length} نتيجة</h2><input class="inp search" id="q" placeholder="بحث"><button class="btn soft sm" id="csvr">تنزيل CSV</button></div>
-  ${f.length?`<div class="tbl"><table class="t"><tr><th>الوقت</th><th>الطالب</th><th>النوع</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th><th>المدة</th><th></th></tr>${f.map(a=>`<tr>
-    <td>${fmt(a.time)}</td><td><b>${esc(a.name)}</b><div class="muted pw" style="font-size:12.5px">${esc(a.user||a.phone||'')}</div></td><td>${a.kind==='member'?'<span class="chip">طالب</span>':a.kind==='school'?'<span class="chip green">مدرسة</span>':'<span class="chip gold">مجاني</span>'}</td>
-    <td>${esc(a.title||a.test)}</td><td>${esc(a.score||'')}</td><td><span class="chip ${+a.percent>=70?'green':+a.percent<50?'red':'gold'}">${esc(a.percent)}%</span></td><td>${a.minutes?esc(a.minutes)+' د':'—'}</td>
-    <td>${a.phone?`<a class="btn wa sm" target="_blank" rel="noopener" href="${waLink('السلام عليكم '+(a.name||'').split(' ')[0]+'، معك أ. لطفي. اطلعت على نتيجتك في '+(a.title||'الاختبار')+' ('+a.percent+'%).',a.phone)}">${ICONS.wa}</a>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد نتائج بعد</div>'}</div>`;
-}
-function settings(){
-  return `<span class="eyebrow">الإعدادات</span><h1>الإعدادات</h1>
-  <div class="panel"><h2 style="font-size:19px">رسائل المتابعة الجاهزة</h2><p class="muted" style="font-size:14px;margin:4px 0 8px">تُملأ تلقائيًا: {name} اسم الطالب، {test} آخر اختبار، {percent} نتيجته، {weak} أضعف قسم، {best} أفضل نتيجة.</p>
-    ${Object.entries(tplAll()).map(([k,[l,t]])=>`<label class="f">${l}</label><textarea class="inp" data-tpl="${k}" rows="5">${esc(t)}</textarea>`).join('')}
-    <div class="row" style="justify-content:flex-start"><button class="btn primary sm" id="saveTpl">حفظ الرسائل</button></div></div>
-  <div class="panel"><h2 style="font-size:19px">تغيير كلمة مرور لوحة التحكم</h2>
-    <div class="grid2"><div><label class="f">كلمة المرور الجديدة</label><input class="inp" id="np1" type="password" dir="ltr"></div><div><label class="f">تأكيدها</label><input class="inp" id="np2" type="password" dir="ltr"></div></div>
-    <div class="err" id="perr"></div><button class="btn primary sm" id="savePass">حفظ</button></div>
-  <div class="panel"><h2 style="font-size:19px">روابط مهمة</h2><p style="margin:6px 0">رابط الموقع للطلاب: <a class="pw" style="color:var(--navy);font-weight:700" href="index.html" target="_blank">${esc(location.href.replace(/admin\.html.*$/,''))}</a></p><p class="muted" style="font-size:14px;margin:0">كل البيانات محفوظة في جدول Google «Lotfi Students» في حساب abdo.met87@gmail.com.</p></div>
-  ${DEMO?'<div class="panel"><button class="btn danger sm" id="resetDemo">مسح بيانات المعاينة</button></div>':''}`;
+
+/* ---------- 8. Linked Bug Reports ---------- */
+function matchReportQuestion(r){
+  if(r.qid){ const q=findQuestion(r.qid); if(q) return q; }
+  if(r.question && BANK_SCAN){
+    const stem=String(r.question).split('|')[0].trim();
+    if(stem.length>=8) return BANK_SCAN.list.find(x=>x.displayQ.includes(stem))||null;
+  }
+  return null;
 }
 
-/* ---------- modal ---------- */
-function rnd(n,chars='abcdefghjkmnpqrstuvwxyz23456789'){ let s=''; const a=new Uint32Array(n); crypto.getRandomValues(a); a.forEach(x=>s+=chars[x%chars.length]); return s; }
-function studentModal(a){
-  const isNew=!a; a=a||{name:'',phone:'',user:'',pass:rnd(4,'0123456789')+rnd(2),notes:'',status:'active'};
-  const bg=document.createElement('div'); bg.className='modal-bg';
-  bg.innerHTML=`<div class="modal"><h2 style="font-size:22px">${isNew?'إضافة طالب جديد':'تعديل بيانات الطالب'}</h2>
-    <div class="grid2"><div><label class="f">اسم الطالب</label><input class="inp" id="m_name" value="${esc(a.name)}"></div><div><label class="f">الجوال</label><input class="inp" id="m_phone" dir="ltr" value="${esc(a.phone||'')}"></div>
-    <div><label class="f">اسم المستخدم</label><input class="inp" id="m_user" dir="ltr" value="${esc(a.user)}"></div><div><label class="f">كلمة المرور</label><div style="display:flex;gap:6px"><input class="inp" id="m_pass" dir="ltr" value="${esc(a.pass)}"><button class="btn soft sm" id="m_gen" type="button">جديدة</button></div></div></div>
-    <label class="f">ملاحظات (اختياري)</label><input class="inp" id="m_notes" value="${esc(a.notes||'')}" placeholder="مثال: مجموعة الأحد، دفع شهر">
-    <div class="err" id="m_err"></div>
-    <div class="row" style="justify-content:flex-start"><button class="btn primary" id="m_save">حفظ</button><button class="btn soft" id="m_cancel">إلغاء</button></div></div>`;
-  document.body.appendChild(bg);
-  const close=()=>bg.remove();
-  bg.onclick=e=>{ if(e.target===bg) close(); }; bg.querySelector('#m_cancel').onclick=close;
-  bg.querySelector('#m_gen').onclick=()=>bg.querySelector('#m_pass').value=rnd(4,'0123456789')+rnd(2);
-  bg.querySelector('#m_name').oninput=e=>{ if(isNew && !bg.querySelector('#m_user').dataset.touched){ bg.querySelector('#m_user').value=suggestUser(e.target.value); } };
-  bg.querySelector('#m_user').oninput=e=>e.target.dataset.touched=1;
-  bg.querySelector('#m_save').onclick=async()=>{
-    const s={name:bg.querySelector('#m_name').value.trim(),phone:normPhone(bg.querySelector('#m_phone').value),user:bg.querySelector('#m_user').value.trim(),pass:bg.querySelector('#m_pass').value.trim(),notes:bg.querySelector('#m_notes').value.trim(),status:a.status||'active'};
-    if(!s.name) return bg.querySelector('#m_err').textContent='اكتب اسم الطالب';
-    if(!/^[A-Za-z0-9._-]{3,30}$/.test(s.user)) return bg.querySelector('#m_err').textContent='اسم المستخدم بالإنجليزي أو أرقام فقط (3 أحرف على الأقل)';
-    if(s.pass.length<4) return bg.querySelector('#m_err').textContent='كلمة المرور 4 أحرف على الأقل';
-    try{ await api('saveStudent',{atoken:A,student:s,isNew,orig:isNew?'':a.user}); close(); await load(); toast('تم الحفظ'); if(isNew && s.phone && confirm('تم إنشاء الحساب. هل تريد فتح واتساب لإرسال بيانات الدخول للطالب؟')) window.open(waLink(credMsg(s),s.phone),'_blank'); }
-    catch(e){ bg.querySelector('#m_err').textContent=e.message; }
+function reportsView(){
+  const all=(D.reports||[]).slice().sort((a,b)=>b.time>a.time?1:-1), L=Lget();
+  let ls=all;
+  if(RPF==='new') ls=all.filter(r=>r.status==='new' && !L.repRev[r.id]);
+  else if(RPF==='review') ls=all.filter(r=>r.status==='new' && L.repRev[r.id]);
+  else if(RPF==='fixed') ls=all.filter(r=>r.status==='fixed');
+  else if(RPF==='ignored') ls=all.filter(r=>r.status==='ignored');
+  else if(RPF==='open_all') ls=all.filter(r=>r.status==='new');
+
+  const tab=(k,t,n)=>`<button class="btn sm ${RPF===k?'primary':'soft'}" data-rpf="${k}">${t} <small>${n}</small></button>`;
+  const link=u=>/^(index\.html|school\/)[#\w\/.-]*$/.test(String(u||''))&&!/#\/(my|report|smart|tests)/.test(u)?`<a class="btn soft sm" target="_blank" href="${esc(u)}">فتح الصفحة</a>`:'';
+
+  return `<span class="eyebrow">مراجعة ملاحظات الطلاب وتدقيق الأسئلة</span><h1>البلاغات</h1>
+  <div class="filters">
+    ${tab('new','جديد 🔴',all.filter(r=>r.status==='new'&&!L.repRev[r.id]).length)}
+    ${tab('review','قيد المراجعة 🟡',all.filter(r=>r.status==='new'&&L.repRev[r.id]).length)}
+    ${tab('open_all','كل المفتوحة',all.filter(r=>r.status==='new').length)}
+    ${tab('fixed','تم الحل 🟢',all.filter(r=>r.status==='fixed').length)}
+    ${tab('ignored','متجاهلة',all.filter(r=>r.status==='ignored').length)}
+    <button class="btn soft sm" id="csvReports" style="margin-inline-start:auto">تصدير Excel (CSV)</button>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin:-4px 0 12px"><span class="local-tag">مرحلة «قيد المراجعة 🟡» تُحفظ على هذا الجهاز فقط</span> بينما «تم الحل 🟢» و«تجاهل» تُحفظ في الخادم.</p>
+
+  ${ls.length?ls.map(r=>{
+    const q=matchReportQuestion(r), who=r.owner==='yes'?'منك (جهاز الأستاذ)':(r.name||r.phone||'زائر');
+    const inRev=r.status==='new'&&L.repRev[r.id];
+    const stBadge=r.status==='fixed'?'<span class="chip green">تم الحل 🟢</span>':r.status==='ignored'?'<span class="chip">متجاهل</span>':inRev?'<span class="chip gold">قيد المراجعة 🟡</span>':'<span class="chip red">جديد 🔴</span>';
+    return `<div class="panel report">
+      <div class="panel-h">
+        <h2 style="font-size:16px">${stBadge} <span class="chip ${(RTYPE[r.type]||RTYPE.page)[1]}">${(RTYPE[r.type]||RTYPE.page)[0]}</span> ${esc(r.page||'')}${r.qno?' • سؤال '+esc(r.qno):''}</h2>
+        <span class="muted" style="font-size:12.5px">${fmt(r.time)}</span>
+      </div>
+      ${r.text?`<p style="margin:0 0 10px;white-space:pre-wrap;font-weight:600">${esc(r.text)}</p>`:''}
+      ${q?`<div style="margin:8px 0 10px"><small class="eyebrow" style="margin-bottom:4px">معاينة السؤال المُبلّغ عنه (مفتاح الإجابة للقراءة فقط)</small>${renderQuestionCard(q, L.qFlags[q.id], true)}</div>`:r.question?`<div class="miss"><p>${esc(r.question)}</p></div>`:''}
+      ${r.target?`<p class="muted" style="margin:0 0 8px;font-size:13.5px">الموضع المحدد في الصفحة: ${esc(r.target)}</p>`:''}
+      <p class="muted" style="margin:0 0 10px;font-size:13px">المرسل: <b>${esc(who)}</b>${r.user?' (@'+esc(r.user)+')':''}${r.phone?' • <span class="pw">'+esc(r.phone)+'</span>':''}${r.screen?' • '+(parseInt(r.screen)<700?'جوال':'كمبيوتر'):''}${r.qid?' • المعرّف: <span class="pw">'+esc(r.qid)+'</span>':''}</p>
+      <div class="acts" style="flex-wrap:wrap">
+        ${r.status==='new'?`<button class="btn ${inRev?'soft':'gold'} sm" data-reprev="${esc(r.id)}">${inRev?'إرجاع لجديد 🔴':'قيد المراجعة 🟡'}</button>`:''}
+        ${r.status!=='fixed'?`<button class="btn primary sm" data-rep="${esc(r.id)}" data-st="fixed">تم الحل 🟢</button>`:''}
+        ${r.status!=='ignored'?`<button class="btn soft sm" data-rep="${esc(r.id)}" data-st="ignored">تجاهل</button>`:''}
+        ${r.status!=='new'?`<button class="btn soft sm" data-rep="${esc(r.id)}" data-st="new">إعادة فتح</button>`:''}
+        ${link(r.url)}
+        ${r.phone&&r.owner!=='yes'?`<a class="btn wa sm" target="_blank" rel="noopener" href="${waLink(reportThanksMsg(r),r.phone)}">${ICONS.wa}شكر الطالب</a>`:''}
+      </div>
+    </div>`;
+  }).join(''):'<div class="panel"><div class="empty">لا توجد بلاغات في هذا التصنيف</div></div>'}`;
+}
+
+/* ---------- 9. Settings ---------- */
+function settingsView(){
+  const base=location.href.replace(/admin\.html.*$/,'');
+  return `<span class="eyebrow">ضبط الرسائل والأمان</span><h1>الإعدادات</h1>
+  <div class="panel">
+    <h2 style="font-size:18.5px">قوالب رسائل المتابعة والتدريب عبر واتساب <span class="local-tag">تُحفظ على هذا الجهاز</span></h2>
+    <p class="muted" style="font-size:13.5px;margin:4px 0 10px">المتغيرات التلقائية: <code class="pw">{name}</code> الاسم الأول، <code class="pw">{test}</code> آخر اختبار، <code class="pw">{percent}</code> النتيجة، <code class="pw">{weak}</code> أضعف قسم، <code class="pw">{best}</code> أفضل درجة.</p>
+    ${Object.entries(tplAll()).map(([k,[l,t]])=>`<label class="f">${esc(l)}</label><textarea class="inp" data-tpl="${k}" rows="4">${esc(t)}</textarea>`).join('')}
+    <div class="row" style="justify-content:flex-start"><button class="btn primary sm" id="saveTpl">حفظ القوالب</button><button class="btn soft sm" id="resetTpl" type="button">استعادة الافتراضي</button></div>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size:18.5px">تغيير كلمة مرور لوحة التحكم</h2>
+    <div class="grid2">
+      <div><label class="f">كلمة المرور الجديدة</label><input class="inp" id="np1" type="password" dir="ltr"></div>
+      <div><label class="f">تأكيد كلمة المرور</label><input class="inp" id="np2" type="password" dir="ltr"></div>
+    </div>
+    <div class="err" id="perr"></div>
+    <button class="btn primary sm" id="savePass">حفظ كلمة المرور</button>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size:18.5px">روابط وأرقام التواصل الرسمية</h2>
+    <p style="margin:6px 0;font-size:14.5px">منصة الطلاب: <a class="pw" style="color:var(--navy);font-weight:700" href="index.html" target="_blank">${esc(base)}</a></p>
+    <p style="margin:6px 0;font-size:14.5px">صفحة طلاب المدرسة: <a class="pw" style="color:var(--navy);font-weight:700" href="school/" target="_blank">${esc(base+'school/')}</a></p>
+    <p style="margin:6px 0;font-size:14.5px">واتساب الإدارة: <a class="pw" style="color:var(--wa);font-weight:700" href="https://wa.me/966566178406" target="_blank" rel="noopener">0566178406</a> • الاتصال المباشر: <a class="pw" style="color:var(--navy);font-weight:700" href="tel:0580154290">0580154290</a></p>
+    <p class="muted" style="font-size:13.5px;margin:8px 0 0">بيانات المنصة محفوظة في جدول Google «Lotfi Students» على الحساب abdo.met87@gmail.com.</p>
+  </div>
+  ${DEMO?'<div class="panel"><button class="btn danger sm" id="resetDemo">إعادة ضبط بيانات المعاينة التجريبية</button></div>':''}`;
+}
+
+/* ---------- View Event Bindings ---------- */
+function bindView(){
+  $$('[data-go]').forEach(b=>b.onclick=()=>{ FILTER=b.dataset.go; switchTab('people'); });
+  $$('[data-gotab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.gotab));
+  $$('[data-wadd]').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const dd=b.parentElement.querySelector('.wa-dd'), was=dd.classList.contains('open');
+    $$('.wa-dd.open').forEach(x=>x.classList.remove('open'));
+    if(!was) dd.classList.add('open');
+  });
+
+  $$('[data-open]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openStudent(b.dataset.open); });
+  $$('tr.rowp[data-p]').forEach(tr=>tr.onclick=e=>{ if(!e.target.closest('a,button,.wa-wrap')) openStudent(tr.dataset.p); });
+  $$('[data-qprev]').forEach(el=>el.onclick=e=>{ e.stopPropagation(); previewQuestionModal(el.dataset.qprev); });
+  $$('[data-qflag]').forEach(b=>b.onclick=async e=>{
+    e.stopPropagation();
+    const id=b.dataset.qflag, L=Lget();
+    if(L.qFlags[id]){ Lsave(o=>{ delete o.qFlags[id]; }); toast('تم إلغاء تعليم السؤال'); render(); }
+    else previewQuestionModal(id);
+  });
+
+  $$('[data-upgrade]').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const p=people().find(x=>x.key===b.dataset.upgrade);
+    studentModal(null, p?{name:p.name,phone:p.phone}:null);
+  });
+  $$('[data-upgcode]').forEach(b=>b.onclick=()=>{
+    const c=allCodes().find(x=>x.id===b.dataset.upgcode);
+    studentModal(null, c?{name:c.name,phone:c.phone,notes:'كود خصم '+c.code}:null);
+  });
+
+  // Filters & Table Sorting
+  $$('[data-filter]').forEach(b=>b.onclick=()=>{ FILTER=b.dataset.filter; render(); });
+  $$('[data-pf]').forEach(b=>b.onclick=()=>{ PF=b.dataset.pf; render(); });
+  $$('[data-fbf]').forEach(b=>b.onclick=()=>{ FBF=b.dataset.fbf; render(); });
+  $$('[data-fbs]').forEach(b=>b.onclick=()=>{ FBSTAR=b.dataset.fbs; render(); });
+  $$('[data-cdf]').forEach(b=>b.onclick=()=>{ CDF=b.dataset.cdf; render(); });
+  $$('[data-rpf]').forEach(b=>b.onclick=()=>{ RPF=b.dataset.rpf; render(); });
+
+  $$('th.sort[data-sort]').forEach(th=>th.onclick=()=>{
+    const col=th.dataset.sort;
+    if(TAB==='people'){ PSORT=PSORT[0]===col?[col,-PSORT[1]]:[col,-1]; render(); }
+    else if(TAB==='perf'){ MSORT=MSORT[0]===col?[col,-MSORT[1]]:[col,col==='status'?1:-1]; render(); }
+  });
+
+  const q=$('#q');
+  if(q) q.oninput=()=>{
+    const s=q.value.trim().toLowerCase();
+    $$('.tbl table.t tr').forEach((tr,i)=>{ if(i) tr.style.display=tr.textContent.toLowerCase().includes(s)?'':'none'; });
+  };
+
+  // Question Bank controls
+  ['src','sec','flag'].forEach(grp=>$$(`[data-bk-${grp}]`).forEach(b=>b.onclick=()=>{ BKF[grp]=b.getAttribute(`data-bk-${grp}`); BK_LIMIT=50; render(); }));
+  const bkq=$('#bk_q');
+  if(bkq){
+    bkq.oninput=()=>{ BKF.q=bkq.value; BK_LIMIT=50; const pos=bkq.selectionStart; render(); const nb=$('#bk_q'); if(nb){ nb.focus(); nb.setSelectionRange(pos,pos); } };
+  }
+  if($('#bkMore')) $('#bkMore').onclick=()=>{ BK_LIMIT+=60; render(); };
+  if($('#csvBank')) $('#csvBank').onclick=()=>{
+    const L=Lget(), ls=filteredBankList();
+    exportCsv('question-bank-review.csv',['معرّف السؤال','الاختبار','القسم','نص السؤال','الإجابة المعتمدة','تنبيهات التدقيق','ملاحظة المراجعة المحلية'],
+      ls.map(it=>[it.id,it.testTitle,it.secTitle,it.displayQ,(LT[it.a]||'')+') '+(it.o[it.a]||''),it.issues.join(' | '),L.qFlags[it.id]?.note||'']));
+  };
+
+  // Accounts actions
+  if($('#addStudent')) $('#addStudent').onclick=()=>studentModal(null);
+  if($('#bulkAdd')) $('#bulkAdd').onclick=()=>bulkModal();
+  $$('[data-copycred]').forEach(b=>b.onclick=()=>{ const a=D.accounts.find(x=>x.user===b.dataset.copycred); if(a) copyTxt(credMsg(a),'تم نسخ بطاقة الدخول'); });
+  $$('[data-edit]').forEach(b=>b.onclick=()=>studentModal(Object.assign({},D.accounts.find(a=>a.user===b.dataset.edit))));
+  $$('[data-toggle]').forEach(b=>b.onclick=async()=>{
+    const a=Object.assign({},D.accounts.find(x=>x.user===b.dataset.toggle));
+    a.status=a.status==='active'?'blocked':'active';
+    b.disabled=true;
+    try{ await api('saveStudent',{atoken:A,student:a,isNew:false,orig:a.user}); await load(); toast(a.status==='active'?'تم تفعيل الحساب':'تم إيقاف الحساب'); }
+    catch(e){ toast(e.message,3500); b.disabled=false; }
+  });
+  $$('[data-del]').forEach(b=>b.onclick=async()=>{
+    if(!(await ask('حذف حساب ('+b.dataset.del+') نهائيًا؟ يمكنك بدلًا من ذلك إيقاف الحساب مؤقتًا.','حذف نهائيًا'))) return;
+    await api('deleteStudent',{atoken:A,user:b.dataset.del}); await load(); toast('تم حذف الحساب');
+  });
+  $$('[data-dev]').forEach(b=>b.onclick=async()=>{
+    await api('resetDevices',{atoken:A,user:b.dataset.dev}); await load(); toast('تم تسجيل الخروج من كل الأجهزة');
+  });
+
+  // Feedback, Codes & Reports actions
+  $$('[data-fb]').forEach(b=>b.onclick=async()=>{ b.disabled=true; await api('setFeedback',{atoken:A,id:b.dataset.fb,status:b.dataset.st}); await load(); toast('تم التحديث'); });
+  $$('[data-fbstar]').forEach(b=>b.onclick=()=>{ const id=b.dataset.fbstar; Lsave(o=>{ if(o.fbStar[id]) delete o.fbStar[id]; else o.fbStar[id]=1; }); render(); });
+  $$('[data-fbcopy]').forEach(b=>b.onclick=()=>{
+    const f=(D.feedback||[]).find(x=>x.id===b.dataset.fbcopy);
+    if(f) copyTxt(`«${f.text}»\n— ${(f.name||'طالب بالمنصة').split(' ')[0]} (${'★'.repeat(+f.rating||5)}) | منصة أ. لطفي متولي للقدرات`,'تم نسخ الرأي للتسويق');
+  });
+
+  if(TAB==='codes'){ bindCodes($('#view')); if($('#chk')) $('#chk').oninput=checkCode; }
+  $$('[data-codecnt]').forEach(b=>b.onclick=()=>{ const id=b.dataset.codecnt; Lsave(o=>{ if(o.codeContact[id]) delete o.codeContact[id]; else o.codeContact[id]=1; }); render(); });
+  $$('[data-codewa]').forEach(a=>a.onclick=()=>{ const id=a.dataset.codewa; Lsave(o=>{ o.codeContact[id]=1; }); setTimeout(render,400); });
+
+  $$('[data-rep]').forEach(b=>b.onclick=async()=>{
+    b.disabled=true;
+    try{ await api('setReport',{atoken:A,id:b.dataset.rep,status:b.dataset.st}); await load(); toast('تم تحديث البلاغ'); }
+    catch(e){ toast(e.message,3500); b.disabled=false; }
+  });
+  $$('[data-reprev]').forEach(b=>b.onclick=()=>{ const id=b.dataset.reprev; Lsave(o=>{ if(o.repRev[id]) delete o.repRev[id]; else o.repRev[id]=1; }); render(); });
+
+  // CSV Exports
+  if($('#copyNums')) $('#copyNums').onclick=()=>copyTxt(filteredPeople().filter(p=>p.phone).map(p=>p.phone).join('\n'),'تم نسخ الأرقام');
+  if($('#csvPeople')) $('#csvPeople').onclick=()=>exportCsv('students-crm.csv',
+    ['الاسم','الجوال','الصف','النوع','مرشح للاشتراك','كود الخصم','اختبارات مكتملة','آخر اختبار','آخر نتيجة','الأفضل','المتوسط','أضعف قسم','آخر نشاط'],
+    filteredPeople().map(p=>[p.name,p.phone,p.grade,[...p.src].map(x=>(SRC[x]||SRC.free)[0]).join(' + '),p.isHot?'نعم':'لا',p.codeObj?.code||'',p.attempts.length,p.lastA?.title||'',p.lastA?.percent??'',p.best??'',p.avg??'',p.weak,p.last]));
+  if($('#csvPerf')) $('#csvPerf').onclick=()=>exportCsv('subscribers-performance.csv',
+    ['المشترك','اسم المستخدم','الجوال','الحالة','اختبارات محاكية','جلسات تدريب مخصصة','المتوسط','آخر نتيجة','التغيّر','أضعف قسم','أخطاء مفتوحة','آخر نشاط'],
+    filteredMembers().map(m=>[m.account.name,m.account.user,m.account.phone,STATUS[m.sum.status][0],m.sum.count-m.sum.smartCount,m.sum.smartCount,m.sum.avg??'',m.sum.last??'',m.sum.trend??'',m.sum.mockWeakest?.name||'',m.sum.open,m.lastActive]));
+  if($('#csvStudents')) $('#csvStudents').onclick=()=>{
+    const L=Lget();
+    exportCsv('accounts.csv',['الاسم','اسم المستخدم','كلمة المرور','الجوال','الحالة','المجموعة / ملاحظات','تاريخ الانتهاء المحلي','آخر دخول','الأجهزة المسجلة'],
+      D.accounts.map(a=>[a.name,a.user,a.pass,a.phone,a.status==='active'?'نشط':'موقوف',a.notes||'',L.expiry[a.user]||'',a.lastLogin,a.seen||0]));
+  };
+  if($('#csvCodes')) $('#csvCodes').onclick=()=>{
+    const L=Lget();
+    exportCsv('discount-codes.csv',['الكود','الطالب','الجوال','التاريخ','حالة الكود','تم التواصل','تاريخ الاستخدام'],
+      allCodes().map(c=>[c.code,c.name,c.phone,c.time,(CODE_ST[c.codeStatus]||CODE_ST.new)[0],L.codeContact[c.id]?'نعم':'لا',c.usedAt||'']));
+  };
+  if($('#csvReports')) $('#csvReports').onclick=()=>exportCsv('reports.csv',
+    ['التاريخ','الحالة','النوع','الصفحة','معرّف السؤال','نص البلاغ','المرسل','الجوال'],
+    (D.reports||[]).map(r=>[r.time,r.status,(RTYPE[r.type]||RTYPE.page)[0],r.page,r.qid||'',r.text||r.question||'',r.owner==='yes'?'الأستاذ':(r.name||'زائر'),r.phone||'']));
+
+  // Settings actions
+  if($('#saveTpl')) $('#saveTpl').onclick=()=>{
+    localStorage.setItem('lotfi_admin_tpls',JSON.stringify(Object.fromEntries($$('[data-tpl]').map(t=>[t.dataset.tpl,t.value]))));
+    toast('تم حفظ قوالب الرسائل');
+  };
+  if($('#resetTpl')) $('#resetTpl').onclick=async()=>{
+    if(!(await ask('استعادة النصوص الافتراضية لقوالب الرسائل؟','استعادة'))) return;
+    localStorage.removeItem('lotfi_admin_tpls'); render(); toast('تمت استعادة القوالب الافتراضية');
+  };
+  if($('#savePass')) $('#savePass').onclick=async()=>{
+    const p1=$('#np1').value, p2=$('#np2').value;
+    if(p1!==p2) return $('#perr').textContent='كلمتا المرور غير متطابقتين';
+    try{ await api('setAdminPass',{atoken:A,newPass:p1}); $('#perr').textContent=''; $('#np1').value=''; $('#np2').value=''; toast('تم تغيير كلمة المرور'); }
+    catch(e){ $('#perr').textContent=e.message; }
+  };
+  if($('#resetDemo')) $('#resetDemo').onclick=async()=>{
+    if(!(await ask('مسح بيانات المعاينة التجريبية وإعادتها لحالتها الأولية؟','مسح وإعادة ضبط'))) return;
+    await api('reset'); location.reload();
   };
 }
-const TR={'ا':'a','أ':'a','إ':'e','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'th','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','و':'w','ي':'y','ى':'a','ئ':'e','ؤ':'o','ء':''};
-function suggestUser(n){ const p=n.trim().split(/\s+/); const t=w=>[...(w||'')].map(c=>TR[c]??(/[a-z0-9]/i.test(c)?c.toLowerCase():'')).join(''); const u=(t(p[0])+(p[1]?'.'+t(p[1]).slice(0,3):'')).slice(0,18); return u?u+rnd(2,'0123456789'):''; }
 
-/* ---------- csv ---------- */
-function download(name, rows){
-  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=name; a.click();
-}
-
-/* ---------- bind ---------- */
-function bind(){
-  $$('[data-go]').forEach(b=>b.onclick=()=>{ FILTER=b.dataset.go; $('.side [data-tab="people"]').click(); });
-  if(TAB==='codes'){ bindCodes($('#view')); $('#chk').oninput=checkCode; }
-  $$('[data-fbf]').forEach(b=>b.onclick=()=>{ FBF=b.dataset.fbf; render(); });
-  $$('[data-fb]').forEach(b=>b.onclick=async()=>{ b.disabled=true; await api('setFeedback',{atoken:A,id:b.dataset.fb,status:b.dataset.st}); await load(); toast('تم'); });
-  $$('[data-dev]').forEach(b=>b.onclick=async()=>{ await api('resetDevices',{atoken:A,user:b.dataset.dev}); await load(); toast('تم تسجيل خروجه من كل الأجهزة'); });
-  $$('[data-filter]').forEach(b=>b.onclick=()=>{ FILTER=b.dataset.filter; render(); });
-  $$('[data-open]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openStudent(b.dataset.open); });
-  $$('tr.rowp').forEach(tr=>tr.onclick=e=>{ if(!e.target.closest('a,button')) openStudent(tr.dataset.p); });
-  const q=$('#q'); if(q) q.oninput=()=>{ const s=q.value.trim().toLowerCase(); $$('.tbl tr').forEach((tr,i)=>{ if(i) tr.style.display=tr.textContent.toLowerCase().includes(s)?'':'none'; }); };
-  if($('#add')) $('#add').onclick=()=>studentModal(null);
-  $$('[data-edit]').forEach(b=>b.onclick=()=>studentModal(Object.assign({},D.accounts.find(a=>a.user===b.dataset.edit))));
-  $$('[data-toggle]').forEach(b=>b.onclick=async()=>{ const a=Object.assign({},D.accounts.find(x=>x.user===b.dataset.toggle)); a.status=a.status==='active'?'blocked':'active'; await api('saveStudent',{atoken:A,student:a,isNew:false,orig:a.user}); await load(); toast(a.status==='active'?'تم تفعيل الحساب':'تم إيقاف الحساب'); });
-  $$('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('حذف حساب '+b.dataset.del+' نهائيًا؟ (يمكنك بدلًا من ذلك «إيقاف» الحساب)')) return; await api('deleteStudent',{atoken:A,user:b.dataset.del}); await load(); toast('تم الحذف'); });
-  if($('#copyNums')) $('#copyNums').onclick=()=>{ navigator.clipboard.writeText(filtered().filter(p=>p.phone).map(p=>p.phone).join('\n')); toast('تم نسخ الأرقام'); };
-  if($('#csv')) $('#csv').onclick=()=>download('students.csv',[['الاسم','الجوال','الصف','النوع','اختبارات مكتملة','آخر اختبار','آخر نتيجة','المتوسط','الأفضل','أضعف قسم','آخر نشاط']].concat(filtered().map(p=>[p.name,p.phone,p.grade,[...p.src].map(x=>(SRC[x]||SRC.free)[0]).join(' + '),p.attempts.length,p.lastA?.title,p.lastA?.percent,p.avg,p.best,p.weak,p.last])));
-  if($('#csvr')) $('#csvr').onclick=()=>download('results.csv',[['الوقت','الاسم','المستخدم','الجوال','النوع','الاختبار','الدرجة','النسبة','الدقائق']].concat(finishes().map(a=>[a.time,a.name,a.user,a.phone,a.kind,a.title,a.score,a.percent,a.minutes])));
-  if($('#saveTpl')) $('#saveTpl').onclick=()=>{ localStorage.setItem('lotfi_admin_tpls',JSON.stringify(Object.fromEntries($$('[data-tpl]').map(t=>[t.dataset.tpl,t.value])))); toast('تم حفظ الرسائل'); };
-  if($('#savePass')) $('#savePass').onclick=async()=>{ const a=$('#np1').value,b=$('#np2').value; if(a!==b) return $('#perr').textContent='كلمتا المرور غير متطابقتين'; try{ await api('setAdminPass',{atoken:A,newPass:a}); toast('تم تغيير كلمة المرور'); $('#perr').textContent=''; }catch(e){ $('#perr').textContent=e.message; } };
-  if($('#resetDemo')) $('#resetDemo').onclick=async()=>{ await api('reset'); location.reload(); };
-}
-
-A=sessionStorage.getItem('lotfi_atok'); if(A) load();
+A=sessionStorage.getItem('lotfi_atok');
+if(A) load();
 </script>
 </body>
 </html>
+
