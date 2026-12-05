@@ -272,10 +272,11 @@ function intro(t, opt){
     $('#start').textContent='ابدأ من جديد'; $('#start').className='btn soft block';
     $('#cont').onclick=()=>play(t, opt.kind, saved.mode, saved.student, saved);
   }
+  let aid=newId(); // the same id is reused if the student has to press start again, so it is counted once
   $('#start').onclick=async()=>{
     let student=opt.student;
     if(opt.check){ const r=opt.check(); if(typeof r==='string'){ $('#err').textContent=r; return; } student=r; }
-    const aid=newId(), btn=$('#start'), label=btn.textContent;
+    const btn=$('#start'), label=btn.textContent;
     if(opt.kind==='free'){
       btn.disabled=true; btn.textContent='لحظة…'; $('#err').textContent='';
       try{
