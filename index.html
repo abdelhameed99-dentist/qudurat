@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=18">
 </head>
 <body>
 <div id="demoflag" class="demo-flag hide">نسخة معاينة: لا تُحفظ أي بيانات على الإنترنت. للتجربة: اسم المستخدم demo وكلمة المرور 1234</div>
@@ -40,7 +40,8 @@
 
 <div class="float"><a class="wa" data-wa target="_blank" rel="noopener" aria-label="واتساب"></a></div>
 
-<script src="assets/api.js?v=11"></script>
+<script src="assets/api.js?v=18"></script>
+<script src="assets/content.js?v=12"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const L = ['أ','ب','ج','د'];
@@ -65,7 +66,7 @@ const store = {
 const progKey=(kind,no,owner)=>`prog_${DEMO?'demo_':''}${kind}_${no}_${owner||''}`;
 function loadProg(kind,t,owner){ const p=store.get(progKey(kind,t.no,owner)); if(!p) return null; if(Date.now()-p.saved>864e5||p.count!==t.count){ store.del(progKey(kind,t.no,owner)); return null; } return p; }
 
-function limitPopup(resetAt){
+function limitPopup(resetAt, offer, who, again){
   const when=new Date(resetAt);
   const f=o=>new Intl.DateTimeFormat('ar-EG-u-nu-latn',Object.assign({timeZone:'Africa/Cairo'},o)).format(when);
   const left=Math.max(1,Math.round((resetAt-Date.now())/6e4)), h=Math.floor(left/60), m=left%60;
@@ -73,11 +74,14 @@ function limitPopup(resetAt){
   bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true">
     <h2>انتهت اختباراتك المجانية لليوم</h2>
     <p>تتجدد يوم <b>${f({weekday:'long',day:'numeric',month:'long'})}</b> الساعة <b>${f({hour:'numeric',minute:'2-digit'})}</b> بتوقيت القاهرة<br><span class="muted">(بعد ${h?h+' ساعة و':''}${m} دقيقة)</span></p>
+    ${offer?'<div class="offer"><p>تريد اختبارًا إضافيًا اليوم؟ شاركنا رأيك.</p><button class="btn fbbig" data-fb>★ أرسل رأيك واحصل على اختبار</button><p class="offer-sub">ومعه كود <b>خصم 10%</b> على الاشتراك</p></div>':''}
     <p>تريد التدريب بلا حدود؟ اشترك مع أ. لطفي.</p>
     <div class="row"><a class="btn wa" target="_blank" rel="noopener" href="${waLink('السلام عليكم أ. لطفي، أرغب في الاشتراك للحصول على اختبارات بلا حدود.')}">${ICONS.wa}واتساب</a><a class="btn gold" href="tel:+966580154290">${ICONS.call}اتصال</a><button class="btn soft" data-x>حسنًا</button></div>
   </div>`;
   const close=()=>bg.remove();
   bg.onclick=e=>{ if(e.target===bg) close(); }; bg.querySelector('[data-x]').onclick=close;
+  const fb=bg.querySelector('[data-fb]');
+  if(fb) fb.onclick=()=>{ close(); feedbackPopup({kind:'free', name:who.name, phone:who.phone, bonus:true, onBonus:again}); };
   window.addEventListener('hashchange',close,{once:true});
   document.body.appendChild(bg);
 }
@@ -121,9 +125,26 @@ function home(){
       <h1>استعد لاختبار القدرات <span>بثقة</span> مع <span class="nw">أ.&nbsp;لطفي متولي</span></h1>
       <p class="lead">اختبارات محاكية بنفس مستوى الاختبار الحقيقي: تناظر لفظي، إكمال جمل، خطأ سياقي، استيعاب مقروء، ومفردة شاذة. ابدأ مجانًا واعرف مستواك الآن.</p>
       <div class="cta"><a class="btn gold" href="#/free"><i data-i="gift"></i>ابدأ اختبارًا مجانيًا</a><a class="btn primary" href="#/login"><i data-i="lock"></i>دخول طلاب أ. لطفي</a></div>
-      <div class="stats"><div><b>+1100</b><span>سؤال مراجَع</span></div><div><b>10</b><span>اختبارات مجانية</span></div><div><b>23+</b><span>اختبارًا للطلاب، ونضيف اختبارات جديدة كل أسبوع</span></div></div>
     </div>
     <div class="hero-logo"><img src="assets/encyc.jpg" alt="موسوعة البيان في القدرات"></div>
+  </div></section>
+
+  <section class="block" style="padding-bottom:0"><div class="wrap">
+    <div class="pro">
+      <div class="pro-head"><span class="eyebrow">طلاب أ. لطفي متولي</span><h2>الفرق بين أن تتدرّب، وأن تتفوّق</h2><p>الاختبارات المجانية تعرّفك مستواك. ومع الأستاذ تعرف كيف ترفعه.</p></div>
+      <div class="pro-grid">
+        <div><b>23+</b><span>اختبارًا محاكيًا كاملًا</span></div>
+        <div><b>+850</b><span>سؤالًا خاصًّا بطلاب الأستاذ</span></div>
+        <div><b>3 × 120</b><span>مراجعات ليلة الاختبار</span></div>
+        <div><b>أسبوعيًّا</b><span>اختبارات جديدة</span></div>
+      </div>
+      <ul class="pro-list">
+        <li><i data-i="check"></i>متابعة شخصية لنتائجك وأخطائك من الأستاذ</li>
+        <li><i data-i="check"></i>معرفة نقاط ضعفك وخطة لعلاجها</li>
+        <li><i data-i="check"></i>طريق واضح نحو الدرجة النهائية</li>
+      </ul>
+      <div class="pro-cta"><a class="btn gold" data-wa target="_blank" rel="noopener"><i data-i="wa"></i>انضم إلى طلاب الأستاذ</a><a class="btn ghost" href="#/login">لديّ حساب</a></div>
+    </div>
   </div></section>
 
   <section class="block"><div class="wrap">
@@ -161,13 +182,13 @@ function home(){
 
 /* ---------------- free list ---------------- */
 async function freeList(){
-  app.innerHTML = `<div class="wrap"><div class="page-head"><span class="eyebrow">مجانًا لكل الطلاب</span><h1>الاختبارات المجانية</h1><p>كل اختبار 25 سؤالًا، فيه السهل والصعب.</p></div><div id="list" class="muted">جارٍ التحميل…</div></div>`;
+  app.innerHTML = `<div class="wrap"><div class="page-head"><span class="eyebrow">مجانًا لكل الطلاب</span><h1>الاختبارات المجانية</h1><p>كل اختبار 25 سؤالًا.</p></div><div id="list" class="muted">جارٍ التحميل…</div></div>`;
   const tests = await loadFree(), done = store.get('free_done',{});
-  $('#list').outerHTML = `<div class="help-strip"><span class="t"><b>تريد تتفوق أسرع؟</b> اشترك مع أ. لطفي واحصل على 23 اختبارًا، واختبارات جديدة كل أسبوع، مع شرح للأخطاء. اتصل: <a class="num ltr" href="tel:+966580154290">0580154290</a></span><a class="btn wa sm" data-wa target="_blank" rel="noopener"><i data-i="wa"></i>واتساب</a><a class="btn gold sm" href="tel:+966580154290"><i data-i="call"></i>اتصل الآن</a></div>
+  $('#list').outerHTML = `<div class="help-strip"><span class="t"><b>تريد التفوق والتميز؟</b> اشترك مع أ. لطفي واحصل على 23 اختبارًا، واختبارات جديدة كل أسبوع، مع شرح للأخطاء. اتصل: <a class="num ltr" href="tel:+966580154290">0580154290</a></span><a class="btn wa sm" data-wa target="_blank" rel="noopener"><i data-i="wa"></i>واتساب</a><a class="btn gold sm" href="tel:+966580154290"><i data-i="call"></i>اتصل الآن</a></div>
   <div class="tests">${tests.map(t=>`<a class="tcard" href="#/free/${t.no}">
      ${done[t.no]!=null?`<span class="chip green done">${done[t.no]}%</span>`:''}
      <span class="no">${t.no}</span><h3>${esc(t.title)}</h3>
-     <div class="meta"><span class="chip">${t.count} سؤالًا</span><span class="chip gold">سهل + صعب</span></div></a>`).join('')}</div>
+     <div class="meta"><span class="chip">${t.count} سؤالًا</span></div></a>`).join('')}</div>
   <div style="margin-top:26px">${contactCard('أنهيت الاختبار وتريد تعرف أين تحتاج تتحسن؟','أرسل نتيجتك لأ. لطفي على الواتساب، وسيقترح عليك خطة تناسب مستواك.')}</div>`;
 }
 
@@ -204,18 +225,18 @@ function login(){
   </div></div></div>`;
   const go = async()=>{
     $('#err').textContent=''; $('#go').disabled=true;
-    try{ const r = await api('login',{user:$('#u').value,pass:$('#p').value}); store.set('session',r); location.hash='#/my'; }
+    try{ const r = await api('login',{user:$('#u').value,pass:$('#p').value,device:deviceId()}); store.set('session',r); location.hash='#/my'; }
     catch(e){ $('#err').textContent=e.message; }
     finally{ const b=$('#go'); if(b) b.disabled=false; }
   };
   $('#go').onclick=go; $('#p').onkeydown=e=>{ if(e.key==='Enter') go(); };
   window._wa='السلام عليكم أ. لطفي، أرغب في الاشتراك والحصول على حساب في منصة الاختبارات.';
 }
-function logout(){ store.del('session'); location.hash='#/login'; }
+function logout(){ const s=session(); if(s) api('logout',{token:s.token}).catch(()=>{}); store.del('session'); location.hash='#/login'; }
 async function portal(){
   const s=session(); if(!s){ location.hash='#/login'; return; }
   app.innerHTML = `<div class="wrap"><div class="page-head muted">جارٍ التحميل…</div></div>`;
-  let me; try{ me = await api('me',{token:s.token}); }catch(e){ store.del('session'); toast(e.message); location.hash='#/login'; return; }
+  let me; try{ me = await api('me',{token:s.token}); }catch(e){ if(!e.fatal){ app.innerHTML=`<div class="wrap narrow"><div class="card" style="margin-top:30px">${esc(e.message)}</div></div>`; return; } store.del('session'); toast(e.message,4000); location.hash='#/login'; return; }
   const card = t=>`<a class="tcard ${t.kind==='review'?'review':''}" href="#/my/${t.no}">${me.done[t.no]!=null?`<span class="chip green done">${me.done[t.no]}%</span>`:''}
       <span class="no">${t.kind==='review'?'★':t.no}</span><h3>${esc(t.title)}</h3><div class="meta"><span class="chip">${t.count} سؤالًا</span>${t.kind==='review'?'<span class="chip gold">لليلة الاختبار</span>':''}</div></a>`;
   const main = me.tests.filter(t=>t.kind!=='review'), rev = me.tests.filter(t=>t.kind==='review');
@@ -223,6 +244,7 @@ async function portal(){
   app.innerHTML = `<div class="wrap">
     <div class="page-head" style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
       <div style="flex:1"><span class="eyebrow">منطقة الطلاب</span><h1>أهلًا ${esc(me.name)} 👋</h1><p>أنجزت ${doneN} من ${me.tests.length} اختبارًا. استمر، كل اختبار يقربك من هدفك.</p></div>
+      <button class="btn fbbig sm" id="fbtn">★ أضف رأيك</button>
       <button class="btn soft sm" id="out"><i data-i="out"></i>تسجيل الخروج</button>
     </div>
     <div class="prog" style="height:10px;margin-top:10px"><i style="width:${Math.round(doneN/Math.max(1,me.tests.length)*100)}%"></i></div>
@@ -233,6 +255,7 @@ async function portal(){
     <div style="margin-top:26px">${contactCard('عندك سؤال عن أي إجابة؟','راسل أ. لطفي مباشرة، وأرسل رقم الاختبار ورقم السؤال.')}</div>
   </div>`;
   $('#out').onclick=logout;
+  $('#fbtn').onclick=()=>feedbackPopup({kind:'member', name:me.name, token:s.token});
   window._wa='السلام عليكم أ. لطفي، أنا '+me.name+' من طلابك، عندي استفسار.';
 }
 async function memberTest(no){
@@ -282,7 +305,7 @@ function intro(t, opt){
       try{
         const r=await api('start',{aid, test:t.no, title:t.title, name:student.name, phone:student.phone, grade:student.grade||'', mode, consent:'yes', token:(session()||{}).token||''});
         if(!btn.isConnected) return;
-        if(r.limit){ limitPopup(r.resetAt); return; }
+        if(r.limit){ limitPopup(r.resetAt, r.offer, student, ()=>{ if(btn.isConnected) btn.click(); }); return; }
       }catch(e){ if(btn.isConnected) $('#err').textContent=e.message; return; }
       finally{ btn.disabled=false; btn.textContent=label; }
     }
@@ -345,27 +368,35 @@ function play(t, kind, mode, student, saved, newAid){
     const pct=Math.round(right/Math.max(1,total)*100), mins=Math.max(1,Math.round((Date.now()-S.started)/60000));
     const secs=t.sections.map(s=>{ const qs=[]; s.items.forEach(it=>qs.push(...(it.qs||[it]))); const g=qs.filter(q=>q.a!=null); const r=g.filter(q=>S.answers[q.n]===q.a).length; return {title:s.title,r,n:g.length,p:Math.round(r/Math.max(1,g.length)*100)}; });
     const weak=secs.filter(s=>s.n).sort((a,b)=>a.p-b.p)[0];
-    const msg=pct>=90?'ممتاز! مستواك رائع، استمر بنفس القوة 🌟':pct>=75?'جيد جدًا! خطوات بسيطة وتصل للتميز 💪':pct>=55?'بداية جيدة، ومع التدريب المنظم ستتحسن بسرعة 👍':'لا تقلق، كل متفوق بدأ من هنا. خلّينا نشتغل سوا على نقاط الضعف 🤝';
+    const msg=pct>=90?'ممتاز! مستواك رائع، استمر بنفس القوة 🌟':pct>=75?'جيد جدًا! خطوات بسيطة وتصل للتميز 💪':pct>=55?'بداية جيدة، ومع التدريب المنظم ستتحسن بسرعة 👍':'لا تقلق، كل متفوق بدأ من هنا. هيا نعمل معًا على علاج نقاط الضعف 🤝';
     // a short random wait so a whole class finishing together does not hit the server in the same instant
-    const sendId=logEvent(Object.assign({event:'finish',score:right+'/'+total,percent:pct,minutes:mins},base), Math.random()*3000);
+    const answered=ALL.map(q=>q.id+':'+(S.answers[q.n]===undefined?'-':S.answers[q.n])).join(',');
+    const bySec=t.sections.map(s=>{ const qs=[]; s.items.forEach(it=>qs.push(...(it.qs||[it]))); const g=qs.filter(q=>q.a!=null); return s.key+':'+g.filter(q=>S.answers[q.n]===q.a).length+'/'+g.length; }).join(',');
+    const sendId=logEvent(Object.assign({event:'finish',score:right+'/'+total,percent:pct,minutes:mins,sections:bySec,answers:answered},base), Math.random()*3000);
     if(kind==='free'){ const d=store.get('free_done',{}); d[t.no]=Math.max(d[t.no]||0,pct); store.set('free_done',d); }
+    // paid students get their own encouragement (three score bands) and no sales box
+    const first=(student.name||'').split(' ')[0];
+    const cheer=pct>=85?`مستوى رائع يا ${first}! أنت قريب جدًا من الدرجة النهائية، حافظ على هذا التألق 🌟`:pct>=60?`أحسنت يا ${first}، أنت على الطريق الصحيح. راجع أخطاءك، فالقمة أقرب مما تتخيل 💪`:`لا تتوقف يا ${first}، كل محاولة تقرّبك أكثر. راجع إجاباتك بهدوء، وسنعالج نقاط الضعف معًا 🌱`;
     const waMsg=`السلام عليكم أ. لطفي، أنا ${student.name}. حليت "${t.title}" وحصلت على ${right} من ${total} (${pct}%). أضعف قسم عندي: ${weak?weak.title:''}. أرغب في المساعدة.`;
     window.scrollTo(0,0);
     app.innerHTML=`<div class="wrap narrow"><div class="card score" style="margin-top:26px">
       <span class="eyebrow">نتيجتك</span><h1 style="font-size:24px;margin:2px 0 6px">${esc(t.title)}</h1>
       <div class="ring" style="--p:${pct}"><div>${pct}%<small>${right} من ${total}</small></div></div>
-      <p class="msg">${msg}</p><p class="savestate" id="save">جارٍ حفظ النتيجة…</p><p class="instr">الوقت: ${mins} دقيقة تقريبًا</p>
+      <p class="msg">${kind==='member'?cheer:msg}</p><p class="savestate" id="save">جارٍ حفظ النتيجة…</p><p class="instr">الوقت: ${mins} دقيقة تقريبًا</p>
       <table class="t" style="margin-top:12px"><tr><th>القسم</th><th>الدرجة</th><th style="width:40%"></th></tr>${secs.filter(s=>s.n).map(s=>`<tr><td>${esc(s.title)}</td><td><b>${s.r}</b> / ${s.n}</td><td><div class="bar-mini"><i style="width:${s.p}%"></i></div></td></tr>`).join('')}</table>
-      <div class="upsell"><h3>${kind==='free'?'تريد ترفع درجتك؟':'تحتاج شرحًا لأخطائك؟'}</h3>
-        <p style="margin:0">${weak?`أضعف قسم عندك: <b style="color:#fff">${esc(weak.title)}</b>. `:''}أرسل نتيجتك لأستاذ لطفي متولي، وسيرشدك لخطة مذاكرة تناسبك${kind==='free'?'، مع دورات أونلاين وحضوري':''}. للاتصال: <a class="num ltr" href="tel:+966580154290">0580154290</a></p>
-        <div class="row"><a class="btn wa" href="${waLink(waMsg)}" target="_blank" rel="noopener">${ICONS.wa}أرسل نتيجتي واتساب</a><a class="btn gold" href="tel:+966580154290">${ICONS.call}اتصل الآن</a></div></div>
+      ${kind==='member'?`<div class="share"><p>${weak?`القسم الذي يستحق تركيزك القادم: <b>${esc(weak.title)}</b>`:''}</p>
+        <a class="btn wa" href="${waLink(waMsg)}" target="_blank" rel="noopener">${ICONS.wa}شارك نتيجتي مع أ. لطفي</a></div>`:`<div class="upsell"><h3>تريد ترفع درجتك؟</h3>
+          <p style="margin:0">${weak?`أضعف قسم عندك: <b style="color:#fff">${esc(weak.title)}</b>. `:''}تواصل مع الأستاذ/ لطفي لمعرفة كيف تعالج أخطاءك والوصول للدرجة النهائية. للاتصال: <a class="num ltr" href="tel:+966580154290">0580154290</a></p>
+          <div class="row"><a class="btn wa" href="${waLink(waMsg)}" target="_blank" rel="noopener">${ICONS.wa}أرسل نتيجتي واتساب</a><a class="btn gold" href="tel:+966580154290">${ICONS.call}اتصل الآن</a></div></div>`}
       <div class="row"><button class="btn soft" id="again">إعادة الاختبار</button>${kind==='free'?`<a class="btn soft" target="_blank" rel="noopener" href="${'https://wa.me/?text='+encodeURIComponent('جرّب اختبار القدرات المجاني مع أ. لطفي متولي: '+location.href.split('#')[0]+'#/free')}">شارك مع صديق</a>`:''}<a class="btn primary" href="${kind==='free'?'#/free':'#/my'}">كل الاختبارات</a></div>
     </div>
+    ${kind==='free'?`<div class="fbcard"><div class="fbstars" aria-hidden="true">★★★★★</div><button class="btn fbbig" id="fbtn">★ أضف رأيك</button><p>واحصل على <b>خصم 10%</b> على الاشتراك</p></div>`:''}
     <div class="card" style="margin-top:16px"><h2 style="font-size:21px">مراجعة الإجابات</h2>
       <div class="row" style="justify-content:flex-start"><button class="btn sm primary" data-f="all">كل الأسئلة</button><button class="btn sm soft" data-f="wrong">الأخطاء فقط</button></div><div id="rev"></div></div></div>`;
     const rev=f=>{ $('#rev').innerHTML=ALL.filter(q=>f==='all'||(q.a!=null&&S.answers[q.n]!==q.a)).map(q=>{ const a=S.answers[q.n];
         return `<div class="q"><div class="qh"><span class="qn">${q.n}</span><div class="stem">${stem(q)}</div></div><div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':(i===a?'wrong':'')}"><span class="l">${L[i]}</span><span>${esc(o)}</span></div>`).join('')}</div>${a===undefined?'<div class="fb no">لم تُجب على هذا السؤال</div>':''}</div>`; }).join('')||'<p class="muted">لا توجد أخطاء، أحسنت! 🎉</p>'; };
     rev('all');
+    if($('#fbtn')) $('#fbtn').onclick=()=>feedbackPopup({kind:'free', name:student.name, phone:student.phone});
     const mark=(id,ok)=>{ const el=$('#save'); if(id!==sendId||!el) return; el.className='savestate '+(ok?'ok':ok===false?'no':''); el.textContent=ok?'تم حفظ النتيجة ✓':ok===false?'تعذّر حفظ النتيجة، سجّل الدخول من جديد.':'لم تُحفظ النتيجة بعد، سنعيد المحاولة تلقائيًا. أبقِ الصفحة مفتوحة.'; };
     Outbox.listeners=[mark]; if(!Outbox.has(sendId)) mark(sendId,true);
     $$('[data-f]').forEach(b=>b.onclick=()=>{ $$('[data-f]').forEach(x=>x.className='btn sm soft'); b.className='btn sm primary'; rev(b.dataset.f); });
