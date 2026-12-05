@@ -43,12 +43,44 @@ function toast(msg, ms = 2200) { const t = document.createElement('div'); t.clas
 /* ---------------- backend ---------------- */
 async function api(action, data = {}) {
   if (DEMO) return Mock.run(action, data);
-  const r = await fetch(CFG.api, { method: 'POST', body: JSON.stringify(Object.assign({ action }, data)) });
-  const j = await r.json();
-  if (j && j.error) throw new Error(j.error);
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
+  let j;
+  try {
+    const r = await fetch(CFG.api, { method: 'POST', body: JSON.stringify(Object.assign({ action }, data)), signal: ctl.signal });
+    j = await r.json();
+  } catch (e) { throw new Error('تعذّر الاتصال، تأكد من الإنترنت وحاول مرة أخرى'); }
+  finally { clearTimeout(timer); }
+  if (j && j.error) { const e = new Error(j.error === 'busy' ? 'الخدمة مشغولة، حاول بعد لحظات' : j.error); e.fatal = !!j.fatal; throw e; }
   return j;
 }
-function logEvent(payload) { api('log', payload).catch(() => {}); }
+function newId() { const a = new Uint32Array(3); crypto.getRandomValues(a); return Date.now().toString(36) + '-' + [...a].map(x => x.toString(36)).join(''); }
+
+/* ---------------- outbox: nothing is dropped until the server confirms it ---------------- */
+const Outbox = {
+  key: DEMO ? 'lotfi_demo_outbox' : 'lotfi_outbox',
+  busy: false, timer: null, tries: 0, listeners: [],
+  all() { try { return JSON.parse(localStorage.getItem(this.key)) || []; } catch (e) { return []; } },
+  put(list) { try { localStorage.setItem(this.key, JSON.stringify(list.slice(-50))); } catch (e) {} },
+  add(item, delay) { this.put(this.all().concat([item])); this.schedule(delay || 0); },
+  has(qid) { return this.all().some(x => x.qid === qid); },
+  schedule(ms) { clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), ms); },
+  async flush() {
+    if (this.busy) return;
+    const item = this.all()[0]; if (!item) return;
+    this.busy = true;
+    let done = false, ok = false;
+    try { await api('log', item.data); done = ok = true; }
+    catch (e) {
+      done = !!e.fatal; // the account was blocked or signed out: retrying cannot help
+      if (!done) { const l = this.all(); const x = l.find(y => y.qid === item.qid); if (x) { x.data.retry = 1; this.put(l); } }
+    }
+    this.busy = false;
+    if (done) { this.put(this.all().filter(x => x.qid !== item.qid)); this.tries = 0; this.listeners.forEach(f => f(item.qid, ok)); this.schedule(0); }
+    else { this.tries++; this.listeners.forEach(f => f(item.qid, null)); this.schedule(Math.min(60000, 2000 * 2 ** this.tries) * (0.6 + Math.random() * 0.8)); }
+  }
+};
+function logEvent(payload, delay) { const qid = newId(); Outbox.add({ qid, data: payload }, delay); return qid; }
+window.addEventListener('online', () => Outbox.schedule(0));
 
 /* ---------------- preview (demo) backend ---------------- */
 const Mock = {
@@ -87,7 +119,14 @@ const Mock = {
     const who = tok => { const u = db.accounts.find(a => 'tok:' + a.user === tok); if (!u || u.status !== 'active') throw new Error('انتهت الجلسة، سجّل الدخول مرة أخرى'); return u; };
     const admin = tok => { if (tok !== 'admintok') throw new Error('غير مصرح'); };
     switch (action) {
-      case 'log': db.activity.push(Object.assign({ time: new Date().toISOString() }, d)); this.save(db); return { ok: 1 };
+      case 'log': if (!(d.event === 'finish' && d.aid && db.activity.some(a => a.aid === d.aid && a.event === 'finish'))) { db.activity.push(Object.assign({ time: new Date().toISOString() }, d)); this.save(db); } return { ok: 1 };
+      case 'start': {
+        const paid = d.token && db.accounts.some(a => 'tok:' + a.user === d.token && a.status === 'active');
+        const today = new Date().toDateString(), key = normPhoneIntl(d.phone);
+        const used = db.activity.filter(a => a.kind === 'free' && a.event === 'start' && normPhoneIntl(a.phone) === key && new Date(a.time).toDateString() === today);
+        if (!paid && used.length >= 3 && !used.some(a => a.aid === d.aid)) { const r = new Date(); r.setHours(24, 0, 0, 0); return { limit: true, resetAt: r.getTime() }; }
+        db.activity.push(Object.assign({ time: new Date().toISOString() }, d, { kind: 'free', event: 'start' })); this.save(db); return { ok: 1 };
+      }
       case 'login': {
         const u = db.accounts.find(a => a.user.toLowerCase() === String(d.user || '').trim().toLowerCase());
         if (!u || u.pass !== String(d.pass || '').trim()) throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
@@ -118,3 +157,5 @@ const Mock = {
     throw new Error('unknown action');
   }
 };
+
+Outbox.schedule(1500); // send anything left from last time

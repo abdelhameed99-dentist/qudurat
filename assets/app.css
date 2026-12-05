@@ -229,3 +229,10 @@ footer .num{color:var(--gold-2);font-weight:800;letter-spacing:.5px}
 .endbtn{position:fixed;bottom:16px;right:16px;z-index:30}
 
 .brand img{object-fit:contain}
+
+.modal-bg{position:fixed;inset:0;background:rgba(11,24,48,.5);display:grid;place-items:center;z-index:60;padding:16px}
+.modal-bg .modal{background:#fff;border-radius:20px;padding:24px;width:min(440px,100%);text-align:center;box-shadow:var(--shadow)}
+.modal-bg .modal h2{font-size:22px;margin-bottom:6px}
+.resume{display:flex;flex-direction:column;gap:6px;background:var(--gold-3);border-radius:14px;padding:14px;margin-top:16px}
+.savestate{margin:0;font-size:14.5px;font-weight:700;color:var(--muted)}
+.savestate.ok{color:var(--ok)}.savestate.no{color:var(--bad)}
