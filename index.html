@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=10">
+<link rel="stylesheet" href="assets/app.css?v=11">
 </head>
 <body>
 <div id="demoflag" class="demo-flag hide">نسخة معاينة: لا تُحفظ أي بيانات على الإنترنت. للتجربة: اسم المستخدم demo وكلمة المرور 1234</div>
@@ -40,7 +40,7 @@
 
 <div class="float"><a class="wa" data-wa target="_blank" rel="noopener" aria-label="واتساب"></a></div>
 
-<script src="assets/api.js?v=9"></script>
+<script src="assets/api.js?v=11"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const L = ['أ','ب','ج','د'];
@@ -61,6 +61,27 @@ const store = {
   set(k,v){ localStorage.setItem('lotfi_'+k, JSON.stringify(v)); },
   del(k){ localStorage.removeItem('lotfi_'+k); }
 };
+/* ---------- unfinished tests are kept on the phone for a day ---------- */
+const progKey=(kind,no,owner)=>`prog_${DEMO?'demo_':''}${kind}_${no}_${owner||''}`;
+function loadProg(kind,t,owner){ const p=store.get(progKey(kind,t.no,owner)); if(!p) return null; if(Date.now()-p.saved>864e5||p.count!==t.count){ store.del(progKey(kind,t.no,owner)); return null; } return p; }
+
+function limitPopup(resetAt){
+  const when=new Date(resetAt);
+  const f=o=>new Intl.DateTimeFormat('ar-EG-u-nu-latn',Object.assign({timeZone:'Africa/Cairo'},o)).format(when);
+  const left=Math.max(1,Math.round((resetAt-Date.now())/6e4)), h=Math.floor(left/60), m=left%60;
+  const bg=document.createElement('div'); bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true">
+    <h2>انتهت اختباراتك المجانية لليوم</h2>
+    <p>تتجدد يوم <b>${f({weekday:'long',day:'numeric',month:'long'})}</b> الساعة <b>${f({hour:'numeric',minute:'2-digit'})}</b> بتوقيت القاهرة<br><span class="muted">(بعد ${h?h+' ساعة و':''}${m} دقيقة)</span></p>
+    <p>تريد التدريب بلا حدود؟ اشترك مع أ. لطفي.</p>
+    <div class="row"><a class="btn wa" target="_blank" rel="noopener" href="${waLink('السلام عليكم أ. لطفي، أرغب في الاشتراك للحصول على اختبارات بلا حدود.')}">${ICONS.wa}واتساب</a><a class="btn gold" href="tel:+966580154290">${ICONS.call}اتصال</a><button class="btn soft" data-x>حسنًا</button></div>
+  </div>`;
+  const close=()=>bg.remove();
+  bg.onclick=e=>{ if(e.target===bg) close(); }; bg.querySelector('[data-x]').onclick=close;
+  window.addEventListener('hashchange',close,{once:true});
+  document.body.appendChild(bg);
+}
+
 async function loadFree(){ if(!FREE) FREE = await fetch('data/free.json').then(r=>r.json()); return FREE; }
 
 /* ---------------- router ---------------- */
@@ -231,6 +252,7 @@ function intro(t, opt){
       <h1 style="font-size:28px;margin:4px 0 6px">${esc(t.title)}</h1>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">${t.count} سؤالًا</span><span class="chip gold">${secs}</span></div>
       ${opt.form?`<h3 style="font-size:19px;margin:20px 0 0">سجّل بياناتك لتبدأ</h3>${opt.form}`:''}
+      <div id="resume" class="resume hide"><b>لديك محاولة لم تكتمل</b><span id="resumeInfo"></span><button class="btn gold block" id="cont">أكمل من حيث توقفت</button></div>
       <label class="f">متى تريد رؤية الإجابات الصحيحة؟</label>
       <div class="modes">
         <button type="button" class="mode on" data-mode="instant"><b>بعد كل سؤال</b><small>تعرف الإجابة فور اختيارك، مناسب للتدريب.</small></button>
@@ -242,20 +264,43 @@ function intro(t, opt){
   </div>`;
   let mode='instant';
   $$('.mode').forEach(b=>b.onclick=()=>{ $$('.mode').forEach(x=>x.classList.remove('on')); b.classList.add('on'); mode=b.dataset.mode; });
-  $('#start').onclick=()=>{
+  const owner=()=>opt.kind==='member'?opt.student.user:'';
+  const saved=loadProg(opt.kind,t,owner());
+  if(saved){
+    $('#resume').classList.remove('hide');
+    $('#resumeInfo').textContent=`أجبت على ${Object.keys(saved.answers).length} من ${t.count} سؤالًا`;
+    $('#start').textContent='ابدأ من جديد'; $('#start').className='btn soft block';
+    $('#cont').onclick=()=>play(t, opt.kind, saved.mode, saved.student, saved);
+  }
+  $('#start').onclick=async()=>{
     let student=opt.student;
     if(opt.check){ const r=opt.check(); if(typeof r==='string'){ $('#err').textContent=r; return; } student=r; }
-    play(t, opt.kind, mode, student);
+    const aid=newId(), btn=$('#start'), label=btn.textContent;
+    if(opt.kind==='free'){
+      btn.disabled=true; btn.textContent='لحظة…'; $('#err').textContent='';
+      try{
+        const r=await api('start',{aid, test:t.no, title:t.title, name:student.name, phone:student.phone, grade:student.grade||'', mode, consent:'yes', token:(session()||{}).token||''});
+        if(!btn.isConnected) return;
+        if(r.limit){ limitPopup(r.resetAt); return; }
+      }catch(e){ if(btn.isConnected) $('#err').textContent=e.message; return; }
+      finally{ btn.disabled=false; btn.textContent=label; }
+    }
+    store.del(progKey(opt.kind,t.no,owner()));
+    play(t, opt.kind, mode, student, null, aid);
   };
 }
 
-function play(t, kind, mode, student){
+function play(t, kind, mode, student, saved, newAid){
   const ALL=[]; t.sections.forEach(s=>s.items.forEach(it=>{ (it.qs||[it]).forEach(q=>ALL.push(q)); }));
   ALL.forEach((q,i)=>q.n=i+1);
   const graded = ALL.filter(q=>q.a!==null && q.a!==undefined);
-  const S={answers:{}, started:Date.now()};
-  const base={kind, test:t.no, title:t.title, name:student.name, phone:student.phone||'', user:student.user||'', grade:student.grade||'', mode, token: kind==='member'?((session()||{}).token||''):''};
-  logEvent(Object.assign({event:'start', consent: student.consent===false?'no':'yes'}, base));
+  const aid=saved?saved.aid:(newAid||newId());
+  const S={answers:{}, started:Date.now()-(saved?saved.elapsed:0)};
+  const pkey=progKey(kind,t.no,kind==='member'?student.user:'');
+  let over=false;
+  const keep=()=>{ if(!over) store.set(pkey,{aid,mode,student,count:t.count,answers:S.answers,elapsed:Date.now()-S.started,saved:Date.now()}); };
+  const base={aid, kind, test:t.no, title:t.title, name:student.name, phone:student.phone||'', user:student.user||'', grade:student.grade||'', mode, token: kind==='member'?((session()||{}).token||''):''};
+  if(kind==='member' && !saved) logEvent(Object.assign({event:'start', consent:'yes'}, base), Math.random()*4000);
   const helpMsg=`السلام عليكم أ. لطفي، أنا ${student.name} وأحل "${t.title}" وأحتاج مساعدة.`;
 
   const stem=q=>q.q?esc(q.q):'اختر الكلمة المخالفة:';
@@ -271,10 +316,11 @@ function play(t, kind, mode, student){
   app.innerHTML=h; setWA(helpMsg); window._wa=helpMsg; window.scrollTo(0,0);
   const pad=n=>String(n).padStart(2,'0');
   clearInterval(timerId);
-  timerId=setInterval(()=>{ const s=Math.floor((Date.now()-S.started)/1000); const el=$('#tm'); if(el) el.textContent=pad(Math.floor(s/60))+':'+pad(s%60); },1000);
+  let ticks=0;
+  timerId=setInterval(()=>{ const s=Math.floor((Date.now()-S.started)/1000); const el=$('#tm'); if(el) el.textContent=pad(Math.floor(s/60))+':'+pad(s%60); if(++ticks%10===0) keep(); },1000);
   const upd=()=>{ const c=Object.keys(S.answers).length; $('#pi').style.width=(c/ALL.length*100)+'%'; $('#cnt').textContent=c+' / '+ALL.length; };
-  $$('.opt').forEach(b=>b.onclick=()=>{
-    const n=+b.dataset.q, i=+b.dataset.i, q=ALL[n-1], box=$('#q'+n);
+  const choose=(n,i,restoring)=>{
+    const q=ALL[n-1], box=$('#q'+n);
     if(mode==='instant'){
       if(S.answers[n]!==undefined) return; S.answers[n]=i;
       box.querySelectorAll('.opt').forEach((x,j)=>{ x.disabled=true; if(j===q.a) x.classList.add('right'); else if(j===i) x.classList.add('wrong'); });
@@ -282,27 +328,32 @@ function play(t, kind, mode, student){
       if(q.a===null||q.a===undefined){ fb.className='fb'; fb.textContent='هذا السؤال قيد المراجعة ولا يُحتسب في الدرجة.'; }
       else if(i===q.a){ fb.className='fb ok'; fb.textContent='إجابة صحيحة، أحسنت!'; }
       else { fb.className='fb no'; fb.textContent='الإجابة الصحيحة: ('+L[q.a]+') '+q.o[q.a]; }
-      upd(); if(Object.keys(S.answers).length===ALL.length) setTimeout(result,900);
-    } else { S.answers[n]=i; box.querySelectorAll('.opt').forEach((x,j)=>x.classList.toggle('sel',j===i)); upd(); }
-  });
+      upd(); if(!restoring) keep(); if(Object.keys(S.answers).length===ALL.length) setTimeout(()=>{ if(box.isConnected) result(); },900);
+    } else { S.answers[n]=i; box.querySelectorAll('.opt').forEach((x,j)=>x.classList.toggle('sel',j===i)); upd(); if(!restoring) keep(); }
+  };
+  $$('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.q,+b.dataset.i));
+  if(saved) Object.entries(saved.answers).forEach(([n,i])=>choose(+n,i,true));
+  keep();
   $('#endNow').onclick=()=>$('#finish').click();
   $('#finish').onclick=()=>{ const left=ALL.length-Object.keys(S.answers).length; if(left>0 && !confirm('باقي '+left+' سؤالًا بدون إجابة. هل تريد إنهاء الاختبار؟')) return; result(); };
 
   function result(){
-    clearInterval(timerId);
+    if(over) return; over=true;
+    clearInterval(timerId); store.del(pkey);
     const right=graded.filter(q=>S.answers[q.n]===q.a).length, total=graded.length;
     const pct=Math.round(right/Math.max(1,total)*100), mins=Math.max(1,Math.round((Date.now()-S.started)/60000));
     const secs=t.sections.map(s=>{ const qs=[]; s.items.forEach(it=>qs.push(...(it.qs||[it]))); const g=qs.filter(q=>q.a!=null); const r=g.filter(q=>S.answers[q.n]===q.a).length; return {title:s.title,r,n:g.length,p:Math.round(r/Math.max(1,g.length)*100)}; });
     const weak=secs.filter(s=>s.n).sort((a,b)=>a.p-b.p)[0];
     const msg=pct>=90?'ممتاز! مستواك رائع، استمر بنفس القوة 🌟':pct>=75?'جيد جدًا! خطوات بسيطة وتصل للتميز 💪':pct>=55?'بداية جيدة، ومع التدريب المنظم ستتحسن بسرعة 👍':'لا تقلق، كل متفوق بدأ من هنا. خلّينا نشتغل سوا على نقاط الضعف 🤝';
-    logEvent(Object.assign({event:'finish',score:right+'/'+total,percent:pct,minutes:mins},base));
+    // a short random wait so a whole class finishing together does not hit the server in the same instant
+    const sendId=logEvent(Object.assign({event:'finish',score:right+'/'+total,percent:pct,minutes:mins},base), Math.random()*3000);
     if(kind==='free'){ const d=store.get('free_done',{}); d[t.no]=Math.max(d[t.no]||0,pct); store.set('free_done',d); }
     const waMsg=`السلام عليكم أ. لطفي، أنا ${student.name}. حليت "${t.title}" وحصلت على ${right} من ${total} (${pct}%). أضعف قسم عندي: ${weak?weak.title:''}. أرغب في المساعدة.`;
     window.scrollTo(0,0);
     app.innerHTML=`<div class="wrap narrow"><div class="card score" style="margin-top:26px">
       <span class="eyebrow">نتيجتك</span><h1 style="font-size:24px;margin:2px 0 6px">${esc(t.title)}</h1>
       <div class="ring" style="--p:${pct}"><div>${pct}%<small>${right} من ${total}</small></div></div>
-      <p class="msg">${msg}</p><p class="instr">الوقت: ${mins} دقيقة تقريبًا</p>
+      <p class="msg">${msg}</p><p class="savestate" id="save">جارٍ حفظ النتيجة…</p><p class="instr">الوقت: ${mins} دقيقة تقريبًا</p>
       <table class="t" style="margin-top:12px"><tr><th>القسم</th><th>الدرجة</th><th style="width:40%"></th></tr>${secs.filter(s=>s.n).map(s=>`<tr><td>${esc(s.title)}</td><td><b>${s.r}</b> / ${s.n}</td><td><div class="bar-mini"><i style="width:${s.p}%"></i></div></td></tr>`).join('')}</table>
       <div class="upsell"><h3>${kind==='free'?'تريد ترفع درجتك؟':'تحتاج شرحًا لأخطائك؟'}</h3>
         <p style="margin:0">${weak?`أضعف قسم عندك: <b style="color:#fff">${esc(weak.title)}</b>. `:''}أرسل نتيجتك لأستاذ لطفي متولي، وسيرشدك لخطة مذاكرة تناسبك${kind==='free'?'، مع دورات أونلاين وحضوري':''}. للاتصال: <a class="num ltr" href="tel:+966580154290">0580154290</a></p>
@@ -314,6 +365,8 @@ function play(t, kind, mode, student){
     const rev=f=>{ $('#rev').innerHTML=ALL.filter(q=>f==='all'||(q.a!=null&&S.answers[q.n]!==q.a)).map(q=>{ const a=S.answers[q.n];
         return `<div class="q"><div class="qh"><span class="qn">${q.n}</span><div class="stem">${stem(q)}</div></div><div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':(i===a?'wrong':'')}"><span class="l">${L[i]}</span><span>${esc(o)}</span></div>`).join('')}</div>${a===undefined?'<div class="fb no">لم تُجب على هذا السؤال</div>':''}</div>`; }).join('')||'<p class="muted">لا توجد أخطاء، أحسنت! 🎉</p>'; };
     rev('all');
+    const mark=(id,ok)=>{ const el=$('#save'); if(id!==sendId||!el) return; el.className='savestate '+(ok?'ok':ok===false?'no':''); el.textContent=ok?'تم حفظ النتيجة ✓':ok===false?'تعذّر حفظ النتيجة، سجّل الدخول من جديد.':'لم تُحفظ النتيجة بعد، سنعيد المحاولة تلقائيًا. أبقِ الصفحة مفتوحة.'; };
+    Outbox.listeners=[mark]; if(!Outbox.has(sendId)) mark(sendId,true);
     $$('[data-f]').forEach(b=>b.onclick=()=>{ $$('[data-f]').forEach(x=>x.className='btn sm soft'); b.className='btn sm primary'; rev(b.dataset.f); });
     $('#again').onclick=()=>intro(t, kind==='free'?{kind, check:()=>student}:{kind, student});
     setWA(waMsg); window._wa=waMsg;
