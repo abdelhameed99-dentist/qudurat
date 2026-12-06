@@ -2,7 +2,7 @@
 (function(){
   var base = document.currentScript ? new URL('..', document.currentScript.src).href : './';
   if ('serviceWorker' in navigator) addEventListener('load', function(){ navigator.serviceWorker.register(base + 'sw.js', {scope: base}).catch(function(){}); });
-  var KEY = 'qudurat_install_dismissed';
+  var KEY = 'qudurat_install_dismissed' + (location.pathname.indexOf('/school/')>-1 ? '_school' : '');
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
   try { var d = +localStorage.getItem(KEY); if (d && Date.now() - d < 14*864e5) return; } catch(e){}
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);

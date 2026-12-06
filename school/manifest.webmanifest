@@ -1,0 +1,33 @@
+{
+  "name": "الاختبارات المجانية | أ. لطفي متولي",
+  "short_name": "اختبارات القدرات",
+  "description": "اختبارات القدرات اللفظي مع أ. لطفي متولي",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/qudurat/school/",
+  "start_url": "/qudurat/school/?source=pwa",
+  "scope": "/qudurat/school/",
+  "display": "standalone",
+  "background_color": "#13264a",
+  "theme_color": "#13264a",
+  "icons": [
+    {
+      "src": "../assets/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
