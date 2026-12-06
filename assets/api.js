@@ -224,6 +224,16 @@ const Mock = {
     const who = tok => { const [t, dev] = String(tok || '').split('|'); const u = db.accounts.find(a => 'tok:' + a.user === t); if (!u || u.status !== 'active' || !(u.devices || []).includes(dev)) { const e = new Error('تم تسجيل الدخول إلى حسابك من جهازين آخرين. سجّل الدخول مرة أخرى.'); e.fatal = true; throw e; } return u; };
     const admin = tok => { if (tok !== 'admintok') throw new Error('غير مصرح'); };
     switch (action) {
+      case 'hall': { // demo only: best score per student for one test, top 3
+        const kind = d.kind === 'free' || d.kind === 'member' ? d.kind : 'school', best = {};
+        db.activity.filter(a => a.kind === kind && a.event === 'finish' && String(a.test) === String(d.test) && a.name && (kind !== 'member' || a.consent === 'share')).forEach(a => { const k = normPhoneIntl(a.phone || a.name); if (!best[k] || +a.percent > +best[k].percent) best[k] = a; });
+        return { top: Object.values(best).sort((x, y) => (+y.percent) - (+x.percent)).slice(0, 3).map(a => ({ name: a.name, grade: a.grade, percent: +a.percent })) };
+      }
+      case 'hallAll': { // demo only: more tests + good results ranks higher
+        const kind = d.kind === 'free' || d.kind === 'member' ? d.kind : 'school', by = {};
+        db.activity.filter(a => a.kind === kind && a.event === 'finish' && a.name && (kind !== 'member' || a.consent === 'share')).forEach(a => { const k = normPhoneIntl(a.phone || a.name), x = by[k] || (by[k] = { name: a.name, grade: a.grade, t: {} }); x.t[a.test] = Math.max(x.t[a.test] || 0, +a.percent); });
+        return { top: Object.values(by).map(x => { const v = Object.values(x.t), avg = v.reduce((p, q) => p + q, 0) / v.length; return { name: x.name, grade: x.grade, tests: v.length, percent: Math.round(avg), sc: avg * v.length / (v.length + 2) }; }).sort((a, b) => b.sc - a.sc).slice(0, kind === 'member' ? 3 : 5) };
+      }
       case 'log': if (!(d.event === 'finish' && d.aid && db.activity.some(a => a.aid === d.aid && a.event === 'finish'))) { db.activity.push(Object.assign({ time: new Date().toISOString() }, d)); this.save(db); } return { ok: 1 };
       case 'start': {
         const paid = d.token && db.accounts.some(a => 'tok:' + a.user === String(d.token).split('|')[0] && a.status === 'active');

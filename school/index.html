@@ -552,6 +552,82 @@ footer .btn.soft{background:rgba(19,38,74,.05)}
 @keyframes hof-shine{0%,65%,100%{transform:translateX(130%)}30%{transform:translateX(-130%)}}
 @keyframes hof-pulse{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){.hof-row,.hof-empty,.hof-skel-circle,.hof-skel-bar,.hof-skel-pill{animation:none!important}.hof-medal-1::after{animation:none!important;display:none}}
+/* ---- Celebration (.cel-), overall leaders (.hofa-), consent (.con-): built by Carbon (Gemini), reviewed by Claude ---- */
+.cel-card{position:relative;overflow:hidden;direction:rtl;text-align:right;background:linear-gradient(135deg,#fffdf8 0%,#fff 55%,var(--gold-3,#f3e6c4) 165%);border:1.5px solid var(--gold-2,#d9b866);border-radius:16px;padding:18px 16px;box-shadow:0 6px 20px rgba(184,145,63,.1);box-sizing:border-box}
+.cel-card *,.cel-card *::before,.cel-card *::after{box-sizing:border-box}
+.cel-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.cel-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.cel-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cel-icon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;background:var(--gold-3,#f3e6c4);border:1px solid var(--gold-2,#d9b866);display:inline-flex;align-items:center;justify-content:center;animation:cel-float 2.8s ease-in-out infinite}
+.cel-icon svg{width:32px;height:32px;display:block}
+.cel-meta{flex:1 1 160px;min-width:0}
+.cel-score-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cel-pct{font-size:1.9rem;font-weight:800;line-height:1.1;color:var(--gold,#b8913f);font-variant-numeric:tabular-nums}
+.cel-chips{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cel-chip{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--gold-3,#f3e6c4);color:#6e5219;border:1px solid var(--gold-2,#d9b866);line-height:1.4}
+.cel-chip-gain{background:#e8f8ef;color:#166534;border-color:#86efac}
+.cel-title{margin:2px 0 0;font-size:1.12rem;font-weight:800;color:#1f2328;line-height:1.45;overflow-wrap:break-word}
+.cel-msg{margin:0;font-size:.92rem;color:#4b5563;line-height:1.65;overflow-wrap:break-word}
+.cel-milestone{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-top:2px;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,var(--gold,#b8913f),var(--gold-2,#d9b866));color:#fff;font-size:.82rem;font-weight:700;box-shadow:0 4px 12px rgba(184,145,63,.28);animation:cel-pop .55s cubic-bezier(.22,1.25,.36,1) both}
+.cel-milestone svg{width:16px;height:16px;flex:0 0 16px}
+@keyframes cel-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.04)}}
+@keyframes cel-pop{0%{opacity:0;transform:scale(.75) translateY(6px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@media (max-width:360px){.cel-card{padding:14px 12px}.cel-icon{width:48px;height:48px;flex-basis:48px}.cel-pct{font-size:1.65rem}.cel-title{font-size:1.02rem}}
+@media (prefers-reduced-motion:reduce){.cel-icon,.cel-milestone{animation:none!important;transform:none!important}}
+
+.hofa-card{direction:rtl;text-align:right;background:linear-gradient(180deg,#fffdf7 0%,#fff 100%);border:1.5px solid var(--gold-2,#d9b866);border-radius:16px;padding:18px 16px;box-shadow:0 6px 20px rgba(184,145,63,.08);box-sizing:border-box}
+.hofa-card *,.hofa-card *::before,.hofa-card *::after{box-sizing:border-box}
+.hofa-head{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--gold-3,#f3e6c4)}
+.hofa-title-row{display:flex;align-items:center;gap:8px}
+.hofa-crown{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:var(--gold-3,#f3e6c4);color:var(--gold,#b8913f);display:inline-flex;align-items:center;justify-content:center}
+.hofa-crown svg{width:18px;height:18px}
+.hofa-title{margin:0;font-size:1.1rem;font-weight:800;color:#1f2328;line-height:1.35}
+.hofa-sub{margin:5px 0 0;font-size:.82rem;color:#6b7280;line-height:1.55}
+.hofa-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.hofa-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #efe7d3}
+.hofa-row-1{background:linear-gradient(90deg,#fffaf0 0%,#fff 100%);border-color:var(--gold-2,#d9b866)}
+.hofa-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.hofa-rank{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem}
+.hofa-rank svg{width:30px;height:30px;display:block}
+.hofa-rank-num{background:var(--gold-3,#f3e6c4);color:#6e5219;border:1px solid var(--gold-2,#d9b866)}
+.hofa-user{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.hofa-name{font-size:.95rem;font-weight:700;color:#1f2328;overflow-wrap:break-word}
+.hofa-grade{font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;background:#f8f5ec;color:#7c6227;border:1px solid #eadcb9}
+.hofa-stats{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.hofa-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 9px;border-radius:9px;background:#fcfaf4;border:1px solid #efe6ce;min-width:68px}
+.hofa-stat-lbl{font-size:.69rem;color:#6b7280;line-height:1.25;white-space:nowrap}
+.hofa-stat-val{font-size:.86rem;font-weight:800;color:var(--gold,#b8913f);line-height:1.3;font-variant-numeric:tabular-nums}
+.hofa-empty{text-align:center;padding:18px 10px 10px;color:#57606a}
+.hofa-empty-icon{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--gold-3,#f3e6c4);color:var(--gold,#b8913f);display:flex;align-items:center;justify-content:center}
+.hofa-empty-icon svg{width:24px;height:24px}
+.hofa-empty-txt{margin:0;font-size:.94rem;font-weight:700;color:#374151}
+.hofa-skel-bar,.hofa-skel-circle{background:linear-gradient(90deg,#f3efe6 25%,#faf7f0 50%,#f3efe6 75%);background-size:200% 100%;animation:hofa-shimmer 1.4s ease-in-out infinite}
+.hofa-skel-circle{width:34px;height:34px;border-radius:50%;flex:0 0 34px}
+.hofa-skel-bar{height:12px;border-radius:6px}
+.hofa-skel-w1{width:55%;height:16px;margin-bottom:8px}.hofa-skel-w2{width:82%;height:11px}.hofa-skel-w3{width:96px;height:13px}.hofa-skel-w4{width:54px;height:26px;border-radius:8px}
+@keyframes hofa-shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (max-width:430px){.hofa-card{padding:15px 12px}.hofa-row{flex-direction:column;align-items:stretch;padding:10px}.hofa-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.hofa-stat{flex-direction:row;justify-content:space-between;padding:5px 8px;min-width:0}}
+@media (prefers-reduced-motion:reduce){.hofa-skel-bar,.hofa-skel-circle{animation:none!important}}
+
+.con-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(24,24,27,.48);backdrop-filter:blur(2px);direction:rtl;animation:con-fade .18s ease-out;box-sizing:border-box}
+.con-overlay *,.con-overlay *::before,.con-overlay *::after{box-sizing:border-box}
+.con-dialog{width:100%;max-width:400px;background:#fff;border:1.5px solid var(--gold-2,#d9b866);border-radius:18px;padding:22px 18px 18px;text-align:center;box-shadow:0 18px 42px rgba(0,0,0,.18);animation:con-zoom .22s cubic-bezier(.22,1,.36,1)}
+.con-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:var(--gold-3,#f3e6c4);border:1px solid var(--gold-2,#d9b866);display:flex;align-items:center;justify-content:center}
+.con-icon svg{width:30px;height:30px;display:block}
+.con-title{margin:0 0 8px;font-size:1.05rem;font-weight:800;color:#1f2328;line-height:1.55}
+.con-note{margin:0;font-size:.86rem;color:#57606a;line-height:1.6}
+.con-preview{display:inline-block;margin-top:10px;padding:4px 11px;border-radius:999px;background:#fcf9f0;border:1px solid var(--gold-2,#d9b866);color:#6e5219;font-size:.8rem;font-weight:700;max-width:100%;overflow-wrap:break-word}
+.con-actions{display:flex;gap:10px;margin-top:18px}
+.con-btn{flex:1 1 0;min-height:44px;padding:10px 14px;border-radius:11px;font-family:inherit;font-size:.94rem;font-weight:700;cursor:pointer;transition:transform .12s ease,filter .15s ease,background-color .15s ease}
+.con-btn:focus-visible{outline:3px solid var(--gold-2,#d9b866);outline-offset:2px}
+.con-btn-yes{background:var(--gold,#b8913f);color:#fff;border:1px solid var(--gold,#b8913f)}
+.con-btn-yes:hover{filter:brightness(.95)}
+.con-btn-no{background:#f8f9fa;color:#374151;border:1px solid #d1d5db}
+.con-btn-no:hover{background:#eef0f2}
+@keyframes con-fade{from{opacity:0}to{opacity:1}}
+@keyframes con-zoom{from{opacity:0;transform:scale(.93) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media (max-width:350px){.con-dialog{padding:18px 14px 14px}.con-actions{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.con-overlay,.con-dialog,.con-btn{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -740,6 +816,10 @@ const Mock = {
         const best = {}; db.activity.filter(a => a.kind === 'school' && a.event === 'finish' && String(a.test) === String(d.test) && a.name).forEach(a => { const k = normPhoneIntl(a.phone || a.name); if (!best[k] || +a.percent > +best[k].percent) best[k] = a; });
         return { top: Object.values(best).sort((x, y) => (+y.percent) - (+x.percent)).slice(0, 3).map(a => ({ name: a.name, grade: a.grade, percent: +a.percent })) };
       }
+      case 'hallAll': { // demo only: same ranking idea as the server
+        const by = {}; db.activity.filter(a => a.kind === 'school' && a.event === 'finish' && a.name).forEach(a => { const k = normPhoneIntl(a.phone || a.name), x = by[k] || (by[k] = { name: a.name, grade: a.grade, t: {} }); x.t[a.test] = Math.max(x.t[a.test] || 0, +a.percent); });
+        return { top: Object.values(by).map(x => { const v = Object.values(x.t), avg = v.reduce((p, q) => p + q, 0) / v.length; return { name: x.name, grade: x.grade, tests: v.length, percent: Math.round(avg), sc: avg * v.length / (v.length + 2) }; }).sort((a, b) => b.sc - a.sc).slice(0, 5) };
+      }
       case 'log': if (!(d.event === 'finish' && d.aid && db.activity.some(a => a.aid === d.aid && a.event === 'finish'))) { db.activity.push(Object.assign({ time: new Date().toISOString() }, d)); this.save(db); } return { ok: 1 };
       case 'start': {
         const paid = d.token && db.accounts.some(a => 'tok:' + a.user === String(d.token).split('|')[0] && a.status === 'active');
@@ -898,8 +978,10 @@ function list(){
   const done=store.get('done')||{};
   app.innerHTML=`<div class="wrap"><div class="page-head"><h1>الاختبارات</h1><p>اختر أي اختبار. كل اختبار 25 سؤالًا.</p></div>
     <div class="help-strip"><span class="t"><b>تريد التفوق والتميز؟</b> ${CLOSING}.</span><a class="btn wa sm" data-wa target="_blank" rel="noopener">${ICONS.wa}واتساب</a><a class="btn gold sm" href="tel:+966580154290">${ICONS.call}اتصال</a></div>
+    ${MODE==='online'?'<div id="hofa" style="margin:18px 0"></div>':''}
     <div class="tests">${TESTS.map(t=>`<a class="tcard" href="#/t/${t.no}">${done[t.no]!=null?`<span class="chip green done">${done[t.no]}%</span>`:''}<span class="no">${t.no}</span><h3>${esc(t.title)}</h3><div class="meta"><span class="chip">${t.count} سؤالًا</span></div></a>`).join('')}</div>
     <div style="margin-top:26px">${contact()}</div></div>`;
+  if(MODE==='online') hofaLoad(document.getElementById('hofa'),'school',5);
 }
 function intro(t){
   const st=store.get('student')||{}, ask=MODE==='online';
@@ -964,16 +1046,17 @@ function play(t,mode,student){
     const answered=ALL.map(q=>q.id+':'+(S.answers[q.n]===undefined?'-':S.answers[q.n])).join(',');
     const bySec=t.sections.map(s=>{ const qs=[]; s.items.forEach(it=>qs.push(...(it.qs||[it]))); const g=qs.filter(q=>q.a!=null); return s.key+':'+g.filter(q=>S.answers[q.n]===q.a).length+'/'+g.length; }).join(',');
     record({event:'finish',score:right+'/'+total,percent:pct,minutes:mins,sections:bySec,answers:answered});
-    const d=store.get('done')||{}; d[t.no]=Math.max(d[t.no]||0,pct); store.set('done',d);
+    const d=store.get('done')||{}, prevBest=d[t.no]==null?null:d[t.no]; d[t.no]=Math.max(d[t.no]||0,pct); store.set('done',d);
+    const cel=celebrate({pct,prev:prevBest,testsDone:Object.keys(d).length,name:student.name});
     const wa=`السلام عليكم أ. لطفي، ${student.name?'أنا '+student.name+'. ':''}حليت "${t.title}" وحصلت على ${right} من ${total} (${pct}%). أضعف قسم عندي: ${weak.title}.`;
-    app.innerHTML=`<div class="wrap narrow"><div class="card score" style="margin-top:26px"><h1 style="font-size:24px">${esc(t.title)}</h1>
+    app.innerHTML=`<div class="wrap narrow"><div style="margin-top:26px">${cel.html}</div><div class="card score" style="margin-top:16px"><h1 style="font-size:24px">${esc(t.title)}</h1>
       <div class="ring" style="--p:${pct}"><div>${pct}%<small>${right} من ${total}</small></div></div><p class="msg">${msg}</p><p class="instr">الوقت: ${mins} دقيقة تقريبًا</p>
       <table class="t"><tr><th>القسم</th><th>الدرجة</th><th style="width:40%"></th></tr>${secs.map(s=>`<tr><td>${esc(s.title)}</td><td><b>${s.r}</b> / ${s.n}</td><td><div class="bar-mini"><i style="width:${s.p}%"></i></div></td></tr>`).join('')}</table>
       <div class="upsell"><h3>تريد التفوق والتميز؟</h3><p style="margin:0">أضعف قسم عندك: <b style="color:#fff">${esc(weak.title)}</b>. ${CLOSING}.</p>
       <div class="row"><a class="btn wa" href="${waLink(wa)}" target="_blank" rel="noopener">${ICONS.wa}أرسل نتيجتي واتساب</a><a class="btn gold" href="tel:+966580154290">${ICONS.call}اتصل الآن</a></div></div>
       ${MODE==='online'?'<div class="row"><button class="btn fbbig" id="fbtn">★ أضف رأيك</button></div>':''}<div class="row"><button class="btn soft" id="again">إعادة الاختبار</button><a class="btn primary" href="#/tests">كل الاختبارات</a></div></div>
       <div class="card" style="margin-top:16px"><h2 style="font-size:21px">مراجعة الإجابات</h2>${ALL.map(q=>{ const a=S.answers[q.n]; return `<div class="q"><div class="qh"><span class="qn">${q.n}</span><div class="stem">${stem(q)}</div></div><div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':(i===a?'wrong':'')}"><span class="l">${L[i]}</span><span>${esc(o)}</span></div>`).join('')}</div>${a===undefined?'<div class="fb no">لم تُجب على هذا السؤال</div>':''}</div>`; }).join('')}</div></div>`;
-    $('#again').onclick=()=>intro(t); if($('#fbtn')) $('#fbtn').onclick=()=>feedbackPopup({kind:'school', name:student.name, phone:student.phone}); window.scrollTo(0,0); setWA(wa);
+    cel.run(app); $('#again').onclick=()=>intro(t); if($('#fbtn')) $('#fbtn').onclick=()=>feedbackPopup({kind:'school', name:student.name, phone:student.phone}); window.scrollTo(0,0); setWA(wa);
   }
 }
 /* ---- Hall of Fame (لوحة الشرف): built by Carbon (Gemini), reviewed by Claude ---- */
@@ -1003,6 +1086,233 @@ async function hofLoad(testNo,mountEl){
     mountEl.innerHTML=hofHTML((result&&result.top)||[]);
   }catch(e){ if(mountEl._hofReq!==reqId) return; mountEl.innerHTML=hofHTML([]); }
   finally{ clearTimeout(timer); }
+}
+/* ---- Celebration, overall leaders, consent: built by Carbon (Gemini), reviewed by Claude ---- */
+function celebrate(o) {
+  const opts = o || {};
+  const pct = Math.max(0, Math.min(100, Math.round(Number(opts.pct) || 0)));
+  const hasPrev = opts.prev !== null && opts.prev !== undefined && !Number.isNaN(Number(opts.prev));
+  const prev = hasPrev ? Math.max(0, Math.min(100, Math.round(Number(opts.prev)))) : null;
+  const testsDone = Math.max(0, Math.floor(Number(opts.testsDone) || 0));
+  const firstName = String(opts.name || '').trim().split(/\s+/).filter(Boolean)[0] || '';
+  const who = firstName ? ' يا ' + esc(firstName) : '';
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const icons = {
+    trophy: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z" fill="#d9b866" stroke="#b8913f" stroke-width="1.6"/><path d="M7 5H4.5a1.5 1.5 0 0 0-1.5 1.5v.5a4 4 0 0 0 4 4M17 5h2.5A1.5 1.5 0 0 1 21 6.5v.5a4 4 0 0 1-4 4" stroke="#b8913f" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12v4m-3.5 4h7M9.5 16h5l.8 4H8.7l.8-4Z" stroke="#b8913f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    rocket: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 4.5c3-.8 5.2-.5 5.5-.2.3.3.6 2.5-.2 5.5-.8 3-3.1 5.6-5.8 7.2l-3-3c1.6-2.7 4.2-5 7.2-5.8Z" fill="#d9b866" stroke="#b8913f" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 14l-3-3-3.5 1 1 2.5L8 17l2.5 1 1-3.5Z" stroke="#b8913f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.3" fill="#b8913f"/><path d="M5.5 18.5c-1 .4-1.8 1.4-2 2.5 1.1-.2 2.1-1 2.5-2" stroke="#e07a2b" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8-4.3-4.1 5.9-.8L12 3.5Z" fill="#d9b866" stroke="#b8913f" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    sprout: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20v-9" stroke="#b8913f" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13c-4.5 0-7-2.5-7-6.5 4 0 7 2 7 6.5Z" fill="#d9b866" stroke="#b8913f" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11c0-4 2.8-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z" fill="#f3e6c4" stroke="#b8913f" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 20h8" stroke="#b8913f" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    compass: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#fffdf8" stroke="#b8913f" stroke-width="1.6"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z" fill="#d9b866" stroke="#b8913f" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.1" fill="#b8913f"/></svg>'
+  };
+  let tierLabel = '', iconSvg = icons.star;
+  if (pct >= 90) { tierLabel = 'مستوى ممتاز'; iconSvg = icons.trophy; }
+  else if (pct >= 75) { tierLabel = 'جيد جدًا'; iconSvg = icons.star; }
+  else if (pct >= 55) { tierLabel = 'بداية طيبة'; iconSvg = icons.sprout; }
+  else { tierLabel = 'واصل المحاولة'; iconSvg = icons.compass; }
+
+  let headline = '', sentence = '', extraChip = '';
+  if (prev === null) {
+    extraChip = '<span class="chip cel-chip">محاولتك الأولى</span>';
+    if (pct >= 90) {
+      headline = pick([`تفوّق باهر من أول محاولة${who}!`, `انطلاقة ذهبية ومستوى ممتاز${who}!`, `إبداع واستيعاب متكامل${who}!`]);
+      sentence = pick(['نتيجة استثنائية في أول تجربة لك لهذا الاختبار، برهنت على تركيز وفهم عميق.', 'أحسنت بقوة من المرة الأولى! واصل هذا التألق لتحافظ على الصدارة دائمًا.', 'بداية تليق بالأبطال في هذا الاختبار، استمر بنفس الهمّة والثقة.']);
+    } else if (pct >= 75) {
+      headline = pick([`أداء جيد جدًا في محاولتك الأولى${who}!`, `انطلاقة قوية ومبشّرة${who}!`, `مستوى رائع منذ البداية${who}!`]);
+      sentence = pick(['نتيجة متميزة في أول خوض لك للاختبار؛ مراجعة سريعة للهفوات تضعك في قمة الامتياز.', 'فهم واضح وأداء جميل من المرة الأولى، خطوة صغيرة تفصلك عن التسعينات.', 'بداية موفقة جدًا! راجع سؤالين أو ثلاثة وأعد الكرّة لتحصد الدرجة الكاملة.']);
+    } else if (pct >= 55) {
+      headline = pick([`بداية طيبة وخطوة موفقة${who}!`, `انطلاقة جيدة على الطريق الصحيح${who}!`, `أساس جيد يمكنك البناء عليه${who}!`]);
+      sentence = pick(['محاولة أولى مشجّعة؛ راجع تصحيح الأسئلة بهدوء وجرّب مرة أخرى لترى تحسّنك فورًا.', 'اجتزت الأساسيات بنجاح في أول تجربة، ومع مراجعة سريعة سترتفع نتيجتك بشكل ملحوظ.', 'خطوة أولى طيبة كشفت لك نقاط القوة وما يحتاج تركيزًا قبل المحاولة القادمة.']);
+    } else {
+      headline = pick([`بداية التعلّم تبدأ بالمحاولة${who}!`, `خطوتك الأولى نحو الإتقان${who}!`, `واصل بهدوء، القادم أفضل${who}!`]);
+      sentence = pick(['المحاولة الأولى هدفها التدرّب واكتشاف الأفكار؛ راجع الحلول الصحيحة ثم أعد المحاولة بثقة.', 'كل بطل بدأ بخطوة تدريبية؛ اقرأ التصحيح بتأنٍّ وستجد المحاولة التالية أسهل بكثير.', 'خوضك للاختبار الآن هو أهم خطوة للتعلّم، خذ وقتك في المراجعة وجرّب من جديد.']);
+    }
+  } else if (pct > prev) {
+    const gain = pct - prev;
+    iconSvg = pct >= 90 ? icons.trophy : icons.rocket;
+    extraChip = `<span class="chip cel-chip cel-chip-gain">+${esc(String(gain))}% تحسّن 🚀</span>`;
+    headline = pick([`تقدّم رائع وملموس${who}!`, `قفزة مميزة نحو الأفضل${who}!`, `مثابرتك تصنع الفارق${who}!`, `تطوّر يبعث على الفخر${who}!`]);
+    sentence = pick([
+      `تحسّنت +${esc(String(gain))}% عن محاولتك السابقة 🚀 استمر على هذه الهمّة العالية!`,
+      `أداء متصاعد! رفعت نتيجتك بمقدار +${esc(String(gain))}% مقارنةً بمحاولتك السابقة 🚀`,
+      `مراجعتك آتت ثمارها — تحسّنت +${esc(String(gain))}% عن محاولتك السابقة 🚀`,
+      `خطوة ممتازة للأمام! حققت زيادة +${esc(String(gain))}% عن أفضل رقم سابق لك 🚀`
+    ]);
+  } else if (pct === prev) {
+    extraChip = '<span class="chip cel-chip">معادلة لأفضل رقم</span>';
+    headline = pick([`ثبات جميل في الأداء${who}!`, `على بُعد خطوة من رقم جديد${who}!`, `إصرار جميل ومستوى مستقر${who}!`]);
+    sentence = pick([
+      `حافظت على نفس نتيجتك السابقة (${esc(String(pct))}%)؛ مراجعة سؤال واحد إضافي تفتح لك رقمًا قياسيًا جديدًا.`,
+      `عادلت أفضل نتيجة سابقة لك (${esc(String(pct))}%)؛ تركيز بسيط على الملاحظات سيرفعك درجة أعلى في المرة القادمة.`,
+      `ثباتك عند ${esc(String(pct))}% يدل على استيعاب مستقر، وأنت قريب جدًا من تحقيق قفزة جديدة.`
+    ]);
+  } else {
+    iconSvg = pct >= 75 ? icons.star : icons.compass;
+    extraChip = `<span class="chip cel-chip">أفضل رقمك: ${esc(String(prev))}%</span>`;
+    headline = pick([`خطوة مفيدة للمراجعة والتثبيت${who}!`, `المحاولة المستمرة تصنع الإتقان${who}!`, `تجربة تقرّبك من التمكّن الكامل${who}!`]);
+    sentence = pick([
+      `نتيجتك الأعلى (${esc(String(prev))}%) محفوظة، وهذه المحاولة فرصة رائعة لتثبيت النقاط التي تحتاج تركيزًا.`,
+      'كل مراجعة تكشف لك فكرة جديدة تتقنها؛ راجع الإجابات بهدوء وستعود أقوى في المحاولة القادمة.',
+      `لا تقلق أبدًا، التعلّم الحقيقي يمرّ بالتدريب والتكرار، ورقمك السابق (${esc(String(prev))}%) شاهد على تميّزك.`
+    ]);
+  }
+  const milestoneMap = {
+    1: ['أنهيت أول اختبار لك! انطلاقة موفقة', 'وسام البداية: أتممت اختبارك الأول بنجاح!', 'خطوتك الأولى اكتملت: أنهيت اختبارًا واحدًا!'],
+    3: ['أنهيت 3 اختبارات! همّة رائعة', 'وسام المثابرة: أتممت 3 اختبارات بنجاح!', 'تقدّم مستمر: 3 اختبارات في رصيدك!'],
+    5: ['أنهيت 5 اختبارات! استمر يا بطل', 'وسام الاجتهاد: أتممت 5 اختبارات كاملة!', 'إنجاز مميز: 5 اختبارات مكتملة بنجاح!'],
+    10: ['أنهيت 10 اختبارات! إنجاز ذهبي', 'وسام الأبطال: أتممت 10 اختبارات كاملة!', 'نجم المثابرة: 10 اختبارات في رصيدك!']
+  };
+  let milestoneHtml = '';
+  if (milestoneMap[testsDone]) {
+    milestoneHtml = '<div class="cel-milestone" role="status"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.5 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.4 6.6 19.3l1-6.1-4.4-4.3 6.1-.9L12 2.5Z" fill="currentColor"/></svg><span>' + esc(pick(milestoneMap[testsDone])) + '</span></div>';
+  }
+  const html = '<section class="card cel-card" aria-live="polite"><div class="cel-body"><div class="cel-top"><div class="cel-icon">' + iconSvg + '</div><div class="cel-meta"><div class="cel-score-row"><span class="cel-pct" data-target="' + esc(String(pct)) + '">' + esc(String(pct)) + '%</span><div class="cel-chips"><span class="chip cel-chip">' + esc(tierLabel) + '</span>' + extraChip + '</div></div><h2 class="cel-title">' + headline + '</h2></div></div><p class="cel-msg">' + sentence + '</p>' + milestoneHtml + '</div></section>';
+
+  function run(rootEl) {
+    if (!rootEl) return;
+    const card = rootEl.classList && rootEl.classList.contains('cel-card') ? rootEl : rootEl.querySelector('.cel-card');
+    if (!card) return;
+    const pctEl = card.querySelector('.cel-pct');
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduced) { if (pctEl) pctEl.textContent = pct + '%'; return; }
+    if (pctEl) {
+      const countDur = 950, t0 = performance.now();
+      pctEl.textContent = '0%';
+      const tickCount = now => { const p = Math.min(1, (now - t0) / countDur), eased = 1 - Math.pow(1 - p, 3); pctEl.textContent = Math.round(pct * eased) + '%'; if (p < 1) requestAnimationFrame(tickCount); };
+      requestAnimationFrame(tickCount);
+    }
+    const oldCanvas = card.querySelector('.cel-canvas'); if (oldCanvas) oldCanvas.remove();
+    const canvas = document.createElement('canvas');
+    canvas.className = 'cel-canvas'; canvas.setAttribute('aria-hidden', 'true'); card.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { canvas.remove(); return; }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(260, card.clientWidth || 300), h = Math.max(140, card.clientHeight || 170);
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); ctx.scale(dpr, dpr);
+    const isBig = pct >= 75 || (prev !== null && pct > prev), totalMs = 3500, particles = [];
+    if (isBig) {
+      const palette = ['#b8913f', '#d9b866', '#f3e6c4', '#e5a024', '#16a34a', '#2563eb', '#ec4899'];
+      for (let i = 0; i < 120; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9, speed = 2.8 + Math.random() * 6.2;
+        particles.push({ x: w * (0.2 + Math.random() * 0.6), y: h * (0.25 + Math.random() * 0.3), vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.2, w: 5 + Math.random() * 5, h: 3 + Math.random() * 4, rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.24, tilt: Math.random() * Math.PI, vTilt: 0.08 + Math.random() * 0.14, round: Math.random() < 0.25, color: palette[i % palette.length] });
+      }
+    } else {
+      const palette = ['#b8913f', '#d9b866', '#f3e6c4', '#eab308'];
+      for (let i = 0; i < 36; i++) {
+        const angle = Math.random() * Math.PI * 2, speed = 0.7 + Math.random() * 2.2;
+        particles.push({ x: w * (0.25 + Math.random() * 0.5), y: h * (0.3 + Math.random() * 0.35), vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 0.5, r: 2.5 + Math.random() * 3.5, rot: Math.random() * Math.PI, vRot: (Math.random() - 0.5) * 0.08, phase: Math.random() * Math.PI * 2, color: palette[i % palette.length] });
+      }
+    }
+    const start = performance.now(); let rafId = 0;
+    function drawStar(cx, cy, r, rot) {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.beginPath();
+      for (let k = 0; k < 8; k++) { const rad = k % 2 === 0 ? r : r * 0.38, a = (k * Math.PI) / 4; if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad); else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    function frame(now) {
+      const elapsed = now - start;
+      if (elapsed >= totalMs || !canvas.isConnected) { cancelAnimationFrame(rafId); canvas.remove(); return; }
+      ctx.clearRect(0, 0, w, h);
+      const fade = elapsed > totalMs - 750 ? Math.max(0, (totalMs - elapsed) / 750) : 1;
+      if (isBig) {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.vy += 0.14; p.vx *= 0.988; p.x += p.vx; p.y += p.vy; p.rot += p.vRot; p.tilt += p.vTilt;
+          if (p.y > h + 16) continue;
+          ctx.save(); ctx.globalAlpha = fade; ctx.fillStyle = p.color; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          const scaleY = Math.cos(p.tilt);
+          if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2); ctx.fill(); }
+          else ctx.fillRect(-p.w / 2, (-p.h * scaleY) / 2, p.w, p.h * scaleY);
+          ctx.restore();
+        }
+      } else {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.vy += 0.025; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+          const twinkle = 0.45 + 0.55 * Math.abs(Math.sin(elapsed * 0.007 + p.phase));
+          ctx.globalAlpha = fade * twinkle; ctx.fillStyle = p.color; drawStar(p.x, p.y, p.r, p.rot);
+        }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  return { html, run };
+}
+
+async function hofaLoad(mountEl, kind, n) {
+  if (!mountEl) return;
+  const count = typeof n === 'number' && n > 0 ? Math.floor(n) : 5;
+  const reqId = (mountEl._hofaReq = (mountEl._hofaReq || 0) + 1);
+  const skelCount = Math.min(count, 5);
+  let skelRows = '';
+  for (let i = 0; i < skelCount; i++) skelRows += '<li class="hofa-row"><div class="hofa-main"><span class="hofa-skel-circle"></span><span class="hofa-skel-bar hofa-skel-w3"></span></div><div class="hofa-stats"><span class="hofa-skel-bar hofa-skel-w4"></span><span class="hofa-skel-bar hofa-skel-w4"></span></div></li>';
+  mountEl.innerHTML = '<section class="card hofa-card" aria-busy="true" aria-label="جاري تحميل لوحة الأبطال"><div class="hofa-head"><div class="hofa-skel-bar hofa-skel-w1"></div><div class="hofa-skel-bar hofa-skel-w2"></div></div><ul class="hofa-list">' + skelRows + '</ul></section>';
+  let res;
+  try { res = await api('hallAll', { kind: kind }); }
+  catch (err) { if (mountEl._hofaReq === reqId) mountEl.innerHTML = ''; return; }
+  if (mountEl._hofaReq !== reqId) return;
+  if (!res || res.error || res.ok === false || !Array.isArray(res.top)) { mountEl.innerHTML = ''; return; }
+  const crownSvg = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 8.5 4.2 3.7L12 5.5l4.3 6.7 4.2-3.7-1.7 9.5H5.2L3.5 8.5Z" fill="#d9b866" stroke="#b8913f" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const headHtml = '<header class="hofa-head"><div class="hofa-title-row"><span class="hofa-crown">' + crownSvg + '</span><h2 class="hofa-title">الأبطال، أفضل ' + esc(String(count)) + ' طلاب</h2></div><p class="hofa-sub">الترتيب يعتمد على عدد الاختبارات ومتوسط النتائج والتحسّن.</p></header>';
+  const list = res.top.slice(0, count);
+  if (list.length === 0) {
+    mountEl.innerHTML = '<section class="card hofa-card">' + headHtml + '<div class="hofa-empty"><div class="hofa-empty-icon">' + crownSvg + '</div><p class="hofa-empty-txt">كن أول من يدخل لوحة الأبطال</p></div></section>';
+    return;
+  }
+  function medalSvg(rank) {
+    const c = { 1: { fill: '#f6d365', stroke: '#b8913f', ribbon: '#d97706', txt: '#6e470b' }, 2: { fill: '#e5e7eb', stroke: '#9ca3af', ribbon: '#64748b', txt: '#374151' }, 3: { fill: '#f3c69f', stroke: '#b46934', ribbon: '#9a3412', txt: '#5c280c' } }[rank];
+    return '<svg viewBox="0 0 32 32" fill="none" role="img" aria-label="المركز ' + rank + '"><path d="M10 3h5l2 7h-4L10 3Zm12 0h-5l-2 7h4l3-7Z" fill="' + c.ribbon + '" opacity="0.85"/><circle cx="16" cy="18.5" r="9.5" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-width="1.8"/><text x="16" y="22.2" text-anchor="middle" font-size="11" font-weight="800" fill="' + c.txt + '">' + rank + '</text></svg>';
+  }
+  const rowsHtml = list.map((item, idx) => {
+    const rank = idx + 1;
+    const twoWords = String((item && item.name) || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).join(' ') || 'طالب';
+    const grade = item && item.grade ? String(item.grade).trim() : '';
+    const tests = Math.max(0, Math.floor(Number(item && item.tests) || 0));
+    const rawPct = Number(item && item.percent) || 0;
+    const pctFormatted = Number(Math.max(0, Math.min(100, rawPct)).toFixed(1));
+    const rankHtml = rank <= 3 ? '<span class="hofa-rank">' + medalSvg(rank) + '</span>' : '<span class="hofa-rank hofa-rank-num" aria-label="المركز ' + esc(String(rank)) + '">' + esc(String(rank)) + '</span>';
+    const gradeHtml = grade ? '<span class="chip hofa-grade">' + esc(grade) + '</span>' : '';
+    return '<li class="hofa-row' + (rank === 1 ? ' hofa-row-1' : '') + '"><div class="hofa-main">' + rankHtml + '<div class="hofa-user"><span class="hofa-name">' + esc(twoWords) + '</span>' + gradeHtml + '</div></div><div class="hofa-stats"><div class="hofa-stat"><span class="hofa-stat-lbl">عدد الاختبارات</span><strong class="hofa-stat-val">' + esc(String(tests)) + '</strong></div><div class="hofa-stat"><span class="hofa-stat-lbl">المتوسط</span><strong class="hofa-stat-val">' + esc(String(pctFormatted)) + '%</strong></div></div></li>';
+  }).join('');
+  mountEl.innerHTML = '<section class="card hofa-card">' + headHtml + '<ol class="hofa-list">' + rowsHtml + '</ol></section>';
+}
+
+function askShare(opts) {
+  const o = opts || {};
+  const existing = document.querySelector('.con-overlay'); if (existing) existing.remove();
+  const prevFocus = document.activeElement, prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  const shortName = String(o.name || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).join(' ');
+  const previewHtml = shortName ? '<div class="chip con-preview">الاسم المعروض: ' + esc(shortName) + '</div>' : '';
+  const overlay = document.createElement('div');
+  overlay.className = 'con-overlay';
+  overlay.innerHTML = '<div class="card con-dialog" role="dialog" aria-modal="true" aria-labelledby="con-dlg-title" aria-describedby="con-dlg-note"><div class="con-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v3.2a5 5 0 0 1-10 0V4Z" fill="#d9b866" stroke="#b8913f" stroke-width="1.7"/><path d="M7 5.2H4.6A1.6 1.6 0 0 0 3 6.8v.4a4 4 0 0 0 4 4M17 5.2h2.4A1.6 1.6 0 0 1 21 6.8v.4a4 4 0 0 1-4 4" stroke="#b8913f" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12.2V16m-3.8 4h7.6M9.5 16h5l.8 4H8.7l.8-4Z" stroke="#b8913f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 class="con-title" id="con-dlg-title">هل تسمح بظهور اسمك ونتيجتك في لوحة الشرف أمام باقي الطلاب؟</h2><p class="con-note" id="con-dlg-note">يظهر اسمك الأول والثاني فقط، ويمكنك الرفض.</p>' + previewHtml + '<div class="con-actions"><button type="button" class="btn con-btn con-btn-yes">نعم، أسمح</button><button type="button" class="btn con-btn con-btn-no">لا، شكرًا</button></div></div>';
+  document.body.appendChild(overlay);
+  const yesBtn = overlay.querySelector('.con-btn-yes'), noBtn = overlay.querySelector('.con-btn-no'), focusables = [yesBtn, noBtn];
+  let settled = false;
+  function finish(allow) {
+    if (settled) return; settled = true;
+    document.removeEventListener('keydown', onKeyDown, true);
+    document.body.style.overflow = prevOverflow;
+    const cb = allow ? o.onYes : o.onNo;
+    try { if (typeof cb === 'function') cb(); }
+    finally {
+      const keepFocus = prevFocus && typeof prevFocus.focus === 'function' && document.contains(prevFocus) && (document.activeElement === document.body || overlay.contains(document.activeElement));
+      overlay.remove(); if (keepFocus) prevFocus.focus();
+    }
+  }
+  function onKeyDown(e) {
+    if (e.key === 'Escape') { e.preventDefault(); finish(false); return; }
+    if (e.key === 'Tab') {
+      const idx = focusables.indexOf(document.activeElement);
+      if (e.shiftKey) { if (idx <= 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); } }
+      else if (idx === -1 || idx === focusables.length - 1) { e.preventDefault(); focusables[0].focus(); }
+    }
+  }
+  yesBtn.addEventListener('click', () => finish(true));
+  noBtn.addEventListener('click', () => finish(false));
+  overlay.addEventListener('click', e => { if (e.target === overlay) finish(false); });
+  document.addEventListener('keydown', onKeyDown, true);
+  yesBtn.focus();
 }
 icons(); route();
 </script>

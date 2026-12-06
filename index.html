@@ -912,6 +912,8 @@
     details.t-why .why{margin-top:6px}
   </style>
   <link rel="stylesheet" href="assets/fixed-screen.css">
+  <link rel="stylesheet" href="assets/hall.css">
+  <script src="assets/hall.js"></script>
 </head>
 <body class="selection:bg-gold-pale selection:text-navy">
 
@@ -1755,6 +1757,7 @@
 
       slot.outerHTML = `
         <div class="space-y-6">
+          <div id="hofa"></div>
           <!-- Upgrade Help Strip -->
           <div class="bg-gradient-to-l from-navy-dark to-navy rounded-3xl p-5 sm:p-6 text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-soft">
             <div class="text-center md:text-right">
@@ -1805,6 +1808,7 @@
             ${contactBanner('أنهيت الاختبار وتريد معرفة كيف ترفع مستواك؟', 'أرسل نتيجتك لأ. لطفي متولي على الواتساب، وسيقترح عليك خطة تدريب تناسب مستواك.')}
           </div>
         </div>`;
+      hofaLoad(document.getElementById('hofa'), 'free', 5);
     }
 
     /* =========================================================
@@ -2217,6 +2221,7 @@
           app.innerHTML = `
             <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-9 animate-fade">
               ${memberHeaderShell(d, 'dash', hello, 'خطوتك الأولى نحو الدرجة التي تتمناها تبدأ اليوم ✨', true)}
+              <div id="hofa" class="mt-6"></div>
               <div class="mt-6 bg-white rounded-3xl p-8 sm:p-12 text-center shadow-soft border border-navy/10">
                 <div class="text-4xl mb-3">🚀</div>
                 <h2 class="text-xl sm:text-2xl font-bold text-navy">ابدأ أول اختبار محاكٍ لك</h2>
@@ -2226,6 +2231,7 @@
                 <a href="#/tests" class="btn gold mt-6 px-8 py-3.5 text-base">اختر اختبارك الأول</a>
               </div>
             </div>`;
+          hofaLoad(document.getElementById('hofa'), 'member', 3, { token: (session() || {}).token || '' });
           return bindMemberHeader(d, dashboardView);
         }
 
@@ -2246,6 +2252,7 @@
         app.innerHTML = `
           <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-9 animate-fade space-y-6">
             ${memberHeaderShell(d, 'dash', hello, esc(encouragement(d)), true)}
+            <div id="hofa"></div>
 
             <!-- Next Best Action Card -->
             <div class="bg-gradient-to-l from-navy-deeper via-navy to-navy-light rounded-3xl p-6 sm:p-7 text-white shadow-soft flex flex-col md:flex-row items-start md:items-center justify-between gap-5 border border-gold/25">
@@ -2357,6 +2364,7 @@
             </p>
           </div>`;
 
+        hofaLoad(document.getElementById('hofa'), 'member', 3, { token: (session() || {}).token || '' });
         bindMemberHeader(d, dashboardView);
       });
     }
@@ -3158,6 +3166,7 @@
        ========================================================= */
     function intro(t, opt) {
       tidy(t);
+      const hallOn = opt.kind === 'free' || (opt.kind === 'member' && t.kind !== 'smart' && opt.label !== 'تدريب');
       const secs = t.sections.map(s => s.title).join(' • ');
 
       app.innerHTML = `
@@ -3174,6 +3183,7 @@
               <span class="px-3 py-1 rounded-full bg-cream text-navy text-xs font-bold">${t.count} سؤالًا</span>
               <span class="px-3 py-1 rounded-full bg-gold-soft text-gold text-xs font-semibold border border-gold/25">${esc(secs)}</span>
             </div>
+            ${hallOn ? '<div id="hof"></div>' : ''}
 
             ${opt.note || ''}
             ${opt.form || ''}
@@ -3230,6 +3240,8 @@
             <button type="button" class="btn primary block text-base py-3.5 mt-3" id="start">ابدأ الاختبار الآن</button>
           </div>
         </div>`;
+
+      if (hallOn && document.getElementById('hof')) hofLoad(t.no, document.getElementById('hof'), opt.kind === 'member' ? { kind: 'member', token: (session() || {}).token || '' } : { kind: 'free' });
 
       let mode = 'instant';
       const paintMode = m => {
@@ -3869,7 +3881,22 @@
         }, base);
 
         if (kind === 'member') memberDirty(Object.assign({ time: new Date().toISOString() }, done));
-        const sendId = kind === 'demo' ? '' : logEvent(done, Math.random() * 3000);
+        let sendId = '', finishSent = false;
+        const sendFinish = consent => {
+          if (finishSent || kind === 'demo') return;
+          finishSent = true;
+          if (consent) done.consent = consent;
+          sendId = logEvent(done, Math.random() * 3000);
+        };
+        const askConsent = kind === 'member' && t.kind !== 'smart';
+        if (!askConsent) sendFinish();
+
+        const bestKey = 'best_' + kind + ':' + (student.user || student.phone || student.name || '');
+        const bestMap = store.get(bestKey, {});
+        const prevBest = bestMap[t.no] == null ? null : bestMap[t.no];
+        bestMap[t.no] = Math.max(bestMap[t.no] || 0, pct);
+        store.set(bestKey, bestMap);
+        const cel = celebrate({ pct, prev: prevBest, testsDone: Object.keys(bestMap).length, name: student.name });
 
         if (kind === 'free') {
           const d = store.get('free_done', {});
@@ -3910,6 +3937,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         app.innerHTML = `
           <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-14 animate-fade space-y-6">
+            ${cel.html}
             <!-- Score Summary Card -->
             <div class="bg-white rounded-[32px] p-6 sm:p-9 shadow-lift border border-navy/10 text-center">
               <span class="text-xs font-bold text-gold">نتيجتك التفصيلية</span>
@@ -4042,6 +4070,11 @@
         };
 
         drawReview('all');
+        cel.run(app);
+        if (askConsent) {
+          window.addEventListener('pagehide', () => sendFinish('no'), { once: true });
+          askShare({ name: student.name, onYes: () => sendFinish('share'), onNo: () => sendFinish('no') });
+        }
 
         if ($('#fbtn')) {
           $('#fbtn').onclick = () => feedbackPopup({ kind: 'free', name: student.name, phone: student.phone });
