@@ -9,7 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css?v=30">
+<script>try{ if(sessionStorage.getItem('lotfi_atok')) document.documentElement.classList.add('tok'); }catch(e){}</script>
 <style>
+/* signed in already (e.g. from the teacher account): never paint the login box, show a plain spinner until the data arrives */
+html.tok #gate{display:none!important}
+#opening{display:none}
+html.tok #opening{display:flex;position:fixed;inset:0;align-items:center;justify-content:center;gap:12px;background:var(--cream,#f6f5f2);color:#13264a;font-weight:700;font-size:15px;z-index:60}
+#opening i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(19,38,74,.15);border-top-color:#b8913f;animation:opspin .8s linear infinite}
+@keyframes opspin{to{transform:rotate(360deg)}}
 body{background:#f4f2ec;color:var(--ink)}
 .dash{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}
 .dash-col{min-width:0;display:flex;flex-direction:column}
@@ -192,6 +199,7 @@ td.pw{text-align:right}
 </style>
 </head>
 <body>
+<div id="opening"><i></i><span>جارٍ فتح لوحة التحكم…</span></div>
 <div id="demoflag" class="demo-flag hide">نسخة معاينة: البيانات هنا تجريبية وتُحفظ في هذا المتصفح فقط. كلمة مرور المعاينة: admin</div>
 
 <!-- Auth Gate -->
@@ -388,8 +396,8 @@ document.addEventListener('click',e=>{
 /* ---------- Load Backend Data & Question Banks ---------- */
 async function load(){
   try{ D=await api('adminData',{atoken:A}); }
-  catch(e){ sessionStorage.removeItem('lotfi_atok'); $('#gate').classList.remove('hide'); $('#dash').classList.add('hide'); $('#aerr').textContent=e.message; return; }
-  $('#gate').classList.add('hide'); $('#dash').classList.remove('hide');
+  catch(e){ sessionStorage.removeItem('lotfi_atok'); document.documentElement.classList.remove('tok'); $('#gate').classList.remove('hide'); $('#dash').classList.add('hide'); $('#aerr').textContent=e.message; return; }
+  $('#gate').classList.add('hide'); $('#dash').classList.remove('hide'); document.documentElement.classList.remove('tok');
   const nowStr=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
   $('#syncTime').textContent='آخر تحديث: '+nowStr;
   try{ localStorage.setItem('lotfi_owner','1'); }catch(e){}

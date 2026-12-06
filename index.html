@@ -896,6 +896,9 @@
     .t-key .a{width:26px;height:26px;border-radius:9999px;background:#059669;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
     .tq.t-flash{animation:tflash 1.6s ease}
     @keyframes tflash{0%,55%{box-shadow:0 0 0 3px #b8913f}100%{box-shadow:0 0 0 0 rgba(184,145,63,0)}}
+    .t-up{position:fixed;right:14px;bottom:96px;z-index:45;width:42px;height:42px;border-radius:9999px;background:#13264a;color:#fff;border:2px solid #d9b866;font-size:20px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,31,64,.3);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;cursor:pointer}
+    .t-up.show{opacity:1;pointer-events:auto;transform:none}
+    @media(min-width:769px){.t-up{bottom:24px}}
     details.t-why{margin-top:10px}
     details.t-why>summary{cursor:pointer;font-size:13px;font-weight:700;color:#b8913f;list-style:none}
     details.t-why>summary::-webkit-details-marker{display:none}
@@ -4169,6 +4172,23 @@
       location.href = 'admin.html' + (DEMO ? '?demo' : '') + (tab ? '#' + tab : '');
     }
 
+    /* small round "back to top" button on the right: appears once he has scrolled down.
+       It is a sibling of the animated page container (a transformed parent would break position:fixed)
+       and is dropped together with the page when the route changes. */
+    const T_UP_HTML = '<button type="button" id="t-up" class="t-up" aria-label="إلى أعلى الصفحة" title="إلى أعلى الصفحة">↑</button>';
+    function teacherUpButton() {
+      const b = document.getElementById('t-up');
+      if (!b) return;
+      const on = () => {
+        const el = document.getElementById('t-up');
+        if (!el) { window.removeEventListener('scroll', on); return; }
+        el.classList.toggle('show', window.scrollY > 300);
+      };
+      b.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.addEventListener('scroll', on, { passive: true });
+      on();
+    }
+
     function teacherRoute(sub, parts) {
       if (!teacherSession()) { location.hash = '#/login'; return; }
       if (!sub) return teacherHomeView();
@@ -4294,7 +4314,8 @@
           ${block('اختبارات المشتركين المحاكية', mem.filter(t => t.kind !== 'review'), 'member')}
           ${block('مراجعة ليلة الاختبار', mem.filter(t => t.kind === 'review'), 'member')}
           ${block('الاختبارات المجانية', free, 'free')}
-        </div>`;
+        </div>${T_UP_HTML}`;
+      teacherUpButton();
       if ($('#t-reload')) $('#t-reload').onclick = () => { TBANK = null; teacherTestsView(); };
     }
 
@@ -4384,11 +4405,11 @@
             <span class="flex-1"></span>
             <button type="button" class="btn soft sm" id="t-why">إظهار الشروح</button>
             <button type="button" class="btn soft sm" id="t-copy">نسخ المفتاح</button>
-            <button type="button" class="btn soft sm" id="t-top" aria-label="إلى أعلى">↑</button>
           </div>
 
           <div class="space-y-8 pb-8">${body}</div>
-        </div>`;
+        </div>${T_UP_HTML}`;
+      teacherUpButton();
 
       // keep the toolbar just under the site header
       const bar = $('#t-bar'), head = document.querySelector('header.top');
@@ -4404,7 +4425,6 @@
       $$('[data-jump]').forEach(b => { b.onclick = () => jump(+b.dataset.jump); });
       $('#t-gobtn').onclick = () => { const v = +$('#t-go').value; if (v) jump(v); };
       $('#t-go').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#t-gobtn').click(); } };
-      $('#t-top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
       let open = false;
       $('#t-why').onclick = () => {
