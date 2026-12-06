@@ -513,6 +513,45 @@ footer .btn.soft{background:rgba(19,38,74,.05)}
 .welcome .nums{display:flex;justify-content:center;flex-wrap:wrap}
 .welcome .nums small{display:block;color:var(--muted);font-size:13px}
 .welcome .nums a{color:var(--navy)}
+/* ---- Hall of Fame (لوحة الشرف) ---- */
+.hof-wrap,.hof-wrap *{box-sizing:border-box}
+.hof-wrap{position:relative;direction:rtl;text-align:right;margin:12px 0 16px;padding:12px 14px;border-radius:16px;background:linear-gradient(145deg,#fffefb 0%,#fcf7eb 55%,var(--gold-3,#f3e6c4) 165%);border:1px solid rgba(184,145,63,.28);box-shadow:0 8px 22px -10px rgba(184,145,63,.22),inset 0 1px 0 rgba(255,255,255,.92);overflow:hidden}
+.hof-wrap::before{content:"";position:absolute;top:0;right:14%;left:14%;height:2px;background:linear-gradient(90deg,transparent,var(--gold-2,#d9b866),var(--gold,#b8913f),var(--gold-2,#d9b866),transparent);opacity:.8}
+.hof-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.hof-title{display:inline-flex;align-items:center;gap:6px;font-size:.94rem;font-weight:800;color:#553e14}
+.hof-title-icon{width:18px;height:18px;flex-shrink:0;color:var(--gold,#b8913f)}
+.hof-sub{font-size:.72rem;font-weight:700;color:#7c5c20;background:rgba(243,230,196,.75);border:1px solid rgba(184,145,63,.24);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.hof-list{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none}
+.hof-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.88);border:1px solid rgba(184,145,63,.16);box-shadow:0 2px 6px rgba(184,145,63,.05);animation:hof-in .38s cubic-bezier(.22,1,.36,1) both}
+.hof-row-1{background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(243,230,196,.52) 100%);border-color:rgba(184,145,63,.38);box-shadow:0 4px 12px -4px rgba(184,145,63,.2);animation-delay:.02s}
+.hof-row-2{animation-delay:.08s}.hof-row-3{animation-delay:.14s}
+.hof-medal{position:relative;width:34px;height:34px;border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.hof-medal-1{background:radial-gradient(circle at 30% 30%,#fff9db,rgba(217,184,102,.35))}
+.hof-medal-1::after{content:"";position:absolute;inset:-25%;background:linear-gradient(120deg,transparent 36%,rgba(255,255,255,.82) 50%,transparent 64%);transform:translateX(130%);animation:hof-shine 3.6s ease-in-out .7s infinite;pointer-events:none}
+.hof-medal-2{background:radial-gradient(circle at 30% 30%,#f8fafc,rgba(148,163,184,.22))}
+.hof-medal-3{background:radial-gradient(circle at 30% 30%,#fff3e8,rgba(194,120,73,.22))}
+.hof-medal-svg{width:30px;height:30px;display:block}
+.hof-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hof-name{font-size:.9rem;font-weight:700;color:#241c0e;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hof-grade{font-size:.75rem;color:#756447;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hof-score{flex-shrink:0;direction:ltr;unicode-bidi:isolate;font-size:.84rem;font-weight:800;font-variant-numeric:tabular-nums;padding:4px 9px;border-radius:999px;color:#6b4e17;background:rgba(243,230,196,.6);border:1px solid rgba(184,145,63,.26)}
+.hof-row-1 .hof-score{color:#fff;background:linear-gradient(135deg,var(--gold,#b8913f),var(--gold-2,#d9b866));border-color:transparent;text-shadow:0 1px 1px rgba(85,62,20,.28)}
+.hof-empty{display:flex;align-items:center;gap:10px;padding:6px 4px 2px;animation:hof-in .35s ease-out both}
+.hof-trophy{width:38px;height:38px;border-radius:12px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;color:var(--gold,#b8913f);background:linear-gradient(135deg,rgba(255,255,255,.9),var(--gold-3,#f3e6c4));border:1px solid rgba(184,145,63,.28)}
+.hof-trophy-svg{width:22px;height:22px;display:block}
+.hof-empty-text{font-size:.85rem;font-weight:600;color:#5c461c;line-height:1.45}
+.hof-skel-list{display:flex;flex-direction:column;gap:7px}
+.hof-skel-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid rgba(184,145,63,.12)}
+.hof-skel-circle,.hof-skel-bar,.hof-skel-pill{background:linear-gradient(90deg,rgba(243,230,196,.55) 25%,rgba(217,184,102,.32) 50%,rgba(243,230,196,.55) 75%);background-size:200% 100%;animation:hof-pulse 1.3s ease-in-out infinite}
+.hof-skel-circle{width:32px;height:32px;border-radius:50%;flex-shrink:0}
+.hof-skel-lines{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.hof-skel-bar{height:10px;width:58%;border-radius:6px}.hof-skel-bar-sm{height:8px;width:38%}
+.hof-skel-pill{width:44px;height:22px;border-radius:999px;flex-shrink:0}
+@media (max-width:360px){.hof-wrap{padding:10px}.hof-sub{font-size:.66rem;padding:2px 6px}.hof-row,.hof-skel-row{padding:7px 8px;gap:8px}.hof-medal{width:30px;height:30px}.hof-medal-svg{width:26px;height:26px}.hof-name{font-size:.84rem}.hof-grade{font-size:.71rem}.hof-score{font-size:.78rem;padding:3px 7px}}
+@keyframes hof-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hof-shine{0%,65%,100%{transform:translateX(130%)}30%{transform:translateX(-130%)}}
+@keyframes hof-pulse{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.hof-row,.hof-empty,.hof-skel-circle,.hof-skel-bar,.hof-skel-pill{animation:none!important}.hof-medal-1::after{animation:none!important;display:none}}
 </style>
 </head>
 <body>
@@ -697,6 +736,10 @@ const Mock = {
     const who = tok => { const [t, dev] = String(tok || '').split('|'); const u = db.accounts.find(a => 'tok:' + a.user === t); if (!u || u.status !== 'active' || !(u.devices || []).includes(dev)) { const e = new Error('تم تسجيل الدخول إلى حسابك من جهازين آخرين. سجّل الدخول مرة أخرى.'); e.fatal = true; throw e; } return u; };
     const admin = tok => { if (tok !== 'admintok') throw new Error('غير مصرح'); };
     switch (action) {
+      case 'hall': { // demo only: best score per student for this test, top 3
+        const best = {}; db.activity.filter(a => a.kind === 'school' && a.event === 'finish' && String(a.test) === String(d.test) && a.name).forEach(a => { const k = normPhoneIntl(a.phone || a.name); if (!best[k] || +a.percent > +best[k].percent) best[k] = a; });
+        return { top: Object.values(best).sort((x, y) => (+y.percent) - (+x.percent)).slice(0, 3).map(a => ({ name: a.name, grade: a.grade, percent: +a.percent })) };
+      }
       case 'log': if (!(d.event === 'finish' && d.aid && db.activity.some(a => a.aid === d.aid && a.event === 'finish'))) { db.activity.push(Object.assign({ time: new Date().toISOString() }, d)); this.save(db); } return { ok: 1 };
       case 'start': {
         const paid = d.token && db.accounts.some(a => 'tok:' + a.user === String(d.token).split('|')[0] && a.status === 'active');
@@ -862,6 +905,7 @@ function intro(t){
   const st=store.get('student')||{}, ask=MODE==='online';
   app.innerHTML=`<div class="wrap narrow"><div class="t-head"><a class="btn soft sm" href="#/tests">كل الاختبارات</a></div><div class="card">
     <h1 style="font-size:28px;margin:0 0 6px">${esc(t.title)}</h1><span class="chip">${t.count} سؤالًا</span>
+    ${ask?'<div id="hof"></div>':''}
     ${ask?`<label class="f" for="nm">الاسم</label><input class="inp" id="nm" autocomplete="name" value="${esc(st.name||'')}">
     <label class="f" for="ph">رقم الجوال</label><input class="inp" id="ph" type="tel" inputmode="tel" dir="ltr" style="text-align:right" value="${esc(st.phone||'')}">
     <label class="f" for="gr">الصف الدراسي</label><select class="inp" id="gr">${['','الأول الثانوي','الثاني الثانوي','الثالث الثانوي','خريج','أخرى'].map(g=>`<option value="${g}" ${st.grade===g?'selected':''}>${g||'اختر'}</option>`).join('')}</select>`:''}
@@ -869,6 +913,7 @@ function intro(t){
     <div class="modes"><button type="button" class="mode on" data-mode="instant"><b>بعد كل سؤال</b><small>تعرف الإجابة فور اختيارك.</small></button>
     <button type="button" class="mode" data-mode="end"><b>في نهاية الاختبار</b><small>مثل الاختبار الحقيقي.</small></button></div>
     <div class="err" id="err"></div><button class="btn primary block" id="start" style="font-size:18px">ابدأ الاختبار</button></div></div>`;
+  if(ask) hofLoad(t.no,document.getElementById('hof'));
   let mode='instant';
   $$('.mode').forEach(b=>b.onclick=()=>{ $$('.mode').forEach(x=>x.classList.remove('on')); b.classList.add('on'); mode=b.dataset.mode; });
   $('#start').onclick=()=>{
@@ -930,6 +975,34 @@ function play(t,mode,student){
       <div class="card" style="margin-top:16px"><h2 style="font-size:21px">مراجعة الإجابات</h2>${ALL.map(q=>{ const a=S.answers[q.n]; return `<div class="q"><div class="qh"><span class="qn">${q.n}</span><div class="stem">${stem(q)}</div></div><div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':(i===a?'wrong':'')}"><span class="l">${L[i]}</span><span>${esc(o)}</span></div>`).join('')}</div>${a===undefined?'<div class="fb no">لم تُجب على هذا السؤال</div>':''}</div>`; }).join('')}</div></div>`;
     $('#again').onclick=()=>intro(t); if($('#fbtn')) $('#fbtn').onclick=()=>feedbackPopup({kind:'school', name:student.name, phone:student.phone}); window.scrollTo(0,0); setWA(wa);
   }
+}
+/* ---- Hall of Fame (لوحة الشرف): built by Carbon (Gemini), reviewed by Claude ---- */
+function hofHTML(list){
+  const items=Array.isArray(list)?list.filter(Boolean).slice(0,3):[];
+  const crown='<svg class="hof-title-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18h18v2H3v-2zm2-2L3 7l5.5 4L12 4l3.5 7L21 7l-2 9H5z" fill="currentColor"/></svg>';
+  const medalSVG=rank=>{
+    const p={1:{c1:'#fff3b0',c2:'#e0b243',c3:'#b88722',rim:'#a87919',r1:'#d9b866',r2:'#b8913f'},2:{c1:'#ffffff',c2:'#cbd5e1',c3:'#7c8b9e',rim:'#64748b',r1:'#cbd5e1',r2:'#94a3b8'},3:{c1:'#ffe8d4',c2:'#d88c56',c3:'#9c5425',rim:'#87451b',r1:'#d88c56',r2:'#ad6331'}}[rank];
+    return '<svg class="hof-medal-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="hof-m'+rank+'" x1="8" y1="10" x2="24" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="'+p.c1+'"/><stop offset="55%" stop-color="'+p.c2+'"/><stop offset="100%" stop-color="'+p.c3+'"/></linearGradient></defs><path d="M9 3h5l3 8-4.5 1.5L9 3z" fill="'+p.r1+'"/><path d="M23 3h-5l-3 8 4.5 1.5L23 3z" fill="'+p.r2+'"/><circle cx="16" cy="19" r="9.5" fill="url(#hof-m'+rank+')" stroke="'+p.rim+'" stroke-width="1"/><circle cx="16" cy="19" r="7" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/><path d="M16 14.8l1.06 2.74 2.93.16-2.28 1.86.76 2.84L16 20.8l-2.47 1.6.76-2.84-2.28-1.86 2.93-.16L16 14.8z" fill="#ffffff"/></svg>';
+  };
+  if(!items.length) return '<section class="hof-wrap" aria-label="لوحة الشرف"><div class="hof-head"><span class="hof-title">'+crown+'لوحة الشرف</span></div><div class="hof-empty"><span class="hof-trophy" aria-hidden="true"><svg class="hof-trophy-svg" viewBox="0 0 24 24" fill="none"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" fill="currentColor"/></svg></span><span class="hof-empty-text">لا أحد حلّ هذا الاختبار بعد، كن أول بطل!</span></div></section>';
+  const rows=items.map((it,i)=>{
+    const rank=i+1, nm=String(it.name||'').trim().split(/\s+/).filter(Boolean).slice(0,2).join(' ')||'طالب', gr=String(it.grade||'').trim(), n=Number(it.percent), pct=Number.isFinite(n)?Math.round(n*10)/10:0;
+    return '<li class="hof-row hof-row-'+rank+'"><span class="hof-medal hof-medal-'+rank+'">'+medalSVG(rank)+'</span><div class="hof-info"><span class="hof-name">'+esc(nm)+'</span>'+(gr?'<span class="hof-grade">'+esc(gr)+'</span>':'')+'</div><span class="hof-score">'+esc(String(pct))+'%</span></li>';
+  }).join('');
+  return '<section class="hof-wrap" aria-label="لوحة الشرف"><div class="hof-head"><span class="hof-title">'+crown+'لوحة الشرف</span><span class="hof-sub">أوائل الاختبار</span></div><ol class="hof-list">'+rows+'</ol></section>';
+}
+async function hofLoad(testNo,mountEl){
+  if(!mountEl) return;
+  const reqId=(mountEl._hofReq=(mountEl._hofReq||0)+1);
+  const sk='<div class="hof-skel-row"><span class="hof-skel-circle"></span><div class="hof-skel-lines"><span class="hof-skel-bar"></span><span class="hof-skel-bar hof-skel-bar-sm"></span></div><span class="hof-skel-pill"></span></div>';
+  mountEl.innerHTML='<section class="hof-wrap" aria-busy="true" aria-label="جاري تحميل لوحة الشرف"><div class="hof-head"><span class="hof-title">لوحة الشرف</span></div><div class="hof-skel-list">'+sk+sk+'</div></section>';
+  let timer;
+  try{
+    const result=await Promise.race([api('hall',{test:testNo}),new Promise((_,rej)=>{timer=setTimeout(()=>rej(new Error('timeout')),8000);})]);
+    if(mountEl._hofReq!==reqId) return;
+    mountEl.innerHTML=hofHTML((result&&result.top)||[]);
+  }catch(e){ if(mountEl._hofReq!==reqId) return; mountEl.innerHTML=hofHTML([]); }
+  finally{ clearTimeout(timer); }
 }
 icons(); route();
 </script>
