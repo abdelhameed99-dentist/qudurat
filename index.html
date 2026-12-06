@@ -889,12 +889,25 @@
     #mobile-bottom-nav a{min-width:0;flex:1 1 0}
     #mobile-bottom-nav a span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
     @media (max-width:620px){.qgrid.open{max-height:30vh;overflow:auto}}
+    /* teacher account: answer key */
+    .t-key{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:12px;background:#fff;border:1px solid rgba(19,38,74,.14);cursor:pointer;font-family:inherit;transition:border-color .15s}
+    .t-key:hover,.t-key:active{border-color:#b8913f}
+    .t-key .n{font-size:12px;font-weight:600;color:#64748b}
+    .t-key .a{width:26px;height:26px;border-radius:9999px;background:#059669;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+    .tq.t-flash{animation:tflash 1.6s ease}
+    @keyframes tflash{0%,55%{box-shadow:0 0 0 3px #b8913f}100%{box-shadow:0 0 0 0 rgba(184,145,63,0)}}
+    details.t-why{margin-top:10px}
+    details.t-why>summary{cursor:pointer;font-size:13px;font-weight:700;color:#b8913f;list-style:none}
+    details.t-why>summary::-webkit-details-marker{display:none}
+    details.t-why>summary::before{content:'＋ '}
+    details.t-why[open]>summary::before{content:'－ '}
+    details.t-why .why{margin-top:6px}
   </style>
 </head>
 <body class="selection:bg-gold-pale selection:text-navy">
 
   <!-- Demo Flag Banner (shown automatically when ?demo is active) -->
-  <div id="demoflag" class="demo-flag hide">نسخة معاينة: لا تُحفظ أي بيانات على الإنترنت. للتجربة: اسم المستخدم demo وكلمة المرور 1234</div>
+  <div id="demoflag" class="demo-flag hide">نسخة معاينة: لا تُحفظ أي بيانات على الإنترنت. للتجربة: اسم المستخدم demo وكلمة المرور 1234. وللدخول كمعلم: الاسم لطفي وكلمة المرور admin</div>
 
   <!-- =========================================================
        STICKY ADAPTIVE TOP HEADER
@@ -1145,8 +1158,11 @@
        NAVIGATION SHELL (HEADER + PHONE TAB BAR)
        ========================================================= */
     function renderShell(page) {
-      const s = session();
+      const T = teacherSession();
+      const s = T ? null : session();
       const p = page || 'home';
+      const tsub = location.hash.replace(/^#\/?/, '').split('/')[1] || '';
+      const inTAnswers = p === 'teacher' && (tsub === 'tests' || tsub === 'test');
       const inMemberArea = ['my', 'tests', 'smart', 'report', 'mistakes'].includes(p);
 
       // Desktop Navigation Pills
@@ -1160,15 +1176,30 @@
       dNav.innerHTML = [
         navLink('#/', 'الرئيسية', p === 'home'),
         navLink('#/free', 'الاختبارات المجانية', p === 'free'),
-        s
-          ? navLink('#/my', 'لوحة الطالب', inMemberArea)
-          : navLink('#/login', 'دخول الطلاب', p === 'login'),
-        !s ? navLink('#/preview', 'منصة المشتركين', p === 'preview') : ''
+        T
+          ? navLink('#/teacher', 'حساب المعلم', p === 'teacher' && !inTAnswers)
+          : s
+            ? navLink('#/my', 'لوحة الطالب', inMemberArea)
+            : navLink('#/login', 'دخول الطلاب', p === 'login'),
+        T ? navLink('#/teacher/tests', 'الاختبارات والإجابات', inTAnswers) : '',
+        !s && !T ? navLink('#/preview', 'منصة المشتركين', p === 'preview') : ''
       ].join('');
 
       // Header Auth Slot
       const authSlot = $('#header-auth-slot');
-      if (s) {
+      if (T) {
+        authSlot.innerHTML = `
+          <a href="#/teacher" class="hidden sm:inline-flex items-center gap-2 bg-gold-soft hover:bg-gold-pale text-navy border border-gold/30 px-3.5 py-1.5 rounded-full text-xs font-bold transition">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span>المعلم</span>
+          </a>
+          <button type="button" id="hdr-logout-btn" title="تسجيل الخروج"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-red-700 bg-cream hover:bg-red-50 px-3 py-1.5 rounded-full transition">
+            ${ICONS.out}
+            <span>خروج</span>
+          </button>`;
+        $('#hdr-logout-btn').onclick = teacherLogout;
+      } else if (s) {
         const first = String(s.name || s.user).trim().split(/\s+/)[0];
         authSlot.innerHTML = `
           <a href="#/my" class="hidden sm:inline-flex items-center gap-2 bg-gold-soft hover:bg-gold-pale text-navy border border-gold/30 px-3.5 py-1.5 rounded-full text-xs font-bold transition">
@@ -1207,13 +1238,17 @@
         <div class="flex items-center justify-around gap-1 max-w-md mx-auto">
           ${mTab('#/', 'الرئيسية', homeSvg, p === 'home')}
           ${mTab('#/free', 'المجانية', ICONS.gift, p === 'free')}
-          ${s
-            ? mTab('#/my', 'لوحتي', ICONS.users, ['my', 'tests', 'smart', 'report'].includes(p))
-            : mTab('#/login', 'دخول', ICONS.lock, p === 'login')
+          ${T
+            ? mTab('#/teacher', 'حسابي', ICONS.users, p === 'teacher' && !inTAnswers)
+            : s
+              ? mTab('#/my', 'لوحتي', ICONS.users, ['my', 'tests', 'smart', 'report'].includes(p))
+              : mTab('#/login', 'دخول', ICONS.lock, p === 'login')
           }
-          ${s
-            ? mTab('#/mistakes', 'أخطائي', ICONS.book, p === 'mistakes', totalMistakeBadge)
-            : mTab('#/preview', 'المشتركين', ICONS.target, p === 'preview')
+          ${T
+            ? mTab('#/teacher/tests', 'الإجابات', ICONS.check, inTAnswers)
+            : s
+              ? mTab('#/mistakes', 'أخطائي', ICONS.book, p === 'mistakes', totalMistakeBadge)
+              : mTab('#/preview', 'المشتركين', ICONS.target, p === 'preview')
           }
         </div>`;
     }
@@ -1258,6 +1293,7 @@
         if (page === 'smart') return await smartTestView(sub);
         if (page === 'report') return await reportView(sub);
         if (page === 'mistakes') return await mistakesPageView();
+        if (page === 'teacher') return await teacherRoute(sub, parts);
         if (page === 'preview') return await showcaseView(sub === 'test');
         return homeView();
       } catch (e) {
@@ -1809,6 +1845,7 @@
        VIEW 4: STUDENT LOGIN (#/login)
        ========================================================= */
     function loginView() {
+      if (teacherSession()) { location.hash = '#/teacher'; return; }
       if (session()) { location.hash = '#/my'; return; }
       window._wa = 'السلام عليكم أ. لطفي، أرغب في الاشتراك والحصول على حساب في منصة الاختبارات.';
 
@@ -1876,6 +1913,16 @@
         errEl.textContent = '';
         btn.disabled = true;
         try {
+          // the teacher signs in here too: if the name looks like his and the password is his, his account opens.
+          // Otherwise this is an ordinary student sign-in.
+          if (looksLikeTeacher(user)) {
+            try {
+              await teacherSignIn(pass, user);
+              toast('مرحبًا بك ' + CFG.teacher);
+              location.hash = '#/teacher';
+              return;
+            } catch (e) { /* not the teacher's password: carry on as a student */ }
+          }
           const r = await api('login', { user, pass, device: deviceId() });
           store.set('session', r);
           toast('مرحبًا بك ' + (r.name || r.user));
@@ -4034,6 +4081,341 @@
         setWA(waMsg);
         window._wa = waMsg;
       }
+    }
+
+    /* =========================================================
+       TEACHER ACCOUNT
+       The teacher signs in on the normal student sign-in page with his name + password.
+       The password is never in this code: it is checked by the server (action adminLogin).
+       The session lives under its own key ('teacher'), so none of the student code ever sees it.
+       Everything below is read-only: nothing here changes an answer key or logs a student event.
+       ========================================================= */
+    const TEACHER_TTL = 12 * 3600e3;
+
+    function teacherSession() {
+      const t = store.get('teacher', null);
+      if (!t || !t.atoken || Date.now() - (t.at || 0) > TEACHER_TTL) {
+        if (t) { store.del('teacher'); try { sessionStorage.removeItem('lotfi_atok'); } catch (e) {} }
+        return null;
+      }
+      return t;
+    }
+
+    /* Which typed names are tried as the teacher first. The password is what actually decides:
+       a name that matches but has a wrong password simply falls through to the normal student sign-in. */
+    const normName = s => normDigits(String(s || '')).toLowerCase()
+      .replace(/[ً-ٰٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[^a-z0-9؀-ۿ]+/g, '');
+    const TEACHER_NAMES = ['لطفي', 'متولي', 'lotfi', 'lutfi', 'loutfi', 'lotfy', 'loutfy', 'lutfy', 'metwally', 'metwaly', 'mutawalli', 'teacher', 'admin', 'معلم', 'مدرس', 'استاذ', 'مستر'];
+    function looksLikeTeacher(name) {
+      const x = normName(name);
+      return !!x && TEACHER_NAMES.some(k => x.includes(normName(k)));
+    }
+
+    async function teacherSignIn(pass, typed) {
+      const r = await api('adminLogin', { pass });
+      store.set('teacher', { name: CFG.teacher, atoken: r.atoken, at: Date.now(), typed: String(typed || '').slice(0, 60) });
+      try { sessionStorage.setItem('lotfi_atok', r.atoken); } catch (e) {}
+      TBANK = null;
+    }
+
+    function teacherLogout() {
+      store.del('teacher');
+      try { sessionStorage.removeItem('lotfi_atok'); } catch (e) {}
+      TBANK = null;
+      toast('تم تسجيل الخروج بنجاح');
+      location.hash = '#/login';
+    }
+
+    function teacherExpired(e) {
+      return /غير مصرح|انتهت|unauthor/i.test(String((e && e.message) || ''));
+    }
+
+    function teacherFail(e, retry) {
+      if (teacherExpired(e)) {
+        store.del('teacher');
+        try { sessionStorage.removeItem('lotfi_atok'); } catch (x) {}
+        toast('انتهت جلسة المعلم، سجّل الدخول من جديد.', 4000);
+        location.hash = '#/login';
+        return;
+      }
+      app.innerHTML = `
+        <div class="max-w-xl mx-auto px-4 pt-12 animate-fade">
+          <div class="bg-white rounded-3xl p-7 shadow-soft border border-navy/10 text-center">
+            <h1 class="text-xl font-bold text-navy mb-2">تعذّر الاتصال</h1>
+            <p class="text-sm text-slate-600 mb-5">${esc((e && e.message) || 'تأكد من اتصالك بالإنترنت وحاول مرة أخرى')}</p>
+            <button type="button" class="btn primary" id="t-retry">إعادة المحاولة</button>
+          </div>
+        </div>`;
+      $('#t-retry').onclick = retry || route;
+    }
+
+    /* the member tests, with their answers: fetched only with the teacher's token */
+    let TBANK = null;
+    async function teacherBank(force) {
+      const T = teacherSession();
+      if (!T) throw new Error('غير مصرح');
+      if (!TBANK || force) {
+        const r = await api('bank', { atoken: T.atoken });
+        TBANK = (r.tests || []).map(tidy);
+      }
+      return TBANK;
+    }
+
+    function openDashboard(tab) {
+      const T = teacherSession();
+      if (!T) { location.hash = '#/login'; return; }
+      try { sessionStorage.setItem('lotfi_atok', T.atoken); } catch (e) {}
+      location.href = 'admin.html' + (DEMO ? '?demo' : '') + (tab ? '#' + tab : '');
+    }
+
+    function teacherRoute(sub, parts) {
+      if (!teacherSession()) { location.hash = '#/login'; return; }
+      if (!sub) return teacherHomeView();
+      if (sub === 'tests') return teacherTestsView();
+      if (sub === 'test' && parts[2] && parts[3]) return teacherTestView(parts[2], +parts[3]);
+      location.hash = '#/teacher';
+    }
+
+    /* ---- teacher home: his account ---- */
+    async function teacherHomeView() {
+      const T = teacherSession();
+      try { sessionStorage.setItem('lotfi_atok', T.atoken); } catch (e) {}
+      const tile = (id, label, tab) => `
+        <a href="admin.html${tab ? '#' + tab : ''}" data-dash="${tab}" class="bg-white rounded-2xl p-4 shadow-soft border border-navy/10 hover:border-gold/60 transition block text-center">
+          <b id="${id}" class="block text-2xl font-bold text-navy">…</b>
+          <span class="text-xs text-slate-500 font-semibold">${label}</span>
+        </a>`;
+      app.innerHTML = `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 animate-fade space-y-6">
+          <div class="bg-gradient-to-l from-navy-dark to-navy rounded-3xl p-6 sm:p-8 text-white shadow-lift flex items-center gap-4 sm:gap-5">
+            <img src="assets/icon.jpg" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl object-cover border border-gold/50 shrink-0">
+            <div class="min-w-0">
+              <span class="inline-block px-3 py-1 rounded-full bg-gold/25 text-gold-light text-xs font-bold">حساب المعلم</span>
+              <h1 class="text-2xl sm:text-3xl font-bold mt-1.5">أهلًا بك أ. لطفي 👋</h1>
+              <p class="text-sm text-white/75 mt-1 leading-relaxed">من هنا تفتح أي اختبار وترى الإجابة الصحيحة لكل سؤال، وتتابع طلابك ونتائجهم.</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+            <a href="#/teacher/tests" class="group bg-white rounded-3xl p-6 shadow-soft hover:shadow-lift border-2 border-gold/50 transition-all hover:-translate-y-0.5 flex flex-col justify-between">
+              <div>
+                <span class="w-12 h-12 rounded-2xl bg-gold text-white flex items-center justify-center text-2xl mb-4">✓</span>
+                <h2 class="text-lg font-bold text-navy">الاختبارات مع الإجابات الصحيحة</h2>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">اجلس بجانب الطالب: هو يحلّ من جواله، وأنت تفتح نفس الاختبار من جوالك وترى الإجابة الصحيحة لكل سؤال فورًا.</p>
+              </div>
+              <div class="mt-5 pt-3.5 border-t border-navy/5 flex items-center justify-between text-gold font-bold text-sm">
+                <span>افتح الاختبارات</span><span class="group-hover:-translate-x-1 transition-transform">←</span>
+              </div>
+            </a>
+            <a href="admin.html" data-dash="" class="group bg-white rounded-3xl p-6 shadow-soft hover:shadow-lift border border-navy/10 transition-all hover:-translate-y-0.5 flex flex-col justify-between">
+              <div>
+                <span class="w-12 h-12 rounded-2xl bg-navy text-gold-light flex items-center justify-center text-2xl mb-4">📊</span>
+                <h2 class="text-lg font-bold text-navy">لوحة المتابعة</h2>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">الطلاب والنتائج وأداء المشتركين وحسابات الدخول والآراء والأكواد والبلاغات، كل المعلومات في مكان واحد.</p>
+              </div>
+              <div class="mt-5 pt-3.5 border-t border-navy/5 flex items-center justify-between text-navy font-bold text-sm">
+                <span>افتح اللوحة</span><span class="group-hover:-translate-x-1 transition-transform">←</span>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <h2 class="text-sm font-bold text-slate-500 mb-2.5">نظرة سريعة</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${tile('t-st-1', 'مشتركون نشطون', 'students')}
+              ${tile('t-st-2', 'اختبارات أُنجزت اليوم', 'people')}
+              ${tile('t-st-3', 'آراء بانتظار الموافقة', 'feedback')}
+              ${tile('t-st-4', 'بلاغات جديدة', 'reports')}
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 leading-relaxed text-center">هذه الصفحة تظهر لك أنت فقط، والطلاب لا يرون الإجابات الصحيحة قبل نهاية اختبارهم. تنتهي جلسة المعلم تلقائيًا بعد ١٢ ساعة، أو اضغط «خروج».</p>
+        </div>`;
+
+      $$('[data-dash]').forEach(a => { a.onclick = e => { e.preventDefault(); openDashboard(a.dataset.dash); }; });
+
+      // a quick look at the numbers; if it fails the tiles just stay quiet
+      try {
+        const D = await api('adminData', { atoken: T.atoken });
+        if (!$('#t-st-1')) return;
+        const today = new Date().toDateString();
+        const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+        set('#t-st-1', (D.accounts || []).filter(a => a.status === 'active').length);
+        set('#t-st-2', (D.activity || []).filter(a => a.event === 'finish' && new Date(a.time).toDateString() === today).length);
+        set('#t-st-3', (D.feedback || []).filter(f => f.status === 'pending').length);
+        set('#t-st-4', (D.reports || []).filter(r => r.status === 'new').length);
+      } catch (e) {
+        if (teacherExpired(e)) return teacherFail(e);
+        ['#t-st-1', '#t-st-2', '#t-st-3', '#t-st-4'].forEach(id => { const el = $(id); if (el) el.textContent = '—'; });
+      }
+    }
+
+    /* ---- teacher: list of every test ---- */
+    async function teacherTestsView() {
+      app.innerHTML = `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10">
+          <div class="bg-white rounded-3xl p-10 text-center text-slate-500 shadow-soft border border-navy/10">جارٍ تحميل الاختبارات…</div>
+        </div>`;
+      const here = location.hash;
+      let free = [], mem = [], memErr = '';
+      try { free = await loadFree(); } catch (e) { return teacherFail(e, teacherTestsView); }
+      try { mem = await teacherBank(); } catch (e) { if (teacherExpired(e)) return teacherFail(e); memErr = e.message || 'تعذّر تحميل اختبارات المشتركين'; }
+      if (location.hash !== here) return;
+
+      const card = (src, t) => {
+        const isRev = t.kind === 'review';
+        return `
+          <a href="#/teacher/test/${src}/${t.no}" class="group rounded-3xl p-5 shadow-soft hover:shadow-lift transition-all hover:-translate-y-0.5 flex items-center gap-4 border ${isRev ? 'bg-gradient-to-b from-gold-soft to-white border-gold/40' : 'bg-white border-navy/10'}">
+            <span class="w-12 h-12 rounded-2xl font-bold text-lg flex items-center justify-center shrink-0 ${isRev ? 'bg-gold text-white' : src === 'free' ? 'bg-gold-soft text-gold border border-gold/30' : 'bg-navy text-gold-light'}">${isRev ? '★' : t.no}</span>
+            <span class="min-w-0 flex-1">
+              <b class="block text-navy text-base leading-snug">${esc(t.title)}</b>
+              <small class="text-xs text-slate-500">${t.count} سؤالًا${src === 'free' ? ' • مجاني' : ''}</small>
+            </span>
+            <span class="text-gold font-bold text-sm shrink-0 group-hover:-translate-x-1 transition-transform">الإجابات ←</span>
+          </a>`;
+      };
+      const block = (title, list, src, note) => list.length ? `
+        <section>
+          <h2 class="text-xl font-bold text-navy mb-1">${title} <small class="text-sm text-slate-400 font-semibold">(${list.length})</small></h2>
+          ${note ? `<p class="text-xs text-slate-500 mb-3">${note}</p>` : '<div class="mb-3"></div>'}
+          <div class="grid sm:grid-cols-2 gap-3 sm:gap-4">${list.map(t => card(src, t)).join('')}</div>
+        </section>` : '';
+
+      app.innerHTML = `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 animate-fade space-y-8">
+          <div>
+            <a href="#/teacher" class="btn soft sm mb-4">→ حسابي</a>
+            <span class="block text-gold font-bold text-xs sm:text-sm">للمعلم فقط</span>
+            <h1 class="text-2xl sm:text-3xl font-bold text-navy mt-1">الاختبارات مع الإجابات الصحيحة</h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">اختر الاختبار الذي يحلّه الطالب لترى الإجابة الصحيحة لكل سؤال.</p>
+          </div>
+          ${memErr ? `<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-4 text-sm flex flex-wrap items-center justify-between gap-3"><span>تعذّر تحميل اختبارات المشتركين: ${esc(memErr)}</span><button type="button" class="btn soft sm" id="t-reload">إعادة المحاولة</button></div>` : ''}
+          ${block('اختبارات المشتركين المحاكية', mem.filter(t => t.kind !== 'review'), 'member')}
+          ${block('مراجعة ليلة الاختبار', mem.filter(t => t.kind === 'review'), 'member')}
+          ${block('الاختبارات المجانية', free, 'free')}
+        </div>`;
+      if ($('#t-reload')) $('#t-reload').onclick = () => { TBANK = null; teacherTestsView(); };
+    }
+
+    /* ---- teacher: one test, every question with its right answer ---- */
+    function teacherFlat(t) {
+      let n = 0;
+      return t.sections.map(s => ({
+        key: s.key, title: s.title, instr: s.instr,
+        groups: s.items.map(it => ({
+          passage: it.qs ? { title: it.title, text: it.text } : null,
+          qs: (it.qs || [it]).map(q => Object.assign({}, q, { n: ++n }))   // copies: the source answers are never touched
+        }))
+      }));
+    }
+
+    async function teacherTestView(src, no) {
+      app.innerHTML = `
+        <div class="max-w-3xl mx-auto px-4 pt-12">
+          <div class="bg-white rounded-3xl p-10 text-center text-slate-500 shadow-soft border border-navy/10">جارٍ تحميل الاختبار…</div>
+        </div>`;
+      const here = location.hash;
+      let tests;
+      try { tests = src === 'free' ? await loadFree() : await teacherBank(); } catch (e) { return teacherFail(e, () => teacherTestView(src, no)); }
+      if (location.hash !== here) return;
+      const t = tests.find(x => +x.no === no);
+      if (!t) { toast('الاختبار غير موجود'); location.hash = '#/teacher/tests'; return; }
+
+      const secs = teacherFlat(t);
+      const all = secs.flatMap(s => s.groups.flatMap(g => g.qs));
+      const letter = q => (q.a === null || q.a === undefined || !L[q.a]) ? '؟' : L[q.a];
+
+      const keyBlock = secs.map(s => `
+        <div class="mb-3 last:mb-0">
+          <div class="text-xs font-bold text-slate-500 mb-1.5">${(SKILL_META[s.key] || {}).icon || ''} ${esc(s.title)}</div>
+          <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
+            ${s.groups.flatMap(g => g.qs).map(q => `<button type="button" class="t-key" data-jump="${q.n}"><span class="n">${q.n}</span><span class="a">${letter(q)}</span></button>`).join('')}
+          </div>
+        </div>`).join('');
+
+      const qCard = q => `
+        <div id="tq${q.n}" class="tq bg-white rounded-3xl p-5 shadow-soft border border-navy/10">
+          <div class="qh">
+            <span class="qn">${q.n}</span>
+            <div class="stem">${stemText(q)}</div>
+          </div>
+          <div class="opts">
+            ${(q.o || []).map((o, k) => `
+              <div class="opt ${k === q.a ? 'right' : ''}">
+                <span class="l">${L[k] || k + 1}</span>
+                <span>${esc(o)}</span>
+                ${k === q.a ? '<em class="mine" style="background:#059669;color:#fff">✓ الصحيحة</em>' : ''}
+              </div>`).join('')}
+          </div>
+          ${(q.a === null || q.a === undefined) ? '<div class="why"><b>تنبيه</b>لا يوجد مفتاح إجابة لهذا السؤال.</div>' : ''}
+          ${q.x ? `<details class="t-why"><summary>الشرح</summary><div class="why">${esc(q.x)}</div></details>` : ''}
+        </div>`;
+
+      const body = secs.map(s => `
+        <section class="space-y-4">
+          <div class="pt-2">
+            <h2 class="text-lg font-bold text-navy">${(SKILL_META[s.key] || {}).icon || ''} ${esc(s.title)}</h2>
+            ${s.instr ? `<p class="text-xs text-slate-500 mt-0.5">${esc(s.instr)}</p>` : ''}
+          </div>
+          ${s.groups.map(g => `
+            ${g.passage ? `
+              <details class="bg-cream/70 rounded-2xl p-3.5 border border-navy/10 text-sm">
+                <summary class="cursor-pointer font-bold text-navy">📖 نص القطعة${g.passage.title ? ': ' + esc(g.passage.title) : ''}</summary>
+                <div class="mt-2 text-slate-700 leading-relaxed whitespace-pre-line">${esc(g.passage.text)}</div>
+              </details>` : ''}
+            ${g.qs.map(qCard).join('')}`).join('')}
+        </section>`).join('');
+
+      app.innerHTML = `
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 animate-fade">
+          <a href="#/teacher/tests" class="btn soft sm mb-4">→ كل الاختبارات</a>
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-navy/10">
+            <span class="text-xs font-bold text-gold">مفتاح الإجابات • للمعلم فقط</span>
+            <h1 class="text-xl sm:text-2xl font-bold text-navy mt-1">${esc(t.title)}</h1>
+            <p class="text-xs text-slate-500 mt-1">${all.length} سؤالًا. الأخضر هو الإجابة الصحيحة. اضغط على أي رقم في المفتاح للانتقال إلى سؤاله.</p>
+            <div class="mt-4 bg-cream/70 rounded-2xl p-3.5 border border-navy/5">${keyBlock}</div>
+          </div>
+
+          <div id="t-bar" class="sticky z-30 mt-4 mb-4 bg-white/95 backdrop-blur rounded-2xl border border-navy/10 shadow-soft p-2.5 flex flex-wrap items-center gap-2">
+            <label class="text-xs font-bold text-navy" for="t-go">سؤال رقم</label>
+            <input id="t-go" type="number" inputmode="numeric" min="1" max="${all.length}" placeholder="1" class="inp" style="width:84px;padding:7px 10px;text-align:center">
+            <button type="button" class="btn primary sm" id="t-gobtn">اذهب</button>
+            <span class="flex-1"></span>
+            <button type="button" class="btn soft sm" id="t-why">إظهار الشروح</button>
+            <button type="button" class="btn soft sm" id="t-copy">نسخ المفتاح</button>
+            <button type="button" class="btn soft sm" id="t-top" aria-label="إلى أعلى">↑</button>
+          </div>
+
+          <div class="space-y-8 pb-8">${body}</div>
+        </div>`;
+
+      // keep the toolbar just under the site header
+      const bar = $('#t-bar'), head = document.querySelector('header.top');
+      bar.style.top = ((head ? head.offsetHeight : 64) + 6) + 'px';
+
+      const jump = n => {
+        const el = document.getElementById('tq' + n);
+        if (!el) { toast('رقم السؤال من 1 إلى ' + all.length); return; }
+        const off = (head ? head.offsetHeight : 64) + bar.offsetHeight + 16;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+        el.classList.remove('t-flash'); void el.offsetWidth; el.classList.add('t-flash');
+      };
+      $$('[data-jump]').forEach(b => { b.onclick = () => jump(+b.dataset.jump); });
+      $('#t-gobtn').onclick = () => { const v = +$('#t-go').value; if (v) jump(v); };
+      $('#t-go').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#t-gobtn').click(); } };
+      $('#t-top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      let open = false;
+      $('#t-why').onclick = () => {
+        open = !open;
+        $$('.t-why').forEach(d => { d.open = open; });
+        $('#t-why').textContent = open ? 'إخفاء الشروح' : 'إظهار الشروح';
+      };
+      $('#t-copy').onclick = async () => {
+        const txt = t.title + '\n' + secs.map(s => s.title + ': ' + s.groups.flatMap(g => g.qs).map(q => q.n + '-' + letter(q)).join('  ')).join('\n');
+        try { await navigator.clipboard.writeText(txt); toast('تم نسخ مفتاح الإجابات'); } catch (e) { toast('تعذّر النسخ من هذا المتصفح'); }
+      };
     }
 
     /* Boot Application */

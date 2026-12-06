@@ -230,6 +230,7 @@ td.pw{text-align:right}
     <button data-tab="reports"><i data-i="flag"></i><span>البلاغات</span><small class="bdg red" id="rpn"></small></button>
     <button data-tab="settings"><i data-i="settings"></i><span>الإعدادات</span></button>
     <div class="bottom">
+      <a class="btn gold sm" href="index.html#/teacher">حسابي: الاختبارات والإجابات</a>
       <a class="btn soft sm" href="index.html" target="_blank">فتح الموقع</a>
       <a class="btn soft sm" href="school/" target="_blank">صفحة المدرسة</a>
       <button id="refresh" type="button"><i data-i="refresh"></i><span>تحديث البيانات</span></button>
@@ -313,7 +314,7 @@ let IX=null, IXERR='', FREEIX=null, RAW_MEMBER=null, RAW_FREE=null, BANK_SCAN=nu
 function icons(root=document){ root.querySelectorAll('i[data-i]').forEach(i=>{ if(ICONS[i.dataset.i]) i.outerHTML=ICONS[i.dataset.i]; }); }
 icons();
 
-if(DEMO){ $('#demoflag').classList.remove('hide'); $('#ademo').classList.remove('hide'); }
+if(DEMO){ $('#demoflag').classList.remove('hide'); $('#ademo').classList.remove('hide'); $$('a[href^="index.html"]').forEach(a=>{ a.href=a.getAttribute('href').replace('index.html','index.html?demo'); }); }
 
 const fmt=t=>{ if(!t) return '—'; const d=new Date(t); return isNaN(d)?esc(t):d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'}); };
 const tsOf=t=>{ if(!t) return 0; const n=new Date(t).getTime(); return isNaN(n)?0:n; };
@@ -344,7 +345,7 @@ $('#ago').onclick=doLogin;
 $('#ap').onkeydown=e=>{ if(e.key==='Enter') doLogin(); };
 $('#ademo').onclick=()=>{ $('#ap').value='admin'; doLogin(); };
 
-const logout=()=>{ sessionStorage.removeItem('lotfi_atok'); location.reload(); };
+const logout=()=>{ sessionStorage.removeItem('lotfi_atok'); try{ localStorage.removeItem('lotfi_teacher'); }catch(e){} location.reload(); };
 $('#alogout').onclick=logout;
 
 function toggleMobileSide(open){
@@ -1893,7 +1894,10 @@ function bindView(){
 }
 
 A=sessionStorage.getItem('lotfi_atok');
-if(A) load();
+if(A) load().then(()=>{ /* opened from the teacher account with a tab name, e.g. admin.html#feedback */
+  const h=decodeURIComponent(location.hash.replace('#',''));
+  if(D && h && h!==TAB && document.querySelector('.side [data-tab="'+h.replace(/[^a-z]/g,'')+'"]')) switchTab(h.replace(/[^a-z]/g,''));
+});
 </script>
 </body>
 </html>
