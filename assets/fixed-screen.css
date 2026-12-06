@@ -1,0 +1,189 @@
+/* FIXED-SCREEN SINGLE-QUESTION MODE (body.testing + #exam.one) - written by Carbon (Gemini), reviewed by Claude */
+#exam:not(.one) .p-toggle-btn, #exam:not(.one) .why-toggle { display: none !important; }
+#exam:not(.one) .p-body, #exam:not(.one) .why-body { display: contents !important; }
+
+body.testing.one-mode, body.testing:has(#exam.one) {
+  display: flex !important; flex-direction: column !important;
+  height: 100vh !important; height: 100dvh !important;
+  padding-bottom: 0 !important; margin: 0 !important;
+  overflow: hidden !important; overscroll-behavior-y: none;
+}
+body.testing.one-mode header.top, body.testing:has(#exam.one) header.top,
+body.testing.one-mode #mobile-bottom-nav, body.testing:has(#exam.one) #mobile-bottom-nav,
+body.testing.one-mode #site-footer, body.testing:has(#exam.one) #site-footer { display: none !important; }
+body.testing.one-mode #app, body.testing:has(#exam.one) #app {
+  flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; overflow: hidden;
+}
+body.testing.one-mode #app > .sticky, body.testing:has(#exam.one) #app > .sticky {
+  position: relative !important; top: 0 !important; flex-shrink: 0;
+  padding-top: max(5px, env(safe-area-inset-top, 0px)) !important; padding-bottom: 5px !important; z-index: 40;
+}
+body.testing.one-mode #grid.qgrid, body.testing:has(#exam.one) #grid.qgrid {
+  max-height: 42vh; max-height: 42dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+body.testing #exam.one {
+  flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column;
+  padding: 6px 12px 0 !important; margin: 0 auto !important; overflow: hidden;
+}
+body.testing #exam.one button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+body.testing #exam.one .secw > p,
+body.testing #exam.one .secw > :not(.grp) p,
+body.testing #exam.one .opts + p,
+body.testing #exam.one .q > p.text-\[11px\],
+body.testing #exam.one #fin,
+body.testing #exam.one #fin ~ :not(.qnav) { display: none !important; }
+
+body.testing #exam.one .secw > h2, body.testing #exam.one .secw > :not(.grp) h2 {
+  font-size: 12px !important; line-height: 1.3 !important; margin: 0 0 5px 0 !important;
+  color: #13264a; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.testing #exam.one .secw.here {
+  display: block !important; flex: 1 1 auto; min-height: 0; margin: 0 !important; padding-bottom: 10px;
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+body.testing #exam.one .q.here {
+  margin-bottom: 0 !important; padding: clamp(10px, 1.7vh, 18px) clamp(12px, 3.2vw, 20px) !important;
+  border-radius: 18px !important; display: flex; flex-direction: column; gap: clamp(6px, 1.15vh, 12px);
+}
+body.testing #exam.one .q-tools:empty { display: none !important; }
+body.testing #exam.one .q-tools {
+  margin: 0 !important; padding: 0 !important; min-height: 24px; display: flex; align-items: center;
+  justify-content: space-between; gap: 6px;
+}
+body.testing #exam.one .q-tool-btn { padding: 2px 9px !important; font-size: 12px !important; line-height: 1.35 !important; border-radius: 999px; }
+body.testing #exam.one .qh { margin: 0 !important; gap: 8px !important; align-items: flex-start; }
+body.testing #exam.one .qn { width: 24px !important; height: 24px !important; font-size: 12px !important; flex-shrink: 0; margin-top: 2px; }
+body.testing #exam.one .stem { font-size: clamp(14.5px, 2.05vh, 17px) !important; line-height: 1.6 !important; }
+body.testing #exam.one .stem.big {
+  font-size: clamp(16.5px, 2.45vh, 21px) !important; padding: clamp(8px, 1.35vh, 14px) 14px !important; line-height: 1.55 !important;
+}
+body.testing #exam.one .opts { gap: clamp(6px, 1vh, 10px) !important; margin: 0 !important; }
+body.testing #exam.one .opt {
+  padding: clamp(8px, 1.3vh, 12px) 11px !important; font-size: clamp(13.5px, 1.9vh, 15px) !important;
+  min-height: clamp(40px, 5.7vh, 48px); border-radius: 12px !important; line-height: 1.4;
+}
+body.testing #exam.one .opt .l { width: 24px !important; height: 24px !important; font-size: 12px !important; flex-shrink: 0; }
+body.testing #exam.one .xo { width: 30px !important; height: 30px !important; flex-shrink: 0; }
+
+body.testing #exam.one .fb:empty { display: none !important; }
+body.testing #exam.one .fb { margin: 0 !important; padding: 7px 11px !important; font-size: 13px !important; line-height: 1.45 !important; border-radius: 10px !important; }
+body.testing #exam.one .why { margin: 0 !important; padding: 8px 12px !important; font-size: 13px !important; line-height: 1.6 !important; border-radius: 12px !important; }
+body.testing #exam.one .why-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px; font-weight: 700; color: #13264a; cursor: pointer; text-align: right;
+}
+body.testing #exam.one .why-toggle .w-pill { font-size: 11px; font-weight: 700; color: #b8913f; white-space: nowrap; }
+body.testing #exam.one .why.is-collapsed .why-body { display: none !important; }
+body.testing #exam.one .why:not(.is-collapsed) .why-body { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(19, 38, 74, .14); }
+
+@media (max-width: 1023px) {
+  body.testing #exam.one .grp.has-p .passage {
+    position: relative !important; top: auto !important; max-height: none !important; padding: 0 !important;
+    margin: 0 0 8px 0 !important; border-radius: 14px !important; background: #fff;
+    border: 1px solid rgba(184, 145, 63, .38); overflow: hidden;
+  }
+  body.testing #exam.one .p-toggle-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 8px 12px;
+    background: rgba(184, 145, 63, .11); color: #13264a; border: 0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: right;
+  }
+  body.testing #exam.one .p-toggle-btn .p-title-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.testing #exam.one .p-toggle-btn .p-pill { flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #13264a; color: #fff; }
+  body.testing #exam.one .passage .p-body {
+    display: block; padding: 10px 12px; max-height: 26vh; max-height: 26dvh; overflow-y: auto;
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch; font-size: 13.5px; line-height: 1.7;
+  }
+  body.testing #exam.one .passage.is-collapsed .p-body { display: none !important; }
+}
+
+@media (min-width: 1024px) {
+  body.testing #exam.one { padding: 14px 24px 0 !important; }
+  body.testing #exam.one .p-toggle-btn { display: none !important; }
+  body.testing #exam.one .passage .p-body { display: contents !important; }
+  body.testing #exam.one .grp.here:not(.has-p) { max-width: 800px; margin: 0 auto; }
+  body.testing #exam.one .secw.here.has-active-p,
+  body.testing #exam.one .secw.here:has(> .grp.has-p.here) { display: flex !important; flex-direction: column; overflow: hidden; }
+  body.testing #exam.one .grp.has-p.here {
+    flex: 1 1 auto; min-height: 0; display: grid !important; grid-template-columns: minmax(320px, 44%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr); gap: 22px; align-items: start;
+  }
+  body.testing #exam.one .grp.has-p.here > .passage { position: static !important; max-height: 100% !important; overflow-y: auto; margin: 0 !important; }
+  body.testing #exam.one .grp.has-p.here > .p-qs { max-height: 100%; overflow-y: auto; padding-inline-end: 4px; }
+}
+
+body.testing #exam.one .qnav {
+  position: relative; flex-shrink: 0; margin: 0 -12px !important;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-top: 1px solid rgba(19, 38, 74, .1);
+  display: grid !important; grid-template-columns: 1fr auto 1.25fr; align-items: center; gap: 8px; z-index: 30;
+}
+@media (min-width: 1024px) {
+  body.testing #exam.one .qnav {
+    width: 100%; max-width: 800px; margin: 0 auto !important; padding: 10px 18px !important;
+    border-radius: 16px 16px 0 0; border-inline: 1px solid rgba(19, 38, 74, .08);
+  }
+  body.testing #exam.one:has(.grp.has-p.here) .qnav { max-width: none; }
+}
+body.testing #exam.one #prevQ, body.testing #exam.one #nextQ {
+  min-height: 45px; border-radius: 12px !important; font-weight: 700 !important; font-size: 14px !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+body.testing #exam.one .qnav.is-ready #nextQ:not(.is-finish) {
+  background: #13264a !important; color: #fff !important; border-color: #13264a !important; box-shadow: 0 4px 12px rgba(19, 38, 74, .24);
+}
+body.testing #exam.one #nextQ.is-finish {
+  background: linear-gradient(135deg, #b8913f, #9a7529) !important; color: #fff !important; border-color: transparent !important;
+  opacity: 1 !important; pointer-events: auto !important; cursor: pointer !important; box-shadow: 0 4px 14px rgba(184, 145, 63, .34);
+}
+body.testing #exam.one #pos { font-size: 12px !important; font-weight: 700; color: #13264a; opacity: .78; padding: 0 4px; white-space: nowrap; }
+
+@media (max-height: 680px) {
+  body.testing #exam.one .secw > h2, body.testing #exam.one .secw > :not(.grp) h2 { display: none !important; }
+  body.testing #exam.one .q.here { padding: 8px 11px !important; gap: 5px !important; }
+  body.testing #exam.one .stem { font-size: 14px !important; line-height: 1.5 !important; }
+  body.testing #exam.one .stem.big { font-size: 15.5px !important; padding: 6px 10px !important; }
+  body.testing #exam.one .opts { gap: 5px !important; }
+  body.testing #exam.one .opt { min-height: 36px !important; padding: 6px 10px !important; font-size: 13px !important; }
+  body.testing #exam.one .passage .p-body { max-height: 21vh; max-height: 21dvh; }
+  body.testing #exam.one #prevQ, body.testing #exam.one #nextQ { min-height: 40px; font-size: 13px !important; }
+}
+
+/* ---- Review fixes (Claude) ---- */
+@media (max-width: 700px) {
+  /* top bar: two tidy rows so the title/progress is never hidden behind the buttons */
+  body.testing.one-mode .sim-row, body.testing:has(#exam.one) .sim-row { gap: 6px !important; }
+  body.testing.one-mode .sim-left, body.testing:has(#exam.one) .sim-left { flex: 1 1 100% !important; max-width: none !important; }
+  body.testing.one-mode .sim-left > div, body.testing:has(#exam.one) .sim-left > div { max-width: none !important; }
+  body.testing.one-mode .sim-tools, body.testing:has(#exam.one) .sim-tools { flex: 1 1 100%; justify-content: space-between; }
+  body.testing.one-mode .sim-tools > *, body.testing:has(#exam.one) .sim-tools > * { padding-top: 5px !important; padding-bottom: 5px !important; }
+  /* floating help buttons cover the options: hide while answering (help stays one tap away after exit) */
+  body.testing.one-mode .float, body.testing:has(#exam.one) .float,
+  body.testing.one-mode #wa-fab, body.testing:has(#exam.one) #wa-fab { display: none !important; }
+  body.testing #exam.one #prevQ, body.testing #exam.one #nextQ { white-space: nowrap; padding-inline: 8px !important; }
+}
+
+@media (max-width: 1023px) {
+  /* passage: no duplicate title/label, no stray blank lines (template whitespace was being rendered by pre-line) */
+  body.testing #exam.one .passage { white-space: normal; }
+  body.testing #exam.one .passage .p-body > div:last-child { white-space: pre-line; }
+  body.testing #exam.one .passage .p-body > span.text-xs,
+  body.testing #exam.one .passage .p-body > h3 { display: none !important; }
+  body.testing #exam.one .passage .p-body { max-height: 24dvh; padding: 8px 12px; }
+}
+@media (max-width: 1023px) and (max-height: 680px) { body.testing #exam.one .passage .p-body { max-height: 20dvh; } }
+
+@media (max-width: 700px) {
+  body.testing.one-mode .sim-tools > button, body.testing:has(#exam.one) .sim-tools > button,
+  body.testing.one-mode .sim-tools > div, body.testing:has(#exam.one) .sim-tools > div { white-space: nowrap; font-size: 11.5px !important; padding-inline: 10px !important; }
+}
+@media (max-height: 680px) {
+  body.testing #exam.one .secw > div:first-child:not(.grp) { display: none !important; }
+}
+@media (min-width: 1024px) {
+  /* the reading grid sits inside the page width (the base style gives it big negative side margins) */
+  body.testing #exam.one .grp.has-p.here { margin: 0 !important; width: 100%; }
+  body.testing #exam.one .secw.here { max-width: none !important; width: 100%; }
+  body.testing #exam.one .grp.has-p.here > .passage { min-width: 0; }
+  body.testing.one-mode .float, body.testing:has(#exam.one) .float { bottom: 96px; }
+}

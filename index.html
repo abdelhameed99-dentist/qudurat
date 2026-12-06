@@ -911,6 +911,7 @@
     details.t-why[open]>summary::before{content:'－ '}
     details.t-why .why{margin-top:6px}
   </style>
+  <link rel="stylesheet" href="assets/fixed-screen.css">
 </head>
 <body class="selection:bg-gold-pale selection:text-navy">
 
@@ -3583,8 +3584,8 @@
         <!-- Sticky Simulator Top Bar -->
         <div class="sticky top-16 z-30 bg-cream/95 backdrop-blur-md border-b border-navy/10 shadow-sm">
           <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2.5">
-              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 sim-row">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1 sim-left">
                 <button type="button" id="exitExam"
                   class="px-3 py-1.5 rounded-full bg-white hover:bg-red-50 text-slate-600 hover:text-red-700 border border-navy/10 text-xs font-bold transition shrink-0">
                   ✕ خروج
@@ -3600,7 +3601,7 @@
                 </div>
               </div>
 
-              <div class="flex items-center gap-1.5 sm:gap-2">
+              <div class="flex items-center gap-1.5 sm:gap-2 sim-tools">
                 <div class="px-3 py-1.5 rounded-full bg-white border border-navy/10 text-xs sm:text-sm font-bold text-navy flex items-center gap-1">
                   <span>⏱️</span>
                   <span id="tm" class="ltr font-mono">00:00</span>
@@ -4448,6 +4449,7 @@
     route();
   </script>
   <script src="assets/tour.js?v=30"></script>
+<script src="assets/fixed-screen.js" defer></script>
 <script src="assets/install.js" defer></script>
 </body>
 </html>
