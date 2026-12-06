@@ -1,0 +1,18 @@
+{
+  "name": "موسوعة البيان في القدرات | أ. لطفي متولي",
+  "short_name": "القدرات",
+  "description": "اختبارات القدرات اللفظي مع أ. لطفي متولي",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/qudurat/",
+  "start_url": "/qudurat/?source=pwa",
+  "scope": "/qudurat/",
+  "display": "standalone",
+  "background_color": "#13264a",
+  "theme_color": "#13264a",
+  "icons": [
+    {"src": "assets/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
