@@ -187,3 +187,4 @@ body.testing #exam.one #pos { font-size: 12px !important; font-weight: 700; colo
   body.testing #exam.one .grp.has-p.here > .passage { min-width: 0; }
   body.testing.one-mode .float, body.testing:has(#exam.one) .float { bottom: 96px; }
 }
+body.testing.one-mode #demoflag, body.testing:has(#exam.one) #demoflag { display: none !important; }
